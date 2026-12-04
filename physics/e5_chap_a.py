@@ -1147,7 +1147,7 @@ class E5Ch05Shape(ChapterVideo):
         mark = always_redraw(lambda: DashedLine(axq.c2p(4.4934 / Rt.get_value(), -6), axq.c2p(4.4934 / Rt.get_value(), 0),
                                                 color=GREY_B, stroke_width=1.5))
         ml = always_redraw(lambda: MathTex(r"\frac{|\mathbf q|R}{\hbar}=4.49", font_size=28, color=GREY_A).next_to(
-            axq.c2p(4.4934 / Rt.get_value(), 0), RIGHT, buff=0.1).shift(DOWN * 0.45))
+            axq.c2p(4.4934 / Rt.get_value(), 0), UP, buff=0.12).shift(RIGHT * 0.35))
         rnum = DecimalNumber(5.0, num_decimal_places=1, font_size=28, color=BLUE_C)
         rnum.add_updater(lambda d: d.set_value(Rt.get_value()))
         rl = VGroup(MathTex("R=", font_size=28, color=BLUE_C), rnum, MathTex(r"\text{fm}", font_size=28, color=BLUE_C))
@@ -1158,7 +1158,8 @@ class E5Ch05Shape(ChapterVideo):
         fermi = VGroup(MathTex(r"\varrho(r)=\frac{\varrho(0)}{1+e^{(r-c)/a}}", font_size=36),
                        MathTex(r"c=1.07\,A^{1/3}\ \text{fm},\ \ a=0.54\ \text{fm}", font_size=32, color=GREY_A),
                        MathTex(r"R=1.21\,A^{1/3}\ \text{fm}", font_size=36, color=YELLOW)
-                       ).arrange(RIGHT, buff=0.6).to_edge(UP, buff=0.5)
+                       ).arrange(RIGHT, buff=0.6)
+        fermi.scale_to_fit_width(min(fermi.width, 12.4)).to_edge(UP, buff=0.5)
         with self.say("Fast electrons see inside. Their helicity is conserved, so a spinless nucleus cannot backscatter "
                       "them: the Mott cross section is Rutherford's times cosine squared theta over two. And the nucleus "
                       "is not a point: multiply by the form factor squared, the Fourier transform of the charge "

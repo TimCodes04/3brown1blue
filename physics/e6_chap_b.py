@@ -458,7 +458,7 @@ class E6Ch09Transport(ChapterVideo):
                   axis_config={"include_ticks": True, "font_size": 24},
                   x_axis_config={"numbers_to_include": [5, 10, 15]},
                   y_axis_config={"numbers_to_include": [10, 20, 30]}).move_to([-1.6, -1.25, 0])
-        xl = MathTex(r"B\ (\text{T})", font_size=28).next_to(ax.x_axis.get_end(), DOWN, buff=0.35)
+        xl = MathTex(r"B\ (\text{T})", font_size=28).next_to(ax.x_axis.get_end(), RIGHT, buff=0.15)
         yl = MathTex(r"R\ (\text{k}\Omega)", font_size=28).next_to(ax.y_axis.get_end(), RIGHT, buff=0.15)
         cl = DashedLine(ax.c2p(0, 0), ax.c2p(14.5, 14.5 / BK * RK), color=GREY_B, stroke_width=2)
         Bt = ValueTracker(1.5)

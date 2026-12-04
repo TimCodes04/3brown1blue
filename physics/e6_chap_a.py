@@ -367,9 +367,9 @@ class E6Ch02Bonding(ChapterVideo):
             table.add(cells)
         rule = Line([-6.7, 1.75, 0], [6.9, 1.75, 0], color=GREY_C, stroke_width=1.5)
         with self.say("Five bond types differ in where the bonding electrons sit. Van der Waals bonds hold "
-                      "closed-shell atoms through fluctuating dipoles, at a few hundredths of an electronvolt. Ionic "
+                      "closed-shell atoms through fluctuating dipoles. Ionic "
                       "crystals transfer electrons, covalent bonds share electron pairs and are directional, metals "
-                      "share an electron sea, and hydrogen bonds bridge two atoms with a proton."):
+                      "share an electron sea, and hydrogen bonds bridge with a proton."):
             self.play(FadeIn(head), FadeIn(table[0]), Create(rule), run_time=1)
             for k in range(1, 6):
                 self.play(FadeIn(table[k], shift=UP * 0.15), run_time=self.t_left(0.18 if k < 5 else 0.5))
@@ -425,9 +425,9 @@ class E6Ch02Bonding(ChapterVideo):
                     r"k=\varphi''(r_0)=\frac{72\,\varepsilon}{r_0^2},\qquad \omega=\sqrt{k/\mu}"], fs=30, buff=0.45)
         side[1].set_color(BLUE_B)
         side[2].set_color(GREEN_C)
-        side.move_to([3.85, -0.5, 0])
-        if side.width > 6.2:
-            side.scale_to_fit_width(6.2).move_to([3.85, -0.5, 0])
+        if side.width > 5.5:
+            side.scale_to_fit_width(5.5)
+        side.move_to([4.2, -1.0, 0])
         wdot = Dot(ax.c2p(rw, lj(rw)), radius=0.09, color=BLUE_B)
         slope = 24 * (2 * rw ** -13 - rw ** -7) * -1  # phi'(rw)
         tang = Line(ax.c2p(rw - 0.17, lj(rw) - 0.17 * slope), ax.c2p(rw + 0.17, lj(rw) + 0.17 * slope),
@@ -478,15 +478,16 @@ class E6Ch02Bonding(ChapterVideo):
         pair = ax.plot(lj, x_range=[rp, 2.0, 0.004], color=YELLOW, stroke_width=3.5)
         crys = ax.plot(ub, x_range=[rc, 2.0, 0.004], color=RED_C, stroke_width=4)
         R0 = (2 * A12 / A6) ** (1 / 6)
-        pl = Tex("pair", font_size=28, color=YELLOW).next_to(ax.c2p(1.6, lj(1.6)), UP, buff=0.12)
+        pl = Tex("pair", font_size=28, color=YELLOW).next_to(ax.c2p(1.75, lj(1.75)), DOWN, buff=0.12)
         cl = Tex("fcc crystal", font_size=28, color=RED_C).next_to(ax.c2p(1.35, ub(1.35)), RIGHT, buff=0.15)
         mdot = Dot(ax.c2p(R0, ub(R0)), radius=0.09, color=WHITE)
         mlab = MathTex(r"(1.09\,\sigma,\,-8.6\,\varepsilon)", font_size=28).next_to(mdot, DR, buff=0.08)
         form = col([r"U_B=2N\varepsilon\Big[A_{12}\Big(\frac{\sigma}{R}\Big)^{12}-A_6\Big(\frac{\sigma}{R}\Big)^{6}\Big]",
                     r"A_{12}=12.13,\quad A_6=14.45\ \ (\text{12 neighbours})",
                     r"R_0=1.09\,\sigma,\qquad U_B=-8.6\,N\varepsilon"], fs=32, buff=0.45).move_to([3.7, 0.6, 0])
-        if form.width > 6.4:
-            form.scale_to_fit_width(6.4).move_to([3.7, 0.6, 0])
+        if form.width > 5.9:
+            form.scale_to_fit_width(5.9)
+        form.move_to([3.85, 0.6, 0])
         form[2].set_color(YELLOW)
         with self.say("In the crystal, sum the pair potential over all neighbours. For a noble-gas crystal, fcc, the "
                       "twelve nearest neighbours dominate. The lattice sums give R zero equals one point zero nine "
@@ -506,7 +507,7 @@ class E6Ch02Bonding(ChapterVideo):
             sg = MathTex("+" if j % 2 == 0 else "-", font_size=34).move_to(c)
             ions.add(VGroup(c, sg))
         refbox = Circle(radius=0.42, color=YELLOW).move_to(ions[7])
-        ax = Axes(x_range=[0, 12.5, 1], y_range=[0.8, 2.1, 0.5], x_length=6.6, y_length=3.6,
+        ax = Axes(x_range=[0, 12.5, 1], y_range=[0.8, 2.35, 0.5], x_length=6.6, y_length=3.8,
                   axis_config={"include_ticks": False}).move_to([-3.3, -1.5, 0])
         xl = MathTex("n", font_size=30).next_to(ax.x_axis.get_end(), DOWN, buff=0.12)
         yl = Tex(r"partial sum", font_size=28).next_to(ax.y_axis.get_end(), RIGHT, buff=0.15)
@@ -538,7 +539,7 @@ class E6Ch02Bonding(ChapterVideo):
         with self.say("With a repulsion one over r to the n, the binding energy is minus N alpha e squared over four "
                       "pi epsilon zero R zero, times one minus one over n. For sodium chloride, with alpha one point "
                       "seven four eight, that is minus eight point two four electronvolts per ion pair, close to the "
-                      "measured value from the Born-Haber cycle."):
+                      "Born-Haber value."):
             self.play(Write(ubf), run_time=2.5)
             self.play(FadeIn(nacl[0]), run_time=self.t_left(0.4))
             self.play(FadeIn(nacl[1]), run_time=self.t_left())
@@ -551,7 +552,7 @@ class E6Ch02Bonding(ChapterVideo):
             (r"fcc noble-gas crystal: $R_0=1.09\,\sigma$, $U_B=-8.6\,N\varepsilon$",
              "The fcc noble-gas crystal: R zero is one point zero nine sigma, U is minus eight point six N epsilon."),
             (r"ionic: $U_B=-\frac{N\alpha e^2}{4\pi\varepsilon_0R_0}\big(1-\frac1n\big)$, Madelung constant $\alpha$",
-             "Ionic crystals: the Madelung constant alpha times the Coulomb energy, reduced by one over n."),
+             "Ionic crystals: Madelung constant times the Coulomb energy, reduced by one over n."),
         ])
 
 
@@ -948,6 +949,10 @@ class E6Ch04StructureDetermination(ChapterVideo):
         cu = col([r"\text{Cu: }a=3.615\ \text{\AA},\ \lambda=1.541\ \text{\AA}",
                   r"d_{111}=a/\sqrt3=2.087\ \text{\AA}",
                   r"\sin\theta=\lambda/2d\ \Rightarrow\ 2\theta=43.3^\circ"], fs=30, buff=0.3).move_to([-4.75, -1.9, 0])
+        for grp_, y_ in ((left, 1.9), (cu, -1.9)):
+            if grp_.width > 4.4:
+                grp_.scale_to_fit_width(4.4)
+            grp_.move_to([-4.8, y_, 0])
         for m in [*left, *cu]:
             m.set_z_index(3)
         shade = Rectangle(width=4.75, height=8.2, stroke_width=0, fill_color=BLACK, fill_opacity=1).move_to([-4.8, 0, 0])

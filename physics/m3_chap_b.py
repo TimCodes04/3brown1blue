@@ -1074,7 +1074,7 @@ class M3Ch11Distributions(ChapterVideo):
         lh = Tex(r"without replacement: hypergeometric", font_size=26, color=FC).move_to(ax.c2p(3.6, 0.31))
         lb = Tex(r"with replacement: Bin$(8,\,0.1)$", font_size=26, color=UPC).move_to(ax.c2p(3.6, 0.25))
         v2 = MathTex(r"P(\{2\})=\frac{\binom52\binom{45}6}{\binom{50}8}=\frac{164}{1081}\approx0.152\ \ \text{vs}\ \ 0.149",
-                     font_size=30).move_to([0.0, -3.65, 0])
+                     font_size=30).move_to([3.6, -2.4, 0])
         kw = VGroup(
             Tex(r"independent repetitions $\to$ binomial", font_size=30),
             Tex(r"drawing without replacement $\to$ hypergeometric", font_size=30),
@@ -1083,7 +1083,7 @@ class M3Ch11Distributions(ChapterVideo):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.8, 0.4, 0])
         for m_ in kw:
             fit(m_, 0.4, 6.9)
-        fit(v2, -6.9, 6.9)
+        fit(v2, 0.2, 6.9)
         with self.say("With countably many outcomes, take all subsets as events and give each outcome a weight, the "
                       "Zähldichte. Non-negative weights that add up to one define a probability measure. Key words pick "
                       "the distribution: independent repetitions, binomial; drawing without replacement, hypergeometric; "
@@ -1126,7 +1126,7 @@ class M3Ch11Distributions(ChapterVideo):
                              ax.c2p(n + 0.42, np.exp(-lam) * lam ** n / factorial(n)), color=HI, stroke_width=5)
                         for n in range(11)])
         bbars = always_redraw(bars)
-        ml = live(r"\text{Bin}(m,\,3/m),\ m=", lambda: int(round(np.exp(mT.get_value()))), [4.6, -0.6, 0], FC, 32, d=0)
+        ml = live(r"\text{Bin}(m,\,3/m),\ m=", lambda: int(round(np.exp(mT.get_value()))), [4.3, -0.6, 0], FC, 32, d=0)
         pll = MathTex(r"\text{Poi}(3)", font_size=32, color=HI).move_to([4.6, -1.3, 0])
         num = MathTex(r"m=1000,\ p=0.003:\ \ 0.22415\ \text{vs}\ 0.22404", font_size=28, color=GREY_B
                       ).move_to([4.4, -2.3, 0])
@@ -1207,7 +1207,7 @@ class M3Ch11Distributions(ChapterVideo):
         tr = always_redraw(lambda: ax.plot(f1, x_range=[-1, max(xT.get_value(), -0.97), 0.01], color=HI, stroke_width=5))
         tdot = always_redraw(lambda: Dot(ax.c2p(xT.get_value(), f1(xT.get_value())), color=HI))
         uni = DashedLine(ax.c2p(-1, 0.5), ax.c2p(1, 0.5), color=GREY_B)
-        unil = Tex(r"uniform would be $\tfrac12$", font_size=24, color=GREY_B).next_to(ax.c2p(-1, 0.5), UL, buff=0.05).shift(RIGHT*0.6)
+        unil = Tex(r"uniform would be $\tfrac12$", font_size=24, color=GREY_B).next_to(ax.c2p(-1.1, 0.5), LEFT, buff=0.1)
         m1 = MathTex(r"f_1(x_1)=\int_{\mathbb R}f(x_1,x_2)\,\mathrm dx_2", font_size=38).move_to([3.3, 2.8, 0])
         m1l = Tex(r"marginal density (\emph{Randdichte}), by Tonelli", font_size=28, color=GREY_B).next_to(m1, DOWN, buff=0.2)
         m2 = MathTex(r"f_1(x_1)=\frac2\pi\sqrt{1-x_1^2}\quad(|x_1|<1)", font_size=36, color=HI).next_to(m1l, DOWN, buff=0.35)
