@@ -601,8 +601,9 @@ class E5C04Beta(Chapter):
         e0l = MathTex(r"E_0=18.6\ \text{keV}", font_size=28).next_to(ax.c2p(18.63, 0.6), UP, buff=0.1)
         tri = MathTex(r"^3\text{H}\to{}^3\text{He}+e^-+\bar\nu_e", font_size=36).to_edge(UP, buff=0.4).shift(LEFT * 2.6)
         form = MathTex(r"\frac{\mathrm dN}{\mathrm dE_e}\propto p_eE_e\,(E_0-E_e)^2", font_size=40).next_to(tri, DOWN, buff=0.35)
-        qb = MathTex(r"Q_{\beta^-}=0.782\ \text{MeV}-\big[B(A,Z)-B(A,Z+1)\big]", font_size=30, color=GREY_A)
-        qb.next_to(form, DOWN, buff=0.3)
+        qb = VGroup(MathTex(r"Q_{\beta^-}=0.782\ \text{MeV}", font_size=30, color=GREY_A),
+                    MathTex(r"-\big[B(A,Z)-B(A,Z+1)\big]", font_size=30, color=GREY_A)
+                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to([4.2, 2.3, 0])
         ax2 = Axes(x_range=[0, 1000, 500], y_range=[0, 1.1, 0.5], x_length=3.6, y_length=3.0,
                    axis_config={"include_ticks": False}).move_to([4.6, -1.6, 0])
         line = Line(ax2.c2p(862, 0), ax2.c2p(862, 1.0), color=TEAL_C, stroke_width=6)
@@ -627,7 +628,7 @@ class E5C04Beta(Chapter):
         # ---- Kurie plot near the endpoint
         ax3 = Axes(x_range=[-10, 1, 2], y_range=[0, 10, 2], x_length=8, y_length=4.6,
                    axis_config={"include_ticks": False}).move_to([-1.4, -0.9, 0])
-        x3 = MathTex(r"E_e-E_0\ (\text{eV})", font_size=28).next_to(ax3.x_axis, DOWN, buff=0.2).align_to(ax3.x_axis, RIGHT)
+        x3 = MathTex(r"E_e-E_0\ (\text{eV})", font_size=28).next_to(ax3.x_axis, RIGHT, buff=0.2)
         y3 = MathTex(r"K(E_e)", font_size=28).next_to(ax3.y_axis, UP, buff=0.1)
         t0 = VGroup(*[MathTex(s, font_size=24, color=GREY_B).next_to(ax3.c2p(v, 0), DOWN, buff=0.12)
                       for v, s in ((-10, "-10"), (-5, "-5"))])
@@ -747,8 +748,8 @@ class E5C05Scattering(Chapter):
         ax = Axes(x_range=[0, 1000, 250], y_range=[0, 2000, 500], x_length=6.4, y_length=4.4,
                   axis_config={"include_ticks": True, "font_size": 22},
                   x_axis_config={"numbers_to_include": [250, 500, 750, 1000]},
-                  y_axis_config={"numbers_to_include": [500, 1000, 1500, 2000]}).move_to([-2.6, -1.1, 0])
-        xl = MathTex(r"E\ (\text{GeV})", font_size=28).next_to(ax.x_axis, DOWN, buff=0.45).align_to(ax.x_axis, RIGHT)
+                  y_axis_config={"numbers_to_include": [500, 1000, 1500, 2000]}).move_to([-2.6, -0.75, 0])
+        xl = MathTex(r"E_\text{beam}\ (\text{GeV})", font_size=28).next_to(ax.x_axis, DOWN, buff=0.4).align_to(ax.x_axis, RIGHT)
         yl = MathTex(r"\sqrt s\ (\text{GeV})", font_size=28).next_to(ax.y_axis, UP, buff=0.1)
         mp = 0.93827
         col = ax.plot(lambda E: 2 * E, x_range=[0, 1000, 5], color=YELLOW, stroke_width=4)

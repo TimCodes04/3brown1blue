@@ -53,9 +53,11 @@ def readout(label, fn, unit="", decimals=1, font_size=32, color=WHITE):
     num.next_to(lab, RIGHT, buff=0.12)
     g = VGroup(lab, num)
     if unit:
-        u = MathTex(unit, font_size=font_size, color=color).next_to(num, RIGHT, buff=0.1)
+        kw = {"aligned_edge": UP} if "circ" in unit else {}
+        bf = 0.04 if "circ" in unit else 0.1
+        u = MathTex(unit, font_size=font_size, color=color).next_to(num, RIGHT, buff=bf, **kw)
         g.add(u)
-        u.add_updater(lambda m: m.next_to(num, RIGHT, buff=0.1))
+        u.add_updater(lambda m: m.next_to(num, RIGHT, buff=bf, **kw))
     num.add_updater(lambda m: m.set_value(fn()).next_to(lab, RIGHT, buff=0.12))
     return g
 
@@ -138,7 +140,7 @@ class E3Ch06Interfaces(ChapterVideo):
         aread = readout(r"\alpha=", lambda: np.degrees(a.get_value()), r"{}^\circ", decimals=0, font_size=32)
         aread.move_to([-5.6, 2.45, 0])
 
-        tir_lab = Tex("total internal reflection", font_size=30, color=YELLOW).move_to(O + np.array([0.3, -2.2, 0]))
+        tir_lab = Tex("total internal reflection", font_size=26, color=YELLOW).move_to(O + np.array([1.75, -1.9, 0]))
         kl = {"n1": MathTex(r"n_1k_0", font_size=28, color=GREY_B), "n2": MathTex(r"n_2k_0", font_size=28, color=BLUE_C),
               "kp": MathTex(r"k_\parallel", font_size=30, color=YELLOW),
               "no": Tex(r"no $k_t$ fits", font_size=28, color=RED_C).move_to(K + np.array([-1.9, -1.85, 0]))}
@@ -236,15 +238,29 @@ class E3Ch06Interfaces(ChapterVideo):
         nr = MathTex(r"r=\frac{n_1-n_2}{n_1+n_2}", font_size=42).move_to([col, 2.7, 0])
         nrv = MathTex(r"\text{air}\to\text{glass: } r=-0.2,\ \ R=4\%", font_size=32).move_to([col, 1.75, 0])
         jump = Tex(r"phase jump $\pi$ at the denser medium", font_size=30, color=GREY_B).move_to([col, 1.15, 0])
+        al, w = ValueTracker(0.0), ValueTracker(0.0)
+
+        def Rv(k):
+            a = np.radians(al.get_value())
+            return (1 - w.get_value()) * fresnel(a, 1, 1.5)[k] + w.get_value() * fresnel(a, 1.5, 1)[k]
+
+        dS = always_redraw(lambda: Dot(ax.c2p(al.get_value(), Rv(0)), color=TEAL_C, radius=0.09))
+        dP = always_redraw(lambda: Dot(ax.c2p(al.get_value(), Rv(1)), color=ORANGE, radius=0.09))
+        ra = readout(r"\alpha=", lambda: al.get_value(), r"{}^\circ", decimals=1, font_size=30).move_to([2.3, -3.45, 0])
+        rs_ = readout(r"R_s=", lambda: Rv(0), decimals=3, font_size=30, color=TEAL_C).move_to([4.3, -3.45, 0])
+        rp_ = readout(r"R_p=", lambda: Rv(1), decimals=3, font_size=30, color=ORANGE).move_to([6.2, -3.45, 0])
         with self.say("How much is reflected follows from the same conditions: the Fresnel equations, separately for "
                       "s polarisation, perpendicular to the plane of incidence, and p, parallel to it. At normal "
                       "incidence both reduce to r equals n one minus n two over n one plus n two. From air into glass "
                       "r is minus zero point two: a phase jump of pi, and R equals four percent."):
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(head), run_time=1.2)
             self.play(Create(cs), Create(cp), FadeIn(ls), FadeIn(lp), run_time=2.5)
+            self.add(dS, dP)
+            self.play(FadeIn(ra), FadeIn(rs_), FadeIn(rp_), run_time=0.6)
+            self.play(al.animate.set_value(85.0), run_time=self.t_left(0.25))
+            self.play(al.animate.set_value(0.0), run_time=self.t_left(0.25))
             self.play(Write(nr), run_time=1.5)
-            self.wait(self.t_left(0.4))
-            self.play(FadeIn(nrv), FadeIn(jump), run_time=1)
+            self.play(FadeIn(nrv), FadeIn(jump), Indicate(rs_), run_time=min(1.5, self.t_left()))
 
         aB = np.degrees(np.arctan(1.5))
         bd = Dot(ax.c2p(aB, 0), color=YELLOW, radius=0.09)
@@ -258,16 +274,19 @@ class E3Ch06Interfaces(ChapterVideo):
         with self.say("Against the angle, R s rises steadily, but R p falls to zero at Brewster's angle, Brewsterwinkel: "
                       "tan alpha B equals n two over n one, fifty-six point three degrees. There the reflected and "
                       "refracted rays are perpendicular, so the reflected light is purely s polarised."):
-            self.play(Indicate(cp, color=YELLOW), run_time=1.5)
+            self.play(al.animate.set_value(aB), run_time=self.t_left(0.35))
             self.play(FadeIn(bd, scale=2), FadeIn(bl), Write(beq), run_time=2)
             self.play(FadeIn(bn), run_time=1)
+            self.play(al.animate.set_value(70.0), run_time=self.t_left(0.5))
+            self.play(al.animate.set_value(aB), run_time=self.t_left())
         with self.say("From inside the glass, Brewster's angle is thirty-three point seven degrees, and above "
                       "forty-one point eight degrees every polarisation is totally reflected."):
             bl.add_updater(lambda m: m.next_to(bd, UP, buff=0.15))
             self.play(Transform(head, head2), Transform(cs, cs2), Transform(cp, cp2),
                       bd.animate.move_to(ax.c2p(90 - aB, 0)), ls.animate.move_to(ax.c2p(24, 0.33)),
-                      lp.animate.move_to(ax.c2p(20, 0.1)), run_time=2.5)
+                      lp.animate.move_to(ax.c2p(20, 0.1)), w.animate.set_value(1.0), al.animate.set_value(90 - aB), run_time=2.5)
             self.play(Create(crit), FadeIn(critl), FadeIn(bn2), run_time=1.5)
+            self.play(al.animate.set_value(60.0), run_time=self.t_left(), rate_func=linear)
         self.wait(0.6)
         self.clear_all()
 
@@ -675,12 +694,40 @@ class E3Ch07Waveguides(ChapterVideo):
                 MathTex(r"1/\kappa=4.4\ \text{mm},\qquad 8.69\,\kappa=19.6\ \text{dB/cm}", font_size=32, color=YELLOW)]
         for r, y in zip(rows, [2.95, 2.0, 1.05, -0.2, -1.15, -2.05]):
             r.move_to([cx, y, 0])
+        # top view of the 22.9 mm guide: TE mode m = 1, E ~ sin(pi x/d) cos(k_z z - w t), zig-zag at 40.9 deg to z
+        sc = 0.12
+        Wv, Hv = 5.2, 22.9 * sc
+        Cv = np.array([-4.1, -0.6 - Hv / 2, 0])
+        kzv = 2 * PI / (30.0 / np.cos(np.radians(40.9)) * sc)
+        Zg, Xg = np.meshgrid(np.linspace(0, Wv, 260), np.linspace(Hv, 0, 140))
+        ph = Ticker(self, 4.0)
+        tv = lambda: field_rgba(np.sin(PI * Xg / Hv) * np.cos(kzv * Zg - ph()))
+        timg = field_image(tv(), Wv, Hv, Cv)
+        timg.add_updater(lambda m: setattr(m, "pixel_array", tv()))
+        tw = VGroup(*[Line([Cv[0] - Wv / 2, Cv[1] + s * Hv / 2, 0], [Cv[0] + Wv / 2, Cv[1] + s * Hv / 2, 0], color=GREY_A, stroke_width=5)
+                      for s in (1, -1)])
+        z0, zz, up = Cv[0] - Wv / 2, [], True
+        tz = Hv / np.tan(np.radians(40.9))
+        pts = [[z0, Cv[1] - Hv / 2]]
+        while pts[-1][0] < Cv[0] + Wv / 2 - 1e-6:
+            zn = min(pts[-1][0] + tz, Cv[0] + Wv / 2)
+            frac = (zn - pts[-1][0]) / tz
+            yn = pts[-1][1] + (1 if up else -1) * frac * Hv
+            pts.append([zn, yn])
+            up = not up
+        tzig = poly(pts, color=WHITE, width=2.5)
+        tlab = Tex(r"top view along $z$: mode $m=1$", font_size=22, color=GREY_B).move_to([Cv[0], -0.35, 0])
         with self.say("With metal walls the hard-wall model is exact. Microwaves at ten gigahertz, lambda three "
                       "centimetres, in a guide twenty-two point nine millimetres wide: two d over lambda is one point "
                       "five three, so only m equals one runs, zig-zagging at forty-one degrees."):
             self.play(Create(rect), GrowArrow(Ev), FadeIn(El), GrowFromCenter(br), FadeIn(brl), FadeIn(rows[0]), run_time=1.5)
-            self.play(FadeIn(rows[1]), run_time=self.t_left(0.4))
-            self.play(FadeIn(rows[2]), run_time=1)
+            self.add(timg)
+            self.play(FadeIn(timg), Create(tw), FadeIn(tlab), FadeIn(rows[1]), run_time=1.5)
+            self.wait(self.t_left(0.4))
+            self.play(FadeIn(rows[2]), Create(tzig), run_time=min(1.5, self.t_left()))
+            self.wait(self.t_left())
+        ph.stop()
+        timg.clear_updaters()
 
         kap = PI / 10.2 * np.sqrt(1 - (2 * 10.2 / 30.0) ** 2)          # 1/mm
         dax = Axes(x_range=[0, 20, 5], y_range=[0, 1, 0.5], x_length=5.4, y_length=1.9,
@@ -697,7 +744,8 @@ class E3Ch07Waveguides(ChapterVideo):
                       "power drops by almost twenty decibels per centimetre."):
             br2 = Brace(Rectangle(width=10.2 * 0.12, height=22.9 * 0.12).move_to(Rc), DOWN, buff=0.12)
             brl2 = MathTex(r"d=10.2\ \text{mm}", font_size=28).next_to(br2, DOWN, buff=0.08)
-            self.play(Rotate(rect, PI / 2), Transform(br, br2), Transform(brl, brl2), run_time=1.5)
+            self.play(Rotate(rect, PI / 2), Transform(br, br2), Transform(brl, brl2),
+                      FadeOut(timg), FadeOut(tw), FadeOut(tzig), FadeOut(tlab), run_time=1.5)
             self.play(FadeIn(rows[3]), run_time=0.8)
             self.play(Create(dax), FadeIn(dxl), FadeIn(dyl), Create(dc), FadeIn(rows[4]), run_time=1.5)
             self.play(Create(mk), FadeIn(mkl), FadeIn(rows[5]), run_time=1)

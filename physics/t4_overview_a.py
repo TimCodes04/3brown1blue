@@ -214,7 +214,15 @@ class T4C02Potentials(Chapter):
             self.play(Create(tan), FadeIn(touch), FadeIn(sl), run_time=1.5)
             self.play(FadeIn(icpt, scale=2), FadeIn(il), run_time=1)
             self.play(T.animate.set_value(2.2), run_time=self.t_left(0.9))
-        trace = TracedPath(gd.get_center, stroke_color=YELLOW, stroke_width=4)
+        seen = [2.2, 2.2]
+
+        def swept():
+            seen[0] = min(seen[0], T.get_value()); seen[1] = max(seen[1], T.get_value())
+            if seen[1] - seen[0] < 0.01:
+                return VMobject()
+            return gax.plot(lambda t: 0.5 - t ** 2 / 2, x_range=[seen[0], seen[1], 0.01], color=YELLOW, stroke_width=4)
+
+        trace = always_redraw(swept)
         fdef = MathTex(r"F(T,V,N)=E-TS", r",\qquad S=-\frac{\partial F}{\partial T}", font_size=40).to_edge(UP, buff=0.3)
         fdef[0].set_color(YELLOW)
         with self.say("That intercept is the free energy F, now a function of T, V and N. Sweep the slope and "
@@ -464,14 +472,14 @@ class T4C03Engines(Chapter):
         hp = VGroup(
             MathTex(r"\text{heat pump: }\ \frac{|Q_{\text{out}}|}{W}=\frac{T_1}{T_1-T_2}", font_size=38),
             MathTex(r"0^\circ\text{C}\to20^\circ\text{C}:\ \frac{293}{20}\approx15", font_size=32, color=GREY_B),
-            Tex(r"Planck--Kelvin: no cycle turns heat from one reservoir entirely into work", font_size=26),
-            Tex(r"Clausius: heat does not flow from cold to hot by itself", font_size=26),
+            Tex(r"Planck--Kelvin: no cycle turns heat from one reservoir\\ entirely into work", font_size=28),
+            Tex(r"Clausius: heat does not flow from cold to hot by itself", font_size=28),
         ).arrange(DOWN, buff=0.35).next_to(etab, DOWN, buff=0.5)
         hp[2:].set_color(TEAL_B)
         for m in hp:
-            if m.width > 7.4:
-                m.scale_to_fit_width(7.4)
-        hp.next_to(etab, DOWN, buff=0.5).set_x(3.3)
+            if m.width > 6.8:
+                m.scale_to_fit_width(6.8)
+        hp.arrange(DOWN, buff=0.35).next_to(etab, DOWN, buff=0.5).set_x(3.3)
         with self.say("Run the cycle backwards and it is a heat pump. The heat delivered per work is T one over T "
                       "one minus T two: heating a room at twenty degrees with outside air at zero, about fifteen. "
                       "Behind all of this stand the classic forms of the second law: no cycle turns heat from a "

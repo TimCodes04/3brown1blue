@@ -505,10 +505,11 @@ class M3C09Residues(Chapter):
         r2 = MathTex(r"\int_{-\infty}^\infty\frac{\cos x}{1+x^2}\,\mathrm dx=\operatorname{Re}\,2\pi i\operatorname{Res}_i\frac{e^{iz}}{1+z^2}=\frac\pi e",
                      font_size=32).move_to([3.3, -0.5, 0])
         r2.scale_to_fit_width(min(r2.width, 7.0))
-        jl = Tex(r"Jordan: $\big|\int_{\text{arc}}f e^{i\omega z}\big|\le\frac{\pi}{\omega}\max_{\text{arc}}|f|$", font_size=30,
+        jl = Tex(r"Jordan: $\big|\int_{\text{arc}}f e^{i\omega z}\,\mathrm dz\big|\le\frac{\pi}{\omega}\max_{\text{arc}}|f|$", font_size=30,
                  color=GREY_B).next_to(r2, DOWN, buff=0.25)
         tr = MathTex(r"\int_0^{2\pi}\!f(\cos\varphi,\sin\varphi)\,\mathrm d\varphi:\ \ z=e^{i\varphi},\ "
-                     r"\cos\varphi=\tfrac12(z+\tfrac1z),\ \mathrm d\varphi=\tfrac{\mathrm dz}{iz}", font_size=30).to_edge(DOWN, buff=0.25)
+                     r"\cos\varphi=\tfrac12(z+\tfrac1z),\ \mathrm d\varphi=\tfrac{\mathrm dz}{iz}", font_size=30)
+        tr.scale_to_fit_width(min(tr.width, 8.4)).to_corner(DR, buff=0.3)
         with self.say("This evaluates real integrals. If the denominator of a rational function has degree at least two "
                       "more than the numerator, close the real line with a semicircle in the upper half plane. On the "
                       "arc, f falls like one over R squared while the arc is only pi R long, so its contribution "
@@ -522,8 +523,9 @@ class M3C09Residues(Chapter):
                       "omega times the maximum of f, so slower decay suffices: the integral of cosine x over one plus x "
                       "squared is pi over e. Integrals over a full period of sine and cosine become unit circle "
                       "integrals, with z equal to e to the i phi."):
-            self.play(Write(r2), run_time=2.5)
-            self.play(FadeIn(jl), run_time=1.5)
+            self.play(FadeOut(bnd), RT.animate.set_value(1.6), run_time=1.2)
+            self.play(Write(r2), run_time=2.0)
+            self.play(FadeIn(jl), run_time=1.3)
             self.wait(self.t_left(0.35))
             self.play(FadeIn(tr), run_time=1.5)
         self.clear_all()

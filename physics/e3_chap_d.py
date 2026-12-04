@@ -33,11 +33,13 @@ def photon(start, end, color=YELLOW, waves=4, amp=0.12, sw=3):
 def readout(label, value, decimals=2, fs=30, unit=None, color=WHITE):
     """Label + DecimalNumber (+ unit) in a row.  Returns (group, number)."""
     lab = MathTex(label, font_size=fs, color=color)
-    num = DecimalNumber(value, num_decimal_places=decimals, font_size=fs, color=color)
+    num = DecimalNumber(value, num_decimal_places=decimals, font_size=fs, color=color, group_with_commas=False)
     parts = [lab, num]
     if unit:
         parts.append(MathTex(unit, font_size=fs, color=color))
     g = VGroup(*parts).arrange(RIGHT, buff=0.12)
+    if unit and unit.startswith("^"):
+        parts[2].next_to(num, RIGHT, buff=0.05).align_to(num, UP).shift(UP * 0.05)
     return g, num
 
 
@@ -376,7 +378,7 @@ class E3Ch17Polarisation(ChapterVideo):
         vs = always_redraw(lambda: arrow_or_dot(C, C + np.array([2 * r * np.cos(t.get_value()), 0, 0]), EC, sw=6, tip=0.15))
         dec = MathTex(r"E_0\begin{pmatrix}\cos\tau\\ \sin\tau\end{pmatrix}", r"+",
                       r"E_0\begin{pmatrix}\cos\tau\\ -\sin\tau\end{pmatrix}", r"=",
-                      r"\begin{pmatrix}2E_0\cos\tau\\ 0\end{pmatrix}", font_size=34).move_to([3.4, 1.9, 0])
+                      r"\begin{pmatrix}2E_0\cos\tau\\ 0\end{pmatrix}", font_size=34).move_to([3.1, 1.9, 0])
         dec[0].set_color(BLUE_C)
         dec[2].set_color(GREEN_C)
         dec[4].set_color(EC)
@@ -435,7 +437,7 @@ class E3Ch17Polarisation(ChapterVideo):
         K = 1.4
         th = ValueTracker(0.0)
         ne = lambda t: 1 / np.sqrt(np.cos(t) ** 2 / no ** 2 + np.sin(t) ** 2 / npar ** 2)
-        oax = DashedLine(O + DOWN * 2.7, O + UP * 2.7, color=GREY_B, stroke_width=2)
+        oax = DashedLine(O + DOWN * 2.35, O + UP * 2.7, color=GREY_B, stroke_width=2)
         oaxl = Tex("optic axis", font_size=26, color=GREY_B).next_to(O + UP * 2.7, LEFT, buff=0.1)
         circ = DashedVMobject(Circle(radius=K * no, color=BLUE_C, stroke_width=2.5).move_to(O), num_dashes=60)
         ell = Ellipse(width=2 * K * no, height=2 * K * npar, color=YELLOW, stroke_width=3).move_to(O)
@@ -514,7 +516,7 @@ class E3Ch17Polarisation(ChapterVideo):
         st = VGroup(Tex("linear", font_size=30), Tex("circular", font_size=30, color=YELLOW),
                     Tex(r"linear, mirrored at the axis", font_size=30, color=YELLOW))
         for m in st:
-            m.move_to([3.4, 1.85, 0])
+            m.move_to([3.4, 2.15, 0])
         with self.say("A wave plate is a crystal slice with the optic axis in its surface. It delays one component by "
                       "delta phi equals two pi d over lambda, times n e minus n o, and leaves the amplitudes alone. "
                       "Send in linear light at forty-five degrees to the axis. After a quarter-wave of delay the light "
@@ -596,8 +598,8 @@ class E3Ch18NonlinearOptics(ChapterVideo):
             hs = [a2 / 2, 1 + 0.75 * a3, a2 / 2, a3 / 4]
             g = VGroup()
             for i, h in enumerate(hs):
-                if h > 0.005:
-                    g.add(Rectangle(width=0.32, height=h * axS.y_length / 1.4, fill_color=cols[i], fill_opacity=0.85,
+                if True:
+                    g.add(Rectangle(width=0.32, height=max(0.01, h * axS.y_length / 1.4), fill_color=cols[i], fill_opacity=0.85,
                                     stroke_width=0).move_to(axS.c2p(i, 0), aligned_edge=DOWN))
             return g
 
@@ -1106,7 +1108,7 @@ class E3Ch20ThermalRadiation(ChapterVideo):
         umax = u(2897.77 / 6000, 6000)
         ax = Axes(x_range=[0, 3, 0.5], y_range=[0, 1.1, 0.5], x_length=7.0, y_length=4.4,
                   axis_config={"include_ticks": False}).move_to([-2.9, -0.9, 0])
-        xl = MathTex(r"\lambda\ (\mu\text{m})", font_size=28).next_to(ax.c2p(3, 0), UP, buff=0.15)
+        xl = MathTex(r"\lambda\ (\mu\text{m})", font_size=28).next_to(ax.c2p(3, 0), UP, buff=0.35)
         yl = MathTex(r"u(\lambda,T)", font_size=28).next_to(ax.c2p(0, 1.1), RIGHT, buff=0.15)
         ticks = VGroup(*[MathTex(s, font_size=24).next_to(ax.c2p(v, 0), DOWN, buff=0.35)
                          for v, s in [(1, "1"), (2, "2"), (3, "3")]])
@@ -1304,8 +1306,8 @@ class E3Ch21Laser(ChapterVideo):
             for y in ys:
                 g.add(Line([x0 - 1.4, base + y, 0], [x0 + 0.6, base + y, 0], color=WHITE, stroke_width=3))
             for y, N in zip(ys, pops):
-                if N > 0.01:
-                    g.add(Rectangle(width=1.8 * N, height=0.2, stroke_width=0, fill_color=TEAL_C, fill_opacity=0.85)
+                if True:
+                    g.add(Rectangle(width=max(0.02, 1.8 * N), height=0.2, stroke_width=0, fill_color=TEAL_C, fill_opacity=0.85)
                           .move_to([x0 - 1.35, base + y + 0.12, 0], aligned_edge=LEFT))
             a, b = pump
             g.add(Arrow([x0 + 0.9, base + ys[a], 0], [x0 + 0.9, base + ys[b], 0], buff=0.03, color=BLUE_C, stroke_width=4,

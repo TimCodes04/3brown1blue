@@ -256,7 +256,8 @@ class E6C02Lattices(Chapter):
             self.play(Create(cell), FadeIn(cl), run_time=1.5)
             self.play(Transform(cell, alt), run_time=1.5)
             self.play(Create(spokes), run_time=1.5)
-            self.play(DrawBorderThenFill(ws), FadeIn(wsl), FadeOut(spokes), run_time=self.t_left())
+            self.play(DrawBorderThenFill(ws), FadeIn(wsl), FadeOut(spokes), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- cubic lattices
@@ -296,7 +297,8 @@ class E6C02Lattices(Chapter):
                       "seventy-four percent. Diamond, silicon and sodium chloride are fcc with a two-atom basis."):
             for c in cubes:
                 self.play(Create(c), run_time=1.2)
-            self.play(LaggedStart(*[FadeIn(t) for t in tab], lag_ratio=0.08), run_time=self.t_left())
+            self.play(LaggedStart(*[FadeIn(t) for t in tab], lag_ratio=0.08), run_time=2.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- reciprocal lattice of the hexagonal net, Brillouin zone
@@ -337,7 +339,8 @@ class E6C02Lattices(Chapter):
             self.play(Write(beq), run_time=2.5)
             self.play(FadeIn(recip), FadeIn(kt), GrowArrow(rb1), GrowArrow(rb2), FadeIn(lb1), FadeIn(lb2),
                       run_time=self.t_left(0.5))
-            self.play(DrawBorderThenFill(bz), FadeIn(bzl), run_time=self.t_left())
+            self.play(DrawBorderThenFill(bz), FadeIn(bzl), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- lattice planes <-> reciprocal vectors (square net)
@@ -386,7 +389,8 @@ class E6C02Lattices(Chapter):
                 self.play(Transform(P, Q), run_time=1.5)
                 self.wait(0.3)
             self.play(FadeIn(dtxt[1]), run_time=1)
-            self.play(FadeIn(dtxt[2]), run_time=self.t_left())
+            self.play(FadeIn(dtxt[2]), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
 
@@ -466,7 +470,8 @@ class E6C03Diffraction(Chapter):
                       " the Laue method. With K equals two k sine theta, and G equals two pi n over d, the Laue "
                       "condition becomes Bragg's law: two d sine theta equals n lambda."):
             self.play(ang.animate.set_value(0.55), run_time=self.t_left(0.55), rate_func=linear)
-            self.play(FadeIn(left[3]), FadeIn(left[4]), run_time=self.t_left())
+            self.play(FadeIn(left[3]), FadeIn(left[4]), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- structure factor: reflections in the (hk0) plane
@@ -598,7 +603,8 @@ class E6C04Phonons(Chapter):
             self.play(Create(alias), FadeIn(al), FadeIn(al0), run_time=1.5)
             self.wait(self.t_left(0.45))
             self.play(FadeOut(alias), FadeOut(al), FadeOut(al0), q.animate.set_value(1.0), run_time=1.5)
-            self.play(FadeIn(vg), run_time=self.t_left())
+            self.play(FadeIn(vg), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- diatomic chain, M2 = 2 M1
@@ -683,7 +689,8 @@ class E6C04Phonons(Chapter):
             self.play(qq.animate.set_value(0.999), FadeIn(gap), FadeIn(gl[0]), FadeIn(gl[1]), FadeIn(bul[1]),
                       run_time=2)
             self.wait(self.t_left(0.4))
-            self.play(FadeIn(bul[2]), run_time=self.t_left())
+            self.play(FadeIn(bul[2]), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- phonons and inelastic scattering
@@ -726,7 +733,8 @@ class E6C04Phonons(Chapter):
             self.play(FadeIn(pts), GrowArrow(a_k0), FadeIn(labs[0]), run_time=1)
             self.play(Write(ph[1]), GrowArrow(a_G), FadeIn(labs[2]), GrowArrow(a_q), FadeIn(labs[3]), run_time=2)
             self.play(GrowArrow(a_k), FadeIn(labs[1]), run_time=1)
-            self.play(FadeIn(side), run_time=self.t_left())
+            self.play(FadeIn(side), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
 
@@ -784,7 +792,8 @@ class E6C05HeatCapacity(Chapter):
             self.play(Create(ax), FadeIn(wl), FadeIn(Dl), run_time=1)
             self.play(Create(Dd), Create(cut), FadeIn(wD), Write(deq), run_time=2.5)
             self.wait(self.t_left(0.5))
-            self.play(Create(ein), FadeIn(einl), run_time=self.t_left())
+            self.play(Create(ein), FadeIn(einl), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- C_V(T): Debye vs Einstein, linear and log-log
@@ -848,7 +857,8 @@ class E6C05HeatCapacity(Chapter):
             self.play(Create(cE), FadeIn(lE), Create(lE_c), FadeIn(ex), run_time=2.5)
             th = MathTex(r"\Theta:\ \text{C}\ 2250\,\text{K},\ \text{Cu}\ 347\,\text{K},\ \text{Pb}\ 105\,\text{K}",
                          font_size=30, color=GREY_B).next_to(cv, DOWN, buff=0.2)
-            self.play(FadeIn(th), run_time=self.t_left())
+            self.play(FadeIn(th), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- anharmonicity: thermal conductivity of a dielectric crystal (model curve)
@@ -898,5 +908,6 @@ class E6C05HeatCapacity(Chapter):
             self.play(Create(curve), FadeIn(sk), run_time=self.t_left(0.4))
             self.play(FadeIn(r3), run_time=1)
             self.play(FadeIn(r2), run_time=1)
-            self.play(FadeIn(r1), run_time=self.t_left())
+            self.play(FadeIn(r1), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()

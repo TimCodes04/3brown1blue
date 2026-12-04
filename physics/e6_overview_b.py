@@ -55,10 +55,10 @@ class E6C06FreeElectrons(Chapter):
         ky = Arrow(Ok + DOWN * 3.0, Ok + UP * 3.1, buff=0, stroke_width=2, color=GREY_C, max_tip_length_to_length_ratio=0.03)
         kxl = MathTex("k_x", font_size=28).next_to(kx.get_end(), DOWN, buff=0.1)
         kyl = MathTex("k_y", font_size=28).next_to(ky.get_end(), LEFT, buff=0.1)
-        spb = BraceBetweenPoints(Ok + sp * np.array([5, -9.3, 0]), Ok + sp * np.array([6, -9.3, 0]), DOWN)
-        spl = MathTex(r"\tfrac{2\pi}{L}", font_size=28).next_to(spb, DOWN, buff=0.05)
+        spb = BraceBetweenPoints(Ok + sp * np.array([5, 9.3, 0]), Ok + sp * np.array([6, 9.3, 0]), UP)
+        spl = MathTex(r"\tfrac{2\pi}{L}", font_size=28).next_to(spb, UP, buff=0.05)
         kfl = always_redraw(lambda: MathTex("k_F", font_size=32, color=YELLOW).move_to(
-            Ok + (kf.get_value() + 0.35) * np.array([0.71, 0.71, 0])))
+            Ok + (kf.get_value() + 0.5) * np.array([0.71, 0.71, 0])))
         eqs = VGroup(
             Tex(r"2 electrons per $\mathbf k$ (spin)", font_size=32),
             MathTex(r"k_F=(3\pi^2n)^{1/3},\qquad E_F=\frac{\hbar^2k_F^2}{2m}", font_size=38),
@@ -83,7 +83,8 @@ class E6C06FreeElectrons(Chapter):
                       "two thousand kelvin. Even at room temperature, the electron gas sits deep in its ground state."):
             self.play(Write(eqs[1]), run_time=2)
             self.play(Write(eqs[2]), run_time=1.5)
-            self.play(FadeIn(cu), run_time=self.t_left())
+            self.play(FadeIn(cu), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- density of states and Fermi-Dirac smearing
@@ -160,7 +161,8 @@ class E6C06FreeElectrons(Chapter):
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(rt[1]), run_time=1.5)
             self.play(LaggedStart(*[FadeIn(p, scale=0.5) for p in pts], lag_ratio=0.1), run_time=1.5)
             self.play(Create(line), run_time=1)
-            self.play(FadeIn(gd), FadeIn(gl), Create(tri), FadeIn(bl), FadeIn(rt[2]), run_time=self.t_left())
+            self.play(FadeIn(gd), FadeIn(gl), Create(tri), FadeIn(bl), FadeIn(rt[2]), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
 
@@ -203,7 +205,8 @@ class E6C07Bands(Chapter):
             self.play(FadeIn(eqs), Create(env), Create(cp), FadeIn(labs[2]), run_time=2)
             self.play(FadeIn(rt[0]), FadeIn(rt[1]), run_time=self.t_left(0.4))
             self.play(FadeIn(rt[2]), run_time=self.t_left(0.4))
-            self.play(FadeIn(rt[3]), run_time=self.t_left())
+            self.play(FadeIn(rt[3]), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- nearly free electrons: gaps open, fold into the first zone
@@ -254,7 +257,8 @@ class E6C07Bands(Chapter):
             self.play(FadeOut(free), FadeOut(zones[0]), FadeOut(zones[1]), FadeOut(zones[4]), FadeOut(zones[5]),
                       FadeIn(rz), run_time=1)
             self.play(*anims, run_time=2.5)
-            self.play(FadeIn(shades), run_time=self.t_left())
+            self.play(FadeIn(shades), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- tight binding: an atomic level spreads into a band
@@ -284,7 +288,7 @@ class E6C07Bands(Chapter):
                  ("semiconductor", [(-1.2, -0.25, 1.0), (0.25, 1.2, 0.0)]),
                  ("semimetal", [(-1.2, 0.15, 1.2 / 1.35), (-0.15, 1.2, 0.15 / 1.35)])]
         for i, (name, bs) in enumerate(specs):
-            x = 1.55 + 1.45 * i
+            x = 1.35 + 1.55 * i
             g = VGroup()
             for lo, hi, fill in bs:
                 w = 0.9 if name != "semimetal" else 0.42
@@ -295,9 +299,9 @@ class E6C07Bands(Chapter):
                     fh = (hi - lo) * fill
                     g.add(Rectangle(width=w, height=fh, stroke_width=0, fill_color=BLUE_C, fill_opacity=0.7)
                           .move_to([xc, -1.5 + lo + fh / 2, 0]))
-            g.add(Tex(name, font_size=26).move_to([x, -3.4, 0]))
+            g.add(Tex(name, font_size=23).move_to([x, -3.4, 0]))
             pan.add(g)
-        ef = DashedLine([0.95, -1.5, 0], [6.85, -1.5, 0], color=YELLOW, stroke_width=2)
+        ef = DashedLine([0.8, -1.5, 0], [6.85, -1.5, 0], color=YELLOW, stroke_width=2)
         efl = MathTex("E_F", font_size=26, color=YELLOW).next_to(ef, LEFT, buff=0.08)
         with self.say("The opposite limit starts from atoms. Brought together, each atomic level spreads into a band "
                       "through the overlap of neighbouring orbitals. For s states on a simple cubic lattice, E equals E"
@@ -313,7 +317,8 @@ class E6C07Bands(Chapter):
                       "Overlapping bands, as in magnesium, give a metal anyway, or a semimetal like bismuth."):
             for g in pan:
                 self.play(FadeIn(g, shift=UP * 0.2), run_time=self.t_left(0.22))
-            self.play(Create(ef), FadeIn(efl), run_time=self.t_left())
+            self.play(Create(ef), FadeIn(efl), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
 
@@ -415,7 +420,8 @@ class E6C08Transport(Chapter):
                       "part that grows like T to the fifth at low temperature and linearly above Theta."):
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(mat), run_time=1)
             self.play(LaggedStart(*[Create(c) for c in curves], lag_ratio=0.3), run_time=2)
-            self.play(FadeIn(res), FadeIn(t5), FadeIn(tl), run_time=self.t_left())
+            self.play(FadeIn(res), FadeIn(t5), FadeIn(tl), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- Hall effect and Wiedemann-Franz
@@ -466,7 +472,8 @@ class E6C08Transport(Chapter):
         with self.say("Since the same electrons carry heat, thermal and electrical conductivity have a universal ratio:"
                       " Lambda over sigma equals L T, with the Lorenz number two point four four times ten to the minus"
                       " eight watt ohm per kelvin squared. That is the Wiedemann-Franz law."):
-            self.play(Write(wf), FadeIn(wfl), tt.animate.set_value(3.2), run_time=self.t_left(), rate_func=linear)
+            self.play(Write(wf), FadeIn(wfl), tt.animate.set_value(2.9), run_time=2.5, rate_func=linear)
+            self.play(tt.animate.set_value(3.2), run_time=self.t_left(), rate_func=linear)
         self.clear_all()
 
 
@@ -509,7 +516,8 @@ class E6C09Semiconductors(Chapter):
             self.wait(self.t_left(0.35))
             self.play(FadeIn(gB), FadeIn(ge), run_time=1.2)
             self.play(GrowArrow(ph2), FadeIn(p2l), run_time=1)
-            self.play(GrowArrow(pn2), FadeIn(pnl), run_time=self.t_left())
+            self.play(GrowArrow(pn2), FadeIn(pnl), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- carrier statistics: D(E) f(E)
@@ -615,7 +623,8 @@ class E6C09Semiconductors(Chapter):
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(sk), run_time=1)
             self.play(Create(curve), run_time=self.t_left(0.5))
             self.play(FadeIn(r3), Create(nd), FadeIn(ndl), run_time=self.t_left(0.5))
-            self.play(FadeIn(r1), run_time=self.t_left())
+            self.play(FadeIn(r1), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- p-n junction: band bending and diode characteristic
@@ -747,7 +756,8 @@ class E6C10Superconductivity(Chapter):
                       "superconductivity breaks down."):
             self.play(Write(rt[2]), Create(bax), FadeIn(bxl), FadeIn(byl), run_time=2)
             self.play(Create(bcur), Create(lamd), FadeIn(lamdl), run_time=1.5)
-            self.play(Write(rt[1]), run_time=self.t_left())
+            self.play(Write(rt[1]), run_time=2.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- BCS: pairs, gap, flux quantum
@@ -790,7 +800,8 @@ class E6C10Superconductivity(Chapter):
             self.wait(self.t_left(0.3))
             self.play(FadeIn(rt[3]), run_time=1.5)
             self.wait(self.t_left(0.3))
-            self.play(FadeIn(rt[4]), run_time=self.t_left())
+            self.play(FadeIn(rt[4]), run_time=1.5)
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- Weiss molecular field: graphical solution of m = tanh(m Tc / T)

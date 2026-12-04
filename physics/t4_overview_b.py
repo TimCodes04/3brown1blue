@@ -249,7 +249,7 @@ class T4C07IdealGas(Chapter):
         tv = 200.0
         cv = lambda x: 1.5 + c_rot(10 ** x) + einstein(tv / 10 ** x)
         cx = Axes(x_range=[-1, 3.5, 1], y_range=[0, 4.2, 1], x_length=8.6, y_length=4.0,
-                  axis_config={"include_ticks": False}).move_to([-2.2, -1.3, 0])
+                  axis_config={"include_ticks": False}).move_to([-1.75, -1.3, 0])
         cxl = VGroup(MathTex(r"\log T", font_size=30).next_to(cx.x_axis, RIGHT, buff=0.1),
                      MathTex(r"C_V/Nk_B", font_size=30).next_to(cx.y_axis, UP, buff=0.1))
         curve = cx.plot(cv, x_range=[-1, 3.5, 0.01], color=YELLOW, stroke_width=4)
@@ -314,7 +314,7 @@ class T4C08Spins(Chapter):
     def construct(self):
         self.card(8, "Spins and the Ising chain", "Paramagnet, Ising-Kette")
         ax = Axes(x_range=[0, 4, 1], y_range=[0, 1.15, 0.5], x_length=7.2, y_length=4.4,
-                  axis_config={"include_ticks": False}).move_to([-3.0, -0.8, 0])
+                  axis_config={"include_ticks": False}).move_to([-2.6, -0.8, 0])
         axl = VGroup(MathTex(r"\mu B/k_BT", font_size=30).next_to(ax.x_axis, RIGHT, buff=0.1),
                      MathTex(r"M/N\mu", font_size=30).next_to(ax.y_axis, UP, buff=0.1))
         th = ax.plot(np.tanh, x_range=[0, 4], color=YELLOW, stroke_width=4)
@@ -325,7 +325,7 @@ class T4C08Spins(Chapter):
         dot = always_redraw(lambda: Dot(ax.c2p(x.get_value(), np.tanh(x.get_value())), color=WHITE))
         lv, bars = levels_inset(4.0, -2.6, -1.1, (r"-\mu B", r"+\mu B"),
                                 lambda: (np.exp(x.get_value()) / (2 * np.cosh(x.get_value())),
-                                         np.exp(-x.get_value()) / (2 * np.cosh(x.get_value()))))
+                                         np.exp(-x.get_value()) / (2 * np.cosh(x.get_value()))), w=1.6)
         eqs = VGroup(
             MathTex(r"Z_1=2\cosh\beta\mu B", font_size=38),
             MathTex(r"M=N\mu\tanh\frac{\mu B}{k_BT}", font_size=40, color=YELLOW),
@@ -347,7 +347,7 @@ class T4C08Spins(Chapter):
         # ---- Schottky anomaly
         C = lambda t: (1 / (2 * t)) ** 2 / np.cosh(1 / (2 * t)) ** 2
         sx = Axes(x_range=[0, 2.5, 0.5], y_range=[0, 0.5, 0.1], x_length=7.2, y_length=4.4,
-                  axis_config={"include_ticks": False}).move_to([-3.0, -0.8, 0])
+                  axis_config={"include_ticks": False}).move_to([-2.6, -0.8, 0])
         sxl = VGroup(MathTex(r"k_BT/\Delta", font_size=30).next_to(sx.x_axis, RIGHT, buff=0.1),
                      MathTex(r"C/Nk_B", font_size=30).next_to(sx.y_axis, UP, buff=0.1))
         sc = sx.plot(C, x_range=[0.03, 2.5, 0.005], color=ORANGE, stroke_width=4)
@@ -401,7 +401,7 @@ class T4C08Spins(Chapter):
         mx = Axes(x_range=[-1, 1, 0.5], y_range=[-1.1, 1.1, 0.5], x_length=5.2, y_length=3.8,
                   axis_config={"include_ticks": False}).move_to([3.5, -1.5, 0])
         mxl = VGroup(MathTex(r"h/J", font_size=28).next_to(mx.x_axis, RIGHT, buff=0.08),
-                     MathTex(r"m", font_size=28).next_to(mx.y_axis, UP, buff=0.08))
+                     MathTex(r"m", font_size=28).next_to(mx.y_axis.get_top(), LEFT, buff=0.15))
         mf = lambda h, T: np.sinh(h / T) / np.sqrt(np.sinh(h / T) ** 2 + np.exp(-4 / T))
         curves = VGroup(*[mx.plot(lambda h, T=T: mf(h, T), x_range=[-1, 1, 0.002], color=c, stroke_width=3)
                           for T, c in ((2.0, RED_C), (1.0, ORANGE), (0.5, BLUE_C))])
@@ -414,7 +414,7 @@ class T4C08Spins(Chapter):
             self.play(LaggedStart(*[Create(c) for c in curves], lag_ratio=0.4), FadeIn(cl), run_time=2.5)
             self.play(Write(res), run_time=1.5)
         wall = DashedLine([xs[6] + 0.275, 2.2, 0], [xs[6] + 0.275, 3.3, 0], color=YELLOW)
-        wl = MathTex(r"+2J", font_size=30, color=YELLOW).next_to(wall, RIGHT, buff=0.12).shift(UP * 0.35)
+        wl = MathTex(r"+2J", font_size=30, color=YELLOW).next_to(wall, UP, buff=0.08)
         dw = MathTex(r"\Delta F=2J-k_BT\ln N<0", font_size=36, color=YELLOW).next_to(zt, DOWN, buff=0.5)
         with self.say("The reason is the domain wall. Flipping half the chain costs only two J of energy, but the "
                       "wall can sit at any of N places, which is an entropy of k B log N. For a long chain the "
@@ -455,8 +455,20 @@ class T4C09QuantumGases(Chapter):
                       "epsilon minus mu, plus one for fermions, minus one for bosons. When all occupations are "
                       "small, both reduce to the classical Boltzmann factor: that is the regime n lambda T cubed "
                       "much less than one."):
-            self.play(FadeIn(sg[0]), FadeIn(sg[1]), run_time=1.5)
+            ladders = VGroup()
+            for xc, occs, col, name in ((-4.4, (1, 1, 1, 0, 0), BLUE_C, "fermions"),
+                                        (-1.0, (4, 2, 1, 1, 0), ORANGE, "bosons")):
+                g = VGroup()
+                for i, nk in enumerate(occs):
+                    y = -1.6 + 0.75 * i
+                    g.add(Line([xc - 1.0, y, 0], [xc + 1.0, y, 0], color=GREY_B, stroke_width=3))
+                    g.add(*[Dot([xc + 0.26 * (j - (nk - 1) / 2), y + 0.14, 0], radius=0.09, color=col) for j in range(nk)])
+                g.add(Tex(name, font_size=30, color=col).move_to([xc, -2.25, 0]))
+                ladders.add(g)
+            self.play(LaggedStart(*[FadeIn(g, shift=UP * 0.2) for g in ladders], lag_ratio=0.5),
+                      FadeIn(sg[0]), FadeIn(sg[1]), run_time=2)
             self.wait(self.t_left(0.4))
+            self.play(FadeOut(ladders), run_time=0.6)
             self.play(Write(occ), Create(ax), FadeIn(axl), run_time=2)
             self.play(Create(fd), FadeIn(lab[1]), Create(be), FadeIn(lab[0]), run_time=2)
             self.wait(self.t_left(0.45))
@@ -509,7 +521,7 @@ class T4C09QuantumGases(Chapter):
 
         # ---- Bose-Einstein condensation
         bx = Axes(x_range=[0, 1.6, 0.5], y_range=[0, 1.1, 0.5], x_length=6.6, y_length=4.0,
-                  axis_config={"include_ticks": False}).move_to([-3.2, -1.2, 0])
+                  axis_config={"include_ticks": False}).move_to([-2.9, -1.2, 0])
         bxl = VGroup(MathTex(r"T/T_c", font_size=30).next_to(bx.x_axis, RIGHT, buff=0.1),
                      MathTex(r"N_0/N", font_size=30).next_to(bx.y_axis, UP, buff=0.1))
         frac = lambda t: 1 - t ** 1.5 if t < 1 else 0.0
@@ -542,14 +554,14 @@ class T4C09QuantumGases(Chapter):
                       "condensation. The condensate fraction is one minus T over T c to the three halves."):
             self.play(Create(bx), FadeIn(bxl), Write(eqs[0]), run_time=2)
             self.add(hb, bd)
-            self.play(FadeIn(hl), Write(eqs[1]), run_time=2)
+            self.play(Create(bc), FadeIn(hl), Write(eqs[1]), run_time=2)
             self.wait(self.t_left(0.35))
-            self.play(Create(bc), tt.animate.set_value(0.05), Write(eqs[2]), run_time=self.t_left(0.9), rate_func=linear)
+            self.play(tt.animate.set_value(0.05), Write(eqs[2]), run_time=self.t_left(0.9), rate_func=linear)
         self.clear_all()
 
         # ---- photons: Planck spectrum; phonons: Debye
         px = Axes(x_range=[0, 12, 2], y_range=[0, 5.2, 1], x_length=7.0, y_length=4.4,
-                  axis_config={"include_ticks": False}).move_to([-3.1, -1.0, 0])
+                  axis_config={"include_ticks": False}).move_to([-2.7, -1.0, 0])
         pxl = VGroup(MathTex(r"\omega", font_size=30).next_to(px.x_axis, RIGHT, buff=0.1),
                      MathTex(r"\varepsilon(\omega,T)", font_size=30).next_to(px.y_axis, UP, buff=0.1))
         T = ValueTracker(1.0)

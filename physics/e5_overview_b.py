@@ -18,9 +18,11 @@ def coulomb_orbit(b, D, start=4.0, rmax=4.2):
         return [vx, vy, k * x / r3, k * y / r3]
 
     def out(t, s):
-        return np.hypot(s[0], s[1]) - rmax if t > 1 else 1.0
+        return np.hypot(s[0], s[1]) - rmax - 1e-6
     out.terminal = True
-    sol = solve_ivp(rhs, [0, 40], [-start, b, 1.0, 0.0], events=out, max_step=0.02, rtol=1e-8, atol=1e-10)
+    out.direction = 1
+    v0 = np.sqrt(1 - 2 * k / np.hypot(start, b))  # energy as if the alpha came from infinity with v = 1
+    sol = solve_ivp(rhs, [0, 40], [-start, b, v0, 0.0], events=out, max_step=0.02, rtol=1e-8, atol=1e-10)
     return sol.y[0], sol.y[1]
 
 
@@ -74,7 +76,7 @@ class E5C06Rutherford(Chapter):
         # ---- electrons: Mott and the form factor
         mott = MathTex(r"\Big(\frac{\mathrm d\sigma}{\mathrm d\Omega}\Big)^*_\text{Mott}=\Big(\frac{\mathrm d\sigma}{\mathrm d\Omega}\Big)_\text{Ruth}\cos^2\frac\theta2",
                        font_size=40).to_edge(UP, buff=0.4)
-        P0 = np.array([-3.2, 0.1, 0])
+        P0 = np.array([-3.0, 0.1, 0])
 
         def heli(c, pdir, sdir, col):
             return VGroup(Dot(c, radius=0.12, color=col),
@@ -85,9 +87,9 @@ class E5C06Rutherford(Chapter):
         tgt = Dot(P0 + RIGHT * 0.2, radius=0.2, color=GREY_B)
         back = heli(P0 + LEFT * 2.0 + DOWN * 1.8, LEFT, RIGHT, BLUE_C)
         cross = Cross(back, stroke_color=RED_C, stroke_width=5).scale(0.8)
-        lab1 = Tex(r"$e^-$: momentum and spin opposite", font_size=28, color=GREY_B).next_to(inc, UP, buff=0.25)
+        lab1 = Tex(r"$e^-$: momentum and spin opposite", font_size=28, color=GREY_B).next_to(inc, UP, buff=0.25).align_to(inc, LEFT)
         lab2 = Tex(r"backscattered: spin must flip,\\ a spin-0 target can't absorb it", font_size=28, color=GREY_B)
-        lab2.next_to(back, DOWN, buff=0.25)
+        lab2.next_to(back, DOWN, buff=0.25).align_to(back, LEFT)
         ax = Axes(x_range=[0, 180, 45], y_range=[0, 1.05, 0.5], x_length=4.8, y_length=2.8,
                   axis_config={"include_ticks": True, "font_size": 22},
                   x_axis_config={"numbers_to_include": [90, 180]},
@@ -131,15 +133,15 @@ class E5C06Rutherford(Chapter):
         mark = always_redraw(lambda: DashedLine(axq.c2p(4.4934 / Rt.get_value(), -6), axq.c2p(4.4934 / Rt.get_value(), 0),
                                                 color=GREY_B, stroke_width=1.5))
         ml = always_redraw(lambda: MathTex(r"\frac{|\mathbf q|R}{\hbar}=4.49", font_size=28, color=GREY_A).next_to(
-            axq.c2p(4.4934 / Rt.get_value(), 0), RIGHT, buff=0.1).shift(DOWN * 0.25))
+            axq.c2p(4.4934 / Rt.get_value(), 0), RIGHT, buff=0.1).shift(DOWN * 0.45))
         rnum = DecimalNumber(5.0, num_decimal_places=1, font_size=28, color=BLUE_C)
         rnum.add_updater(lambda d: d.set_value(Rt.get_value()))
         rl = VGroup(MathTex("R=", font_size=28, color=BLUE_C), rnum, MathTex(r"\text{fm}", font_size=28, color=BLUE_C))
         rl.arrange(RIGHT, buff=0.08).move_to(axr.c2p(7.5, 0.95))
-        fermi = VGroup(MathTex(r"\varrho(r)=\frac{\varrho(0)}{1+e^{(r-c)/a}}", font_size=32),
-                       MathTex(r"c=1.07\,A^{1/3}\ \text{fm},\ \ a=0.54\ \text{fm}", font_size=28, color=GREY_A),
-                       MathTex(r"R=1.21\,A^{1/3}\ \text{fm}", font_size=34, color=YELLOW)
-                       ).arrange(DOWN, buff=0.18).move_to([-4.2, 1.15, 0])
+        fermi = VGroup(MathTex(r"\varrho(r)=\frac{\varrho(0)}{1+e^{(r-c)/a}}", font_size=36),
+                       MathTex(r"c=1.07\,A^{1/3}\ \text{fm},\ \ a=0.54\ \text{fm}", font_size=32, color=GREY_A),
+                       MathTex(r"R=1.21\,A^{1/3}\ \text{fm}", font_size=36, color=YELLOW)
+                       ).arrange(RIGHT, buff=0.6).to_edge(UP, buff=0.6)
         with self.say("Second, the nucleus is not a point. The measured cross section is Mott times the form factor "
                       "squared, the Fourier transform of the charge distribution at the momentum transfer q, two p sine "
                       "theta over two. A sharp sphere gives diffraction minima, like light behind a round aperture, the "
@@ -153,7 +155,7 @@ class E5C06Rutherford(Chapter):
         with self.say("The slope of F at q equal zero gives the mean square radius. Real nuclei follow a Fermi "
                       "distribution with a surface about two and a half femtometres thick, and an equivalent sphere of "
                       "radius one point two one A to the one third femtometres."):
-            self.play(FadeIn(fermi[0]), run_time=1.5)
+            self.play(FadeOut(ff), FadeIn(fermi[0]), run_time=1.5)
             self.play(FadeIn(fermi[1]), run_time=1.5)
             self.play(FadeIn(fermi[2]), run_time=self.t_left())
         self.clear_all()
@@ -373,9 +375,9 @@ class E5C08Weak(Chapter):
         xl = MathTex(r"Q\ (\text{GeV}/c)", font_size=26).next_to(ax.x_axis, DOWN, buff=0.4).align_to(ax.x_axis, RIGHT)
         yl = MathTex(r"\frac{M_W^2c^2}{Q^2+M_W^2c^2}", font_size=28).next_to(ax.y_axis, UP, buff=0.1).shift(RIGHT * 0.6)
         pc = ax.plot(lambda q: 80.4 ** 2 / (q * q + 80.4 ** 2), x_range=[0, 300, 1], color=ORANGE, stroke_width=4)
-        flat = Tex(r"flat: Fermi's\\ contact interaction", font_size=26, color=GREY_B).next_to(ax.c2p(10, 1.0), DR, buff=0.15)
+        flat = Tex(r"flat: Fermi's\\ contact interaction", font_size=26, color=GREY_B).next_to(ax.c2p(62, 0.95), RIGHT, buff=0.1)
         mw = DashedLine(ax.c2p(80.4, 0), ax.c2p(80.4, 0.5), color=GREY_B)
-        mwl = MathTex(r"M_W", font_size=26).next_to(ax.c2p(80.4, 0), DOWN, buff=0.35)
+        mwl = MathTex(r"M_W", font_size=26).next_to(ax.c2p(80.4, 0.2), LEFT, buff=0.1)
         with self.say("Why weak? Because the W is heavy. Its propagator, one over Q squared plus M W squared c "
                       "squared, is tiny at low momentum transfer and reduces to a constant: Fermi's constant, one point "
                       "one six six times ten to the minus five per GeV squared. The coupling g itself is about twice the "
@@ -457,14 +459,14 @@ class E5C08Weak(Chapter):
         zc = VGroup(*[axz.plot(lambda r, N=N: zsig(r, N), x_range=[88, 95, 0.02], color=c, stroke_width=s)
                       for N, c, s in ((2, GREY_B, 2.5), (3, YELLOW, 4), (4, GREY_B, 2.5))])
         zl = VGroup(MathTex(r"N_\nu=2", font_size=24, color=GREY_B).next_to(axz.c2p(91.19, zsig(91.19, 2)), UR, buff=0.05).shift(RIGHT * 0.2),
-                    MathTex(r"3", font_size=26, color=YELLOW).next_to(axz.c2p(92.0, zsig(92.0, 3)), RIGHT, buff=0.12),
-                    MathTex(r"4", font_size=24, color=GREY_B).next_to(axz.c2p(91.19, zsig(91.19, 4)), DL, buff=0.05).shift(LEFT * 0.3))
+                    MathTex(r"3", font_size=26, color=YELLOW).next_to(axz.c2p(92.45, zsig(92.45, 3)), RIGHT, buff=0.12),
+                    MathTex(r"4", font_size=24, color=GREY_B).next_to(axz.c2p(91.19, zsig(91.19, 4)), DOWN, buff=0.1))
         rng = np.random.default_rng(5)
         pts = VGroup(*[Dot(axz.c2p(r, zsig(r, 3) * (1 + rng.normal(0, 0.012))), radius=0.06, color=WHITE)
                        for r in (88.4, 89.4, 90.2, 91.2, 92.0, 93.0, 94.0)])
         res = MathTex(r"N_\nu=2.98\pm0.01", font_size=32, color=YELLOW).move_to([3.6, 3.2, 0])
-        wz = MathTex(r"M_W=80.4,\ M_Z=91.2\ \text{GeV}/c^2,\quad M_W=M_Z\cos\theta_W", font_size=28,
-                     color=GREY_A).next_to(axz, DOWN, buff=0.7)
+        wz = MathTex(r"M_W=80.4,\ M_Z=91.2\ \text{GeV}/c^2,\quad M_W=M_Z\cos\theta_W", font_size=26,
+                     color=GREY_A).next_to(zxl, DOWN, buff=0.15).set_x(2.9)
         with self.say("Neutrinos oscillate. An electron neutrino is a superposition of mass states, and after a distance "
                       "L it turns up as a muon neutrino with probability sine squared two theta, times sine squared of one "
                       "point two seven delta m squared L over E. That explains the missing solar and atmospheric "
@@ -556,7 +558,7 @@ class E5C09Energy(Chapter):
         kT, EG = 1.35, 493.0
         axg = Axes(x_range=[0, 20, 5], y_range=[0, 1.1, 0.5], x_length=8.0, y_length=4.4,
                    axis_config={"include_ticks": True, "font_size": 22},
-                   x_axis_config={"numbers_to_include": [5, 10, 15, 20]}).move_to([-2.0, -1.0, 0])
+                   x_axis_config={"numbers_to_include": [5, 10, 15, 20]}).move_to([-2.0, -0.7, 0])
         gxl = MathTex(r"E\ (\text{keV})", font_size=28).next_to(axg.x_axis, DOWN, buff=0.4).align_to(axg.x_axis, RIGHT)
         mb = axg.plot(lambda E: np.exp(-E / kT), x_range=[0, 20, 0.02], color=RED_C, stroke_width=3.5)
         tun = axg.plot(lambda E: np.exp(-np.sqrt(EG / max(E, 1e-3))) / np.exp(-np.sqrt(EG / 20)), x_range=[0.3, 20, 0.02],
@@ -566,11 +568,12 @@ class E5C09Energy(Chapter):
         pm = prod(E0)
         pk = axg.plot(lambda E: prod(E) / pm, x_range=[0.3, 20, 0.02], color=YELLOW, stroke_width=4.5)
         pka = axg.get_area(pk, x_range=[0.3, 20], color=YELLOW, opacity=0.25)
-        lmb = MathTex(r"e^{-E/kT}", font_size=32, color=RED_C).next_to(axg.c2p(1.6, 0.45), RIGHT, buff=0.1)
-        ltn = MathTex(r"e^{-\sqrt{E_G/E}}", font_size=32, color=BLUE_C).next_to(axg.c2p(17.5, 0.75), UP, buff=0.1)
-        lpk = MathTex(r"E_0=\Big(\frac{E_G\,(kT)^2}{4}\Big)^{1/3}", font_size=34, color=YELLOW).move_to([4.4, 1.6, 0])
-        sun = MathTex(r"\text{Sun, }pp:\ kT=1.35\ \text{keV}\ \Rightarrow\ E_0=6.1\ \text{keV}", font_size=30, color=GREY_A)
-        sun.next_to(lpk, DOWN, buff=0.35)
+        lmb = MathTex(r"e^{-E/kT}", font_size=32, color=RED_C).next_to(axg.c2p(1.0, 0.72), RIGHT, buff=0.05)
+        ltn = MathTex(r"e^{-\sqrt{E_G/E}}", font_size=32, color=BLUE_C).move_to(axg.c2p(16.6, 0.25))
+        lpk = MathTex(r"E_0=\Big(\frac{E_G\,(kT)^2}{4}\Big)^{1/3}", font_size=34, color=YELLOW).move_to([4.6, 1.2, 0])
+        sun = VGroup(MathTex(r"\text{Sun, }pp:\ kT=1.35\ \text{keV}", font_size=30, color=GREY_A),
+                     MathTex(r"\Rightarrow\ E_0=6.1\ \text{keV}", font_size=30, color=GREY_A)).arrange(DOWN, buff=0.2)
+        sun.next_to(lpk, DOWN, buff=0.45)
         nts = Tex("(each curve scaled to 1)", font_size=24, color=GREY_C).next_to(axg, UP, buff=0.1).align_to(axg, RIGHT)
         with self.say("Fusion needs the nuclei to touch, yet in the Sun's core k T is only one point three five keV, far "
                       "below the Coulomb barrier. The Maxwell-Boltzmann tail falls like e to the minus E over k T; "
@@ -625,7 +628,7 @@ class E5C10Detectors(Chapter):
                       r"\Big[\frac12\ln\frac{2m_ec^2\beta^2\gamma^2W_\text{max}}{I^2}-\beta^2-\frac{\delta}{2}\Big]",
                       font_size=34).to_edge(UP, buff=0.35)
         ax = Axes(x_range=[0, 3.5, 1], y_range=[0, 1.05, 0.5], x_length=8.0, y_length=4.4,
-                  axis_config={"include_ticks": False}).move_to([-1.6, -1.0, 0])
+                  axis_config={"include_ticks": False}).move_to([-1.6, -0.75, 0])
 
         def P(lx, ly):
             return ax.c2p(lx + 0.5, ly)

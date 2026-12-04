@@ -750,7 +750,9 @@ class E3Ch04Coherence(ChapterVideo):
             self.play(Create(envs), Create(axs), FadeIn(axsl), FadeIn(axst), Create(spec), run_time=1.5)
             self.play(Write(gfo), run_time=self.t_left())
         with self.say("The Wiener-Khinchin theorem (Wiener-Chintschin-Theorem) makes it exact: g one is the Fourier "
-                      "transform of the power spectrum. Broaden the spectrum, and the fringes die sooner."):
+                      "transform of the power spectrum. Broaden the spectrum, and the fringes die sooner. That is "
+                      "also how a Fourier-transform spectrometer works: scan the mirror, record the fringes, and "
+                      "transform them back into the spectrum."):
             self.play(Write(wk), FadeIn(wkl), run_time=2)
             self.play(sg.animate.set_value(0.8), run_time=self.t_left(0.6))
             self.play(sg.animate.set_value(0.45), run_time=self.t_left())
