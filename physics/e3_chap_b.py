@@ -1049,12 +1049,12 @@ class E3Ch09GeometricOptics(ChapterVideo):
         pa = always_redraw(path)
         xs = np.linspace(-5.6, -1.6, 200)
         Ws = W(xs)
-        ax = Axes(x_range=[-5.6, -1.6, 1], y_range=[np.floor(Ws.min() * 10) / 10 - 0.1, Ws.max() + 0.1, 0.5],
+        ax = Axes(x_range=[0, 4, 1], y_range=[np.floor(Ws.min() * 10) / 10 - 0.1, Ws.max() + 0.1, 0.5],
                   x_length=5.6, y_length=3.2, axis_config={"include_ticks": False}).move_to([3.6, -1.0, 0])
         axl = Tex("crossing point on the surface", font_size=24, color=GREY_B).next_to(ax.x_axis, DOWN, buff=0.15)
-        ayl = MathTex(r"W=\int n\,\mathrm ds", font_size=28).next_to(ax.y_axis, UP, buff=0.1).shift(RIGHT * 0.6)
-        cur = ax.plot(W, x_range=[-5.6, -1.6, 0.02], color=TEAL_C, stroke_width=3.5)
-        dot = always_redraw(lambda: Dot(ax.c2p(x.get_value(), W(x.get_value())), color=YELLOW, radius=0.09))
+        ayl = MathTex(r"W=\int n\,\mathrm ds", font_size=28).next_to(ax.y_axis, UP, buff=0.1).shift(RIGHT * 0.7)
+        cur = ax.plot(lambda u: W(u - 5.6), x_range=[0, 4, 0.02], color=TEAL_C, stroke_width=3.5)
+        dot = always_redraw(lambda: Dot(ax.c2p(x.get_value() + 5.6, W(x.get_value())), color=YELLOW, radius=0.09))
         fer = MathTex(r"\delta\!\int_S n(\mathbf r)\,\mathrm ds=0", font_size=44).move_to([3.6, 3.1, 0])
 
         def sines():
@@ -1106,7 +1106,7 @@ class E3Ch09GeometricOptics(ChapterVideo):
         sh = MathTex(r"f-z_s\approx\frac{h^2}{4r}", font_size=34).move_to([cx, 2.2, 0])
         par = MathTex(r"h\to0:\ \ f=\frac r2", font_size=34, color=BLUE_C).move_to([cx, 1.0, 0])
         ie = MathTex(r"\frac1g+\frac1b=\frac1f", font_size=40, color=YELLOW).move_to([cx, -1.0, 0])
-        pit = Tex(r"script: $R<0$ for a concave\\mirror, $f=-R/2$; sheets: $f=r/2$", font_size=24, color=ORANGE).move_to([cx, -2.4, 0])
+        pit = Tex(r"script: $R<0$ for a concave\\mirror, $f=-R/2$; sheets: $f=r/2$", font_size=24, color=ORANGE).move_to([4.75, -2.4, 0])
         with self.say("Now a concave mirror of radius r, traced exactly. A ray at height h crosses the axis at r times one "
                       "minus one over two cosine theta, with sine theta equal to h over r. Outer rays cross too close to "
                       "the mirror, short of the focus by about h squared over four r."):
@@ -1254,6 +1254,12 @@ class E3Ch09GeometricOptics(ChapterVideo):
             xe = Fx + 0.9
             rays.add(poly([[-6.8, AY + y1], [L1, AY + y1], [L2, AY + y2], [xe, AY + y2 + a2 * (xe - L2)]], color=YELLOW, width=2.5))
         fdot = Dot([Fx, AY, 0], color=RED_C, radius=0.08)
+        y2o = 0.8 - 0.8 / (f1 * s) * d * s
+        a2o = -0.8 / (f1 * s) - y2o / (f2 * s)
+        one = VGroup(Line([-6.8, AY + 0.8, 0], [-5.6, AY + 0.8, 0], color=WHITE, stroke_width=3.5),
+                     Line([-5.6, AY + 0.8, 0], [L1, AY + 0.8, 0], color=WHITE, stroke_width=3.5),
+                     Line([L1, AY + 0.8, 0], [L2, AY + y2o, 0], color=WHITE, stroke_width=3.5),
+                     Line([L2, AY + y2o, 0], [Fx + 0.9, AY + y2o + a2o * (Fx + 0.9 - L2), 0], color=WHITE, stroke_width=3.5))
         y2t = 1.0 + (-1.0 / (f1 * s)) * d * s
         ext = VGroup(DashedLine([L1, AY + 1.0, 0], [H2x, AY + 1.0, 0], color=GREY_B, stroke_width=2),
                      DashedLine([L2, AY + y2t, 0], [H2x, AY + 1.0, 0], color=GREY_B, stroke_width=2),
@@ -1273,12 +1279,16 @@ class E3Ch09GeometricOptics(ChapterVideo):
                       "Multiply with the first element on the right. Two lenses give one over f equals one over "
                       "f one plus one over f two minus d over f one f two."):
             self.play(Write(top), run_time=3)
-            self.wait(self.t_left(0.3))
+            self.play(Create(axis), GrowFromCenter(lenses), FadeIn(ll), run_time=1.2)
+            self.play(Create(one[0]), Indicate(top[0]), run_time=self.t_left(0.15))
+            self.play(Create(one[1]), Indicate(top[1]), run_time=self.t_left(0.2))
+            self.play(Create(one[2]), Indicate(lenses[0]), Indicate(top[2]), run_time=self.t_left(0.2))
+            self.play(Create(one[3]), Indicate(lenses[1]), Indicate(top[2]), run_time=self.t_left(0.25))
             self.play(Write(prod), FadeIn(first), run_time=min(3.0, self.t_left()))
         with self.say("Fifty and one hundred millimetres, thirty apart: C is minus zero point zero two four per "
                       "millimetre, so f is forty-one point seven millimetres, counted from the principal plane, and "
                       "the focus lies A f, sixteen point seven millimetres behind the second lens."):
-            self.play(Create(axis), GrowFromCenter(lenses), FadeIn(ll), FadeIn(nums[0]), run_time=1.2)
+            self.play(FadeOut(one), FadeIn(nums[0]), run_time=1.2)
             self.play(LaggedStart(*[Create(m) for m in rays], lag_ratio=0.15), FadeIn(fdot), FadeIn(nums[1]), run_time=2.5)
             self.play(Create(ext), FadeIn(h2l), GrowFromCenter(bf_br), FadeIn(bf_l), FadeIn(nums[2]), run_time=1.5)
             self.play(FadeIn(nums[3]), Indicate(fdot, scale_factor=1.8), run_time=min(1.5, self.t_left()))
