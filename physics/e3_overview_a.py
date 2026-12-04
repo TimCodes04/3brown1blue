@@ -123,10 +123,10 @@ class C02Pulses(Chapter):
         self.card(2, "Pulses and group velocity", "Gruppengeschwindigkeit")
         tau = ValueTracker(1.0)
         w0 = 11.0
-        axt = Axes(x_range=[-3, 3, 1], y_range=[-1.1, 1.1, 1], x_length=5.6, y_length=2.8,
-                   axis_config={"include_ticks": False}).shift(LEFT * 3.4 + UP * 0.6)
-        axw = Axes(x_range=[0, 22, 2], y_range=[0, 1.1, 1], x_length=5.6, y_length=2.8,
-                   axis_config={"include_ticks": False}).shift(RIGHT * 3.4 + UP * 0.6)
+        axt = Axes(x_range=[-3, 3, 1], y_range=[-1.1, 1.1, 1], x_length=5.2, y_length=2.8,
+                   axis_config={"include_ticks": False}).shift(LEFT * 3.9 + UP * 0.6)
+        axw = Axes(x_range=[0, 22, 2], y_range=[0, 1.1, 1], x_length=5.2, y_length=2.8,
+                   axis_config={"include_ticks": False}).shift(RIGHT * 3.9 + UP * 0.6)
         lt = MathTex("E(t)", font_size=36).next_to(axt, UP, buff=0.1)
         lw = MathTex(r"|\tilde E(\omega)|", font_size=36).next_to(axw, UP, buff=0.1)
         xt = MathTex("t", font_size=32).next_to(axt.x_axis, RIGHT, buff=0.1)
@@ -166,7 +166,7 @@ class C02Pulses(Chapter):
                   axis_config={"stroke_opacity": 0.35, "include_ticks": False},
                   y_axis_config={"stroke_opacity": 0}).shift(DOWN * 1.4)
         t = ValueTracker(0)
-        k0, sig, vph, vg, x0 = 6.0, 1.1, 0.9, 0.45, 2.5
+        k0, sig, vph, vg, x0 = 6.0, 1.1, 0.9, 0.45, 2.0
 
         def field(x, tt):
             return np.exp(-(x - x0 - vg * tt) ** 2 / (2 * sig ** 2)) * np.cos(k0 * (x - x0 - vph * tt))
@@ -197,11 +197,11 @@ class C02Pulses(Chapter):
             self.play(Create(ax), Create(packet), run_time=1.5)
             self.play(Write(gv), run_time=2.5)
             self.play(Write(pv), FadeIn(cd), FadeIn(pk), run_time=1.5)
-            self.play(t.animate.set_value(self.t_left() * 1.1), rate_func=linear, run_time=self.t_left())
+            self.play(t.animate.set_value(self.t_left() * 0.6), rate_func=linear, run_time=self.t_left())
         with self.say("In glass, n rises with frequency, so the group velocity is smaller than the phase velocity. "
                       "The red crests are born at the back of the pulse, run forward through it, and die at the front. "
                       "Energy and information travel with the yellow envelope."):
-            self.play(t.animate.set_value(t.get_value() + self.t_left() * 1.1), rate_func=linear,
+            self.play(t.animate.set_value(t.get_value() + self.t_left() * 0.6), rate_func=linear,
                       run_time=self.t_left())
         self.clear_all()
 
