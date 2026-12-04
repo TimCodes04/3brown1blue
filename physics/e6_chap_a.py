@@ -785,7 +785,7 @@ class E6Ch03Structure(ChapterVideo):
                       "dipole."):
             self.add(*ch)
             self.play(FadeIn(tl), FadeIn(b0), FadeIn(b0l), run_time=1.5)
-            self.play(delta.animate.set_value(0.22), run_time=2)
+            self.play(delta.animate.set_value(0.15), run_time=2)
             self.play(GrowFromCenter(b1), FadeIn(b1l), run_time=self.t_left(0.45))
             self.play(FadeIn(inv1, scale=2), FadeIn(inv1l), run_time=self.t_left())
         with self.say("If all cations shift the same way, the period stays a, but the inversion centre is lost. Every "
@@ -799,7 +799,7 @@ class E6Ch03Structure(ChapterVideo):
              "A crystal is a Bravais lattice plus a basis, and a primitive cell holds exactly one lattice point."),
             (r"translations allow only 1-, 2-, 3-, 4- and 6-fold axes",
              "Translations allow only one, two, three, four and six-fold rotation axes."),
-            (r"$n=\varrho a^3/m$ decides sc, bcc or fcc; distortions: test translations, then inversion",
+            (r"$n=\varrho a^3/m$ picks the lattice; distortions: translations, then inversion",
              "Rho a cubed over m decides the cubic lattice, and for a distortion test the translations first, then "
              "the inversion centre."),
         ])

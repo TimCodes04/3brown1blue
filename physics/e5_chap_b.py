@@ -1213,7 +1213,7 @@ class E5Ch16NuclearForce(ChapterVideo):
         axv = tick_axes([0, 3, 0.5], [-80, 160, 40], 6.4, 4.8, xn=[1, 2, 3], yn=[-40, 40, 80, 120]).move_to([-3.2, -0.5, 0])
         vx = MathTex(r"r\ (\text{fm})", font_size=26).next_to(axv.c2p(3, 0), DOWN, buff=0.35)
         vy = MathTex(r"V\ (\text{MeV})", font_size=26).next_to(axv.y_axis, UP, buff=0.1)
-        vc = axv.plot(Vnn, x_range=[0.47, 3, 0.005], color=YELLOW, stroke_width=4)
+        vc = axv.plot(Vnn, x_range=[0.623, 3, 0.005], color=YELLOW, stroke_width=4)
         core = axv.get_area(axv.plot(lambda r: 160, x_range=[0, 0.8]), x_range=[0, 0.8], color=RED_C, opacity=0.18)
         corel = Tex(r"repulsive\\ core", font_size=24, color=RED_C).move_to(axv.c2p(0.42, 40))
         sch = Tex(r"schematic: $\pi$ attraction $+$ short-range repulsion", font_size=22, color=GREY_B).next_to(axv, DOWN, buff=0.55)
@@ -1280,7 +1280,8 @@ class E5Ch16NuclearForce(ChapterVideo):
         cigl = Tex(r"$Q>0$: elongated\\ along the spin", font_size=24, color=TEAL_C).next_to(cig, DOWN, buff=0.15)
         cax = Arrow(cig.get_bottom() + DOWN * 0.0, cig.get_top() + UP * 0.3, buff=0, color=WHITE, stroke_width=3)
         with self.say("The deuteron (Deuteron) is the only bound two-nucleon state: binding energy two point two two five "
-                      "MeV, spin one, positive parity, isospin zero, and no excited state. If it were a pure s state its "
+                      "MeV, spin one, positive parity, isospin zero, and no excited state. Isospin zero, because s wave and "
+                      "spin one are both symmetric, so isospin must be antisymmetric. If it were a pure s state its "
                       "magnetic moment would be the sum of proton and neutron, zero point eight seven nine, and it would be "
                       "round. It has zero point eight five seven and a quadrupole moment: about four percent d state, mixed "
                       "in by the tensor force."):

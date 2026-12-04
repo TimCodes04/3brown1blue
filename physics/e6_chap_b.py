@@ -607,8 +607,9 @@ class E6Ch10Semiconductors(ChapterVideo):
         arl = MathTex(r"a_0^*", font_size=30).next_to(ar.get_center(), DOWN, buff=0.12)
         gel = Tex("Ge lattice", font_size=26, color=GREY_B).next_to(latt, UP, buff=0.12)
         rt = VGroup(
-            MathTex(r"E_d=13.6\ \text{eV}\cdot\frac{m^*/m}{\varepsilon_r^2},\quad a_0^*=0.529\ \text{\AA}\cdot"
-                    r"\frac{\varepsilon_r}{m^*/m}", font_size=32),
+            VGroup(MathTex(r"E_d=13.6\ \text{eV}\cdot\frac{m^*/m}{\varepsilon_r^2}", font_size=34),
+                   MathTex(r"a_0^*=0.529\ \text{\AA}\cdot\frac{\varepsilon_r}{m^*/m}", font_size=34)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.2),
             Tex(r"Ge: $\varepsilon_r=16.6$, $m^*=0.15\,m$", font_size=30, color=GREY_A),
             MathTex(r"E_d=7.4\ \text{meV},\qquad a_0^*=59\ \text{\AA}", font_size=36, color=YELLOW),
             Tex(r"(book: about 9 meV; model range 7--9 meV)", font_size=26, color=GREY_B),
