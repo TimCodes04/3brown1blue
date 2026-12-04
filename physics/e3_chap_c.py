@@ -786,7 +786,7 @@ class E3Ch13Gratings(ChapterVideo):
         ax = Axes(x_range=[-4.4, 4.4, 1], y_range=[0, 1.1, 1], x_length=11.5, y_length=3.4,
                   axis_config={"include_ticks": True, "tick_size": 0.05}).shift(DOWN * 0.95)
         ax.x_axis.add_numbers(x_values=[-4, -3, -2, -1, 1, 2, 3, 4], font_size=22)
-        xl = MathTex(r"\frac{d\sin\theta}{\lambda}", font_size=28).next_to(ax.x_axis, DOWN, buff=0.4).align_to(ax.x_axis, RIGHT)
+        xl = MathTex(r"\frac{d\sin\theta}{\lambda}", font_size=28).next_to(ax.x_axis.get_end(), UP, buff=0.2).shift(LEFT * 0.3)
         db = 4.0  # d/b
 
         def env(u):
@@ -806,7 +806,7 @@ class E3Ch13Gratings(ChapterVideo):
         eq = MathTex(r"\frac{I}{I_0}=\frac{\sin^2(N\frac{kd}{2}\sin\theta)}{N^2\sin^2(\frac{kd}{2}\sin\theta)}\cdot"
                      r"\mathrm{sinc}^2\Big(\frac{kb}{2}\sin\theta\Big)", font_size=38).to_edge(UP, buff=0.3)
         ge = MathTex(r"d\sin\theta=n\lambda", font_size=40, color=YELLOW).next_to(eq, DOWN, buff=0.25)
-        miss = Tex(r"$d=4b$: order 4 missing", font_size=26, color=GREY_A).next_to(ax.c2p(4, 0.0), UP, buff=0.5)
+        miss = Tex(r"$d=4b$: order 4 missing", font_size=26, color=GREY_A).next_to(ax.c2p(4, 0.0), UP, buff=1.2)
         with self.say("Two slits a distance d apart give cosine squared fringes under the single-slit envelope, sinc "
                       "squared. Now take N slits. The bright principal maxima stay where d sine theta equals n lambda, "
                       "the grating equation, but they sharpen as one over N, with N minus two weak maxima in between."):

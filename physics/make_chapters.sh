@@ -15,10 +15,11 @@ MANIM=${MANIM:-/home/user/.manim-venv/bin/manim}
 PY=${PY:-/home/user/.manim-venv/bin/python}
 PAR=${PAR:-4}
 OUT=render_${COURSE}_chap; [ "$Q" = ql ] && OUT=render_${COURSE}_chap_ql
+SCENES=$OUT/scenes.$$.txt
 mkdir -p "$OUT" videos/chapters
 
 # "file:Class:chapter:title" lines
-$PY - "$COURSE" "$ONLY" > "$OUT/scenes.txt" <<'EOF'
+$PY - "$COURSE" "$ONLY" > "$SCENES" <<'EOF'
 import glob, importlib, inspect, sys
 sys.path.insert(0, ".")
 course, only = sys.argv[1], sys.argv[2].split()
@@ -33,7 +34,7 @@ for f in sorted(glob.glob(f"{course}_chap_*.py")):
 for ch, name, f, title in sorted(rows):
     print(f"{f}:{name}:{ch}:{title}")
 EOF
-cat "$OUT/scenes.txt"
+cat "$SCENES"
 
 if [ "$Q" = ql ]; then FLAGS="-ql"; else FLAGS="--resolution 1920,1080 --frame_rate 30"; fi
 render() {
@@ -41,14 +42,14 @@ render() {
   if $MANIM $FLAGS --media_dir "$OUT/m_$c" "$f" "$c" > "$OUT/$c.log" 2>&1; then echo "OK $c"; else echo "FAIL $c"; return 1; fi
 }
 export -f render; export MANIM OUT FLAGS
-tr '\n' '\0' < "$OUT/scenes.txt" | xargs -0 -P "$PAR" -I{} bash -c 'render "$@"' _ {} || true
+tr '\n' '\0' < "$SCENES" | xargs -0 -P "$PAR" -I{} bash -c 'render "$@"' _ {} || true
 
-$PY - "$OUT" "$COURSE" "$Q" <<'EOF'
+$PY - "$OUT" "$COURSE" "$Q" "$SCENES" <<'EOF'
 import glob, json, os, shutil, subprocess, sys
-out, course, q = sys.argv[1:4]
+out, course, q, scenes = sys.argv[1:5]
 index_path = f"videos/chapters/{course}.json"
 index = {r["chapter"]: r for r in json.load(open(index_path))} if q != "ql" and os.path.exists(index_path) else {}
-for line in open(f"{out}/scenes.txt").read().splitlines():
+for line in open(f"{scenes}").read().splitlines():
     f, c, ch, title = line.split(":", 3)
     mp4 = [p for p in glob.glob(f"{out}/m_{c}/videos/**/{c}.mp4", recursive=True) if "partial" not in p]
     if not mp4:
