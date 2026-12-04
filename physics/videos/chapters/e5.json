@@ -38,5 +38,30 @@
   "chapter": "c08",
   "title": "Quarks, gluons and the strong interaction",
   "seconds": 193
+ },
+ {
+  "chapter": "c09",
+  "title": "Particle production in electron-positron collisions",
+  "seconds": 185
+ },
+ {
+  "chapter": "c10",
+  "title": "Phenomenology of the weak interaction",
+  "seconds": 205
+ },
+ {
+  "chapter": "c11",
+  "title": "Exchange bosons of the weak interaction",
+  "seconds": 187
+ },
+ {
+  "chapter": "c12",
+  "title": "The Standard Model",
+  "seconds": 187
+ },
+ {
+  "chapter": "c13",
+  "title": "Quarkonia",
+  "seconds": 175
  }
 ]

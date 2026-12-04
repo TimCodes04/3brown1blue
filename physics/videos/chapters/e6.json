@@ -38,5 +38,25 @@
   "chapter": "c09",
   "title": "Electronic transport properties",
   "seconds": 187
+ },
+ {
+  "chapter": "c10",
+  "title": "Semiconductors",
+  "seconds": 198
+ },
+ {
+  "chapter": "c11",
+  "title": "Superconductivity",
+  "seconds": 189
+ },
+ {
+  "chapter": "c12",
+  "title": "Magnetism",
+  "seconds": 189
+ },
+ {
+  "chapter": "c13",
+  "title": "Dielectric and optical properties",
+  "seconds": 205
  }
 ]
