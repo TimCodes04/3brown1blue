@@ -43,5 +43,20 @@
   "chapter": "c08",
   "title": "Isolated singularities and the residue theorem",
   "seconds": 183
+ },
+ {
+  "chapter": "c09",
+  "title": "Evaluating real integrals with residues",
+  "seconds": 185
+ },
+ {
+  "chapter": "c10",
+  "title": "Fourier techniques",
+  "seconds": 186
+ },
+ {
+  "chapter": "c11",
+  "title": "Probability spaces and standard distributions",
+  "seconds": 183
  }
 ]

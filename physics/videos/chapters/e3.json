@@ -23,5 +23,20 @@
   "chapter": "c05",
   "title": "Light\u2013matter interaction",
   "seconds": 193
+ },
+ {
+  "chapter": "c06",
+  "title": "Electromagnetic waves at interfaces",
+  "seconds": 209
+ },
+ {
+  "chapter": "c07",
+  "title": "Waveguides",
+  "seconds": 202
+ },
+ {
+  "chapter": "c08",
+  "title": "Scattering",
+  "seconds": 175
  }
 ]
