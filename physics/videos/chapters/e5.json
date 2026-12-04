@@ -28,5 +28,15 @@
   "chapter": "c06",
   "title": "Elastic scattering off nucleons",
   "seconds": 180
+ },
+ {
+  "chapter": "c07",
+  "title": "Deep inelastic scattering",
+  "seconds": 179
+ },
+ {
+  "chapter": "c08",
+  "title": "Quarks, gluons and the strong interaction",
+  "seconds": 193
  }
 ]
