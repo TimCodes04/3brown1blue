@@ -29,20 +29,20 @@ class E5C06Rutherford(Chapter):
 
     def construct(self):
         self.card(6, "Rutherford scattering and form factors", "Rutherford-Streuung, Formfaktoren")
-        N0 = np.array([-3.0, -0.5, 0])
+        N0 = np.array([-3.0, -0.3, 0])
         D = 0.55
         nuc = Dot(N0, radius=0.13, color=PROT)
         bs = [0.0, 0.12, 0.25, 0.42, 0.65, 1.0, 1.5, 2.2, -0.12, -0.25, -0.42, -0.65, -1.0, -1.5, -2.2]
         paths = VGroup()
         for b in bs:
-            xs, ys = coulomb_orbit(b, D, start=3.6, rmax=3.6)
+            xs, ys = coulomb_orbit(b, D, start=3.3, rmax=3.3)
             pts = [N0 + np.array([x, y, 0]) for x, y in zip(xs[::3], ys[::3])]
             col = interpolate_color(YELLOW, TEAL_C, min(abs(b) / 2.2, 1))
             paths.add(VMobject(stroke_width=2.2, color=col).set_points_smoothly(pts))
         dmin = DashedVMobject(Circle(radius=D, color=GREY_B, stroke_width=1.5).move_to(N0), num_dashes=24)
-        axl = DashedLine(N0 + LEFT * 3.6, N0 + RIGHT * 3.6, color=GREY_D, stroke_width=1.5)
+        axl = DashedLine(N0 + LEFT * 3.3, N0 + RIGHT * 3.3, color=GREY_D, stroke_width=1.5)
         bsel = 0.42
-        bb = DoubleArrow(N0 + LEFT * 3.2, N0 + LEFT * 3.2 + UP * bsel, buff=0, color=WHITE, tip_length=0.12,
+        bb = DoubleArrow(N0 + LEFT * 3.0, N0 + LEFT * 3.0 + UP * bsel, buff=0, color=WHITE, tip_length=0.12,
                          stroke_width=2.5)
         bl = MathTex("b", font_size=30).next_to(bb, LEFT, buff=0.1)
         eqs = VGroup(
@@ -54,19 +54,18 @@ class E5C06Rutherford(Chapter):
             Tex(r"5 MeV $\alpha$ on Au: $D=45$ fm $\gg R_\text{Au}=7$ fm", font_size=30, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([3.75, 0.0, 0])
         eqs.scale_to_fit_width(min(eqs.width, 6.4))
-        with self.say("Rutherford sent alpha particles onto a gold foil. In the Coulomb field of a nucleus each alpha "
-                      "follows a hyperbola. The smaller the impact parameter b, the larger the scattering angle: b equals "
-                      "z Z e squared over eight pi epsilon zero E kin, times the cotangent of theta over two. Every alpha "
-                      "with an impact parameter below b of theta ends up beyond theta, so that cross section is simply "
-                      "pi b squared."):
+        with self.say("Rutherford sent alpha particles onto gold foil. In the Coulomb field of a nucleus each alpha "
+                      "follows a hyperbola. The smaller the impact parameter b, the larger the angle: b equals z Z e "
+                      "squared over eight pi epsilon zero E kin, times cotangent theta over two. Every alpha with impact "
+                      "parameter below b of theta ends up beyond theta, so that cross section is pi b squared."):
             self.play(FadeIn(nuc), Create(axl), run_time=0.8)
             self.play(LaggedStart(*[Create(p) for p in paths], lag_ratio=0.12), run_time=4)
             self.play(GrowFromCenter(bb), FadeIn(bl), Write(eqs[0]), run_time=2)
             self.play(Write(eqs[1]), run_time=self.t_left())
         with self.say("Differentiating gives Rutherford's formula: d sigma by d Omega equals z Z alpha h bar c over four "
                       "E kin, squared, over sine to the fourth of theta over two. A head-on five MeV alpha turns around "
-                      "forty-five femtometres from a gold nucleus, far outside its seven femtometre radius. Rutherford saw "
-                      "pure Coulomb scattering off a point."):
+                      "forty-five femtometres from a gold nucleus, far outside its seven femtometre radius: pure Coulomb "
+                      "scattering."):
             self.play(Write(eqs[2]), run_time=2.5)
             self.play(Create(dmin), Write(eqs[3]), run_time=2)
             self.play(FadeIn(eqs[4]), run_time=self.t_left())
@@ -96,10 +95,9 @@ class E5C06Rutherford(Chapter):
         cc = ax.plot(lambda t: np.cos(np.radians(t) / 2) ** 2, x_range=[0, 180, 1], color=YELLOW, stroke_width=4)
         cxl = MathTex(r"\theta\ (^\circ)", font_size=26).next_to(ax.x_axis, DOWN, buff=0.35).align_to(ax.x_axis, RIGHT)
         cyl = MathTex(r"\text{Mott}/\text{Ruth}", font_size=26).next_to(ax.y_axis, UP, buff=0.1)
-        with self.say("To see the nucleus itself, use fast electrons instead. Two things change. First, the electron's "
-                      "spin. At high energy its helicity is conserved, so scattering straight back would have to flip "
-                      "its spin, which a spinless nucleus cannot absorb. The Mott cross section is Rutherford's times "
-                      "cosine squared of theta over two, and it vanishes at a hundred and eighty degrees."):
+        with self.say("To see the nucleus itself, use fast electrons. Two things change. First, spin: at high energy "
+                      "the electron's helicity is conserved, so backscattering would flip its spin, which a spinless "
+                      "nucleus cannot absorb. The Mott cross section is Rutherford's times cosine squared of theta over two."):
             self.play(Write(mott), run_time=2.5)
             self.play(FadeIn(inc), FadeIn(tgt), FadeIn(lab1), run_time=1.2)
             self.play(FadeIn(back), FadeIn(lab2), run_time=1.2)
@@ -134,25 +132,27 @@ class E5C06Rutherford(Chapter):
                                                 color=GREY_B, stroke_width=1.5))
         ml = always_redraw(lambda: MathTex(r"\frac{|\mathbf q|R}{\hbar}=4.49", font_size=28, color=GREY_A).next_to(
             axq.c2p(4.4934 / Rt.get_value(), 0), RIGHT, buff=0.1).shift(DOWN * 0.25))
-        rl = always_redraw(lambda: MathTex(rf"R={Rt.get_value():.1f}\ \text{{fm}}", font_size=28, color=BLUE_C).move_to(axr.c2p(7.5, 0.95)))
+        rnum = DecimalNumber(5.0, num_decimal_places=1, font_size=28, color=BLUE_C)
+        rnum.add_updater(lambda d: d.set_value(Rt.get_value()))
+        rl = VGroup(MathTex("R=", font_size=28, color=BLUE_C), rnum, MathTex(r"\text{fm}", font_size=28, color=BLUE_C))
+        rl.arrange(RIGHT, buff=0.08).move_to(axr.c2p(7.5, 0.95))
         fermi = VGroup(MathTex(r"\varrho(r)=\frac{\varrho(0)}{1+e^{(r-c)/a}}", font_size=32),
                        MathTex(r"c=1.07\,A^{1/3}\ \text{fm},\ \ a=0.54\ \text{fm}", font_size=28, color=GREY_A),
                        MathTex(r"R=1.21\,A^{1/3}\ \text{fm}", font_size=34, color=YELLOW)
                        ).arrange(DOWN, buff=0.18).move_to([-4.2, 1.15, 0])
-        with self.say("Second, the nucleus is not a point. The measured cross section is the Mott cross section times "
-                      "the form factor squared. F is the Fourier transform of the charge distribution, taken at the "
-                      "momentum transfer q, two p sine theta over two. A sphere with a sharp edge gives diffraction "
-                      "minima, just like light behind a round aperture, the first at q R over h bar equals four point "
-                      "four nine. A bigger nucleus pulls the minima in."):
+        with self.say("Second, the nucleus is not a point. The measured cross section is Mott times the form factor "
+                      "squared, the Fourier transform of the charge distribution at the momentum transfer q, two p sine "
+                      "theta over two. A sharp sphere gives diffraction minima, like light behind a round aperture, the "
+                      "first at q R over h bar equals four point four nine. A bigger nucleus pulls them in."):
             self.play(Write(ff), run_time=3)
             self.play(Create(axr), FadeIn(rxl), FadeIn(ryl), Create(axq), FadeIn(qxl), FadeIn(qyl), run_time=1)
             self.add(rho, fq, mark, ml, rl)
             self.wait(self.t_left(0.3))
             self.play(Rt.animate.set_value(7.0), run_time=self.t_left(0.5))
             self.play(Rt.animate.set_value(5.5), run_time=self.t_left())
-        with self.say("The slope of F at q equal to zero gives the mean square radius. Real nuclei follow a Fermi "
-                      "distribution: constant density inside and a surface about two and a half femtometres thick. "
-                      "The equivalent sharp sphere has the radius one point two one A to the one third femtometres."):
+        with self.say("The slope of F at q equal zero gives the mean square radius. Real nuclei follow a Fermi "
+                      "distribution with a surface about two and a half femtometres thick, and an equivalent sphere of "
+                      "radius one point two one A to the one third femtometres."):
             self.play(FadeIn(fermi[0]), run_time=1.5)
             self.play(FadeIn(fermi[1]), run_time=1.5)
             self.play(FadeIn(fermi[2]), run_time=self.t_left())
@@ -190,20 +190,19 @@ class E5C07Quarks(Chapter):
                      MathTex(r"F_2(x)=x\sum_fz_f^2\big[q_f(x)+\bar q_f(x)\big]", font_size=34),
                      MathTex(r"\int_0^1F_2\,\text{d}x:\ \text{quarks carry}\approx50\%", font_size=32, color=GREY_A)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.6, -0.5, 0])
-        with self.say("Elastic electron scattering off the proton gives a dipole form factor: the proton has a radius "
-                      "of about zero point eight femtometres. At large momentum transfer the proton breaks up. In this "
-                      "deep inelastic scattering (tiefinelastische Streuung) you measure only the electron, and describe "
-                      "the event by Q squared and the Bjorken variable x, Q squared over two M nu, with nu the energy "
-                      "transfer."):
+        with self.say("Elastic scattering off the proton gives a dipole form factor and a radius of about zero point "
+                      "eight femtometres. At large momentum transfer the proton breaks up. In this deep inelastic "
+                      "scattering (tiefinelastische Streuung) you measure only the electron and use Q squared and the "
+                      "Bjorken variable x, Q squared over two M nu, with nu the energy transfer."):
             self.play(Write(dip), run_time=2.5)
             self.play(Create(e_in), FadeIn(prot), FadeIn(qs), GrowArrow(pin), FadeIn(pl), run_time=1.5)
             self.play(Create(ph), Create(e_out), FadeIn(lbl), run_time=1.5)
             self.play(Create(struck), Create(qout), Create(rest), FadeIn(xl), run_time=1.5)
             self.play(Write(eqs[0]), run_time=self.t_left())
         with self.say("The surprise from SLAC: the structure function F two depends on x alone, not on Q squared. This "
-                      "Bjorken scaling means the electron hits pointlike constituents. In a fast proton, x is the "
-                      "momentum fraction of the struck quark, and F two adds up the quark distributions weighted with "
-                      "their charges squared. Integrated, the quarks carry only half the momentum. Gluons carry the rest."):
+                      "Bjorken scaling means pointlike constituents. In a fast proton, x is the momentum fraction of the "
+                      "struck quark, and F two sums the quark distributions weighted with charge squared. The quarks "
+                      "carry only half the momentum; gluons carry the rest."):
             self.play(Write(eqs[1]), run_time=2)
             self.wait(self.t_left(0.3))
             self.play(Write(eqs[2]), run_time=2.5)
@@ -246,17 +245,15 @@ class E5C07Quarks(Chapter):
         req = MathTex(r"R=\frac{\sigma(e^+e^-\to\text{hadrons})}{\sigma(e^+e^-\to\mu^+\mu^-)}=3\sum_fz_f^2",
                       font_size=36).to_edge(UP, buff=0.35).shift(RIGHT * 2.0)
         with self.say("Quarks come in three colours. The Delta plus plus is three up quarks with parallel spins in an s "
-                      "state: symmetric in flavour, spin and space, which the Pauli principle forbids, unless the three "
-                      "quarks differ in an antisymmetric colour state. Only colourless combinations exist freely: "
-                      "baryons q q q, and mesons q q bar."):
+                      "state, symmetric in flavour, spin and space. Pauli forbids that, unless the quarks are in an "
+                      "antisymmetric colour state. Only colourless states exist freely: baryons q q q, mesons q q bar."):
             self.play(FadeIn(dl), LaggedStart(*[FadeIn(u) for u in uq], lag_ratio=0.3), FadeIn(dlab), run_time=2)
             self.play(FadeIn(pauli), run_time=1)
             self.wait(self.t_left(0.35))
             self.play(*[u[0].animate.set_color(c) for u, c in zip(uq, [QRED, QGREEN, QBLUE])], run_time=self.t_left())
-        with self.say("The cleanest count of colours is R: hadron production in electron-positron annihilation, divided "
-                      "by muon pairs. Each quark flavour that can be produced adds three times its charge squared. R is "
-                      "two below charm, ten thirds above it, and eleven thirds above bottom. Without colour it would be "
-                      "three times smaller."):
+        with self.say("Colours are counted by R: hadron production in electron-positron annihilation over muon pairs. "
+                      "Each accessible quark flavour adds three times its charge squared: two below charm, ten thirds "
+                      "above it, eleven thirds above bottom. Without colour, three times less."):
             self.play(Write(req), Create(ax), FadeIn(axl), FadeIn(ayl), run_time=2.5)
             self.play(Create(stair), FadeIn(vals), FadeIn(fl), run_time=self.t_left(0.6))
             self.play(Create(nocol), FadeIn(ncl), run_time=self.t_left())
@@ -294,15 +291,14 @@ class E5C07Quarks(Chapter):
             MathTex(r"\bar q", font_size=26, color=BLACK).move_to([cxq - 0.25, cy, 0]),
             MathTex("q", font_size=26, color=BLACK).move_to([cxq + 0.25, cy, 0]))
         two = Tex("two hadrons, no free quark", font_size=28, color=YELLOW).move_to([cxq, cy - 1.0, 0])
-        with self.say("The force between colour charges is unusual. At short distances the strong coupling, alpha s, is "
-                      "small and keeps shrinking as Q squared grows: asymptotic freedom (asymptotische Freiheit). At large "
-                      "distances the gluon field is squeezed into a flux tube, and the potential rises linearly, with k "
-                      "about one GeV per femtometre."):
+        with self.say("At short distances the strong coupling alpha s is small and shrinks as Q squared grows: "
+                      "asymptotic freedom (asymptotische Freiheit). At large distances the gluon field forms a flux tube, "
+                      "and the potential rises linearly, with k about one GeV per femtometre."):
             self.play(Write(aseq), run_time=2.5)
             self.play(Write(vpot), Create(ax3), FadeIn(x3), FadeIn(y3), run_time=2.5)
             self.play(Create(vp), run_time=self.t_left())
-        with self.say("Pulling a quark out costs ever more energy, until it pays to create a new quark-antiquark pair. "
-                      "The string breaks into two hadrons. That is confinement: there are no free quarks."):
+        with self.say("Pulling a quark out costs ever more energy, until a new quark-antiquark pair is created and the "
+                      "string breaks into two hadrons. That is confinement: no free quarks."):
             self.add(tb)
             self.play(FadeIn(hl), L.animate.set_value(lmax), run_time=self.t_left(0.55))
             self.remove(tb)
@@ -331,9 +327,9 @@ class E5C08Weak(Chapter):
         el = fline(A2, [-0.9, -0.6, 0], color=BLUE_C)
         ne = fline([-0.9, -2.4, 0], A2, color=GREEN_C)
         ml = VGroup(MathTex(r"\mu^-", font_size=32).next_to(mu, UP, buff=0.08),
-                    MathTex(r"\nu_\mu", font_size=32).next_to(nm.get_end(), RIGHT, buff=0.1),
+                    MathTex(r"\nu_\mu", font_size=32).next_to(nm[0].get_end(), RIGHT, buff=0.1),
                     MathTex(r"W^-", font_size=30, color=ORANGE).next_to(W1.get_center(), LEFT, buff=0.25),
-                    MathTex(r"e^-", font_size=32).next_to(el.get_end(), RIGHT, buff=0.1),
+                    MathTex(r"e^-", font_size=32).next_to(el[0].get_end(), RIGHT, buff=0.1),
                     MathTex(r"\bar\nu_e", font_size=32).next_to([-0.9, -2.4, 0], RIGHT, buff=0.1))
         # neutron decay
         B1 = np.array([3.2, -0.4, 0])
@@ -348,13 +344,13 @@ class E5C08Weak(Chapter):
                     MathTex("p", font_size=34).next_to([6.3, 0.2, 0], RIGHT, buff=0.2),
                     MathTex("d", font_size=28).next_to(dq, DOWN, buff=0.05),
                     MathTex("u", font_size=28).next_to(uq, DOWN, buff=0.05).shift(RIGHT * 0.6),
-                    MathTex(r"e^-", font_size=30).next_to(e2.get_end(), UP, buff=0.05),
+                    MathTex(r"e^-", font_size=30).next_to(e2[0].get_end(), UP, buff=0.05),
                     MathTex(r"\bar\nu_e", font_size=30).next_to([6.3, -2.9, 0], DOWN, buff=0.08),
                     MathTex(r"W^-", font_size=28, color=ORANGE).next_to(W2.get_center(), LEFT, buff=0.2))
-        with self.say("The weak interaction is the only force that changes flavour. Leptons come in three families: "
-                      "electron, muon and tau, each with its own neutrino, and every lepton family number is conserved. "
-                      "In muon decay, the muon turns into its neutrino by emitting a W minus, which becomes an electron "
-                      "and an electron antineutrino. In neutron decay, the same W turns a down quark into an up quark."):
+        with self.say("The weak interaction is the only force that changes flavour. Leptons come in three families, "
+                      "each with its neutrino, and each lepton family number is conserved. In muon decay the muon "
+                      "becomes its neutrino by emitting a W minus, which turns into an electron and an electron "
+                      "antineutrino. In neutron decay the same W turns a down quark into an up quark."):
             self.play(Write(fam), FadeIn(lfn), run_time=2)
             self.play(Create(mu), Create(W1), Create(nm), run_time=1.5)
             self.play(Create(el), Create(ne), FadeIn(ml), run_time=1.5)
@@ -380,11 +376,11 @@ class E5C08Weak(Chapter):
         flat = Tex(r"flat: Fermi's\\ contact interaction", font_size=26, color=GREY_B).next_to(ax.c2p(10, 1.0), DR, buff=0.15)
         mw = DashedLine(ax.c2p(80.4, 0), ax.c2p(80.4, 0.5), color=GREY_B)
         mwl = MathTex(r"M_W", font_size=26).next_to(ax.c2p(80.4, 0), DOWN, buff=0.35)
-        with self.say("Why is it weak? Because the W is heavy. Its propagator, one over Q squared plus M W squared c "
-                      "squared, is tiny at low momentum transfer, where it reduces to a constant: Fermi's constant G F, "
-                      "one point one six six times ten to the minus five per GeV squared. The coupling g itself is not "
-                      "small at all, about twice the electric charge. The muon width goes like G F squared times the "
-                      "fifth power of the muon mass, which gives the measured two point two microseconds."):
+        with self.say("Why weak? Because the W is heavy. Its propagator, one over Q squared plus M W squared c "
+                      "squared, is tiny at low momentum transfer and reduces to a constant: Fermi's constant, one point "
+                      "one six six times ten to the minus five per GeV squared. The coupling g itself is about twice the "
+                      "electric charge. The muon width goes like G F squared times the muon mass to the fifth: two point "
+                      "two microseconds."):
             self.play(Write(prop), run_time=1.5)
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), Create(pc), Create(mw), FadeIn(mwl), run_time=2.5)
             self.play(FadeIn(flat), Write(gf[0]), run_time=2.5)
@@ -418,16 +414,16 @@ class E5C08Weak(Chapter):
                       font_size=38).shift(DOWN * 2.4)
         cabl = Tex(r"strangeness-changing decays suppressed by $\tan^2\theta_C\approx1/20$", font_size=30,
                    color=GREY_A).next_to(cab, DOWN, buff=0.25)
-        with self.say("The weak interaction violates parity maximally, as Wu showed with polarised cobalt sixty. The W "
-                      "couples only to left-handed fermions and right-handed antifermions. A neutrino always has "
-                      "helicity minus one; its mirror image, a right-handed neutrino, is never seen."):
+        with self.say("Parity is violated maximally, as Wu showed with polarised cobalt sixty. The W couples only to "
+                      "left-handed fermions and right-handed antifermions. A neutrino has helicity minus one; its mirror "
+                      "image is never seen."):
             self.play(Write(va), run_time=2)
             self.play(FadeIn(n_l), FadeIn(pl), FadeIn(sl), FadeIn(l_l), run_time=1.5)
             self.play(Create(mir), FadeIn(mirl), TransformFromCopy(n_l, n_r), run_time=2)
             self.play(FadeIn(l_r), Create(cr), run_time=self.t_left())
-        with self.say("For quarks, the W couples to rotated states: d prime is d cosine theta C plus s sine theta C, "
-                      "with the Cabibbo angle's sine about zero point two two. Decays that change strangeness are "
-                      "suppressed by about one in twenty."):
+        with self.say("For quarks, the W couples to rotated states: d prime is d cos theta C plus s sin theta C, with "
+                      "sine theta C about zero point two two. Strangeness-changing decays are suppressed by about one in "
+                      "twenty."):
             self.play(Write(cab), run_time=2.5)
             self.play(FadeIn(cabl), run_time=self.t_left())
         self.clear_all()
@@ -469,10 +465,10 @@ class E5C08Weak(Chapter):
         res = MathTex(r"N_\nu=2.98\pm0.01", font_size=32, color=YELLOW).move_to([3.6, 3.2, 0])
         wz = MathTex(r"M_W=80.4,\ M_Z=91.2\ \text{GeV}/c^2,\quad M_W=M_Z\cos\theta_W", font_size=28,
                      color=GREY_A).next_to(axz, DOWN, buff=0.7)
-        with self.say("Neutrinos oscillate. A neutrino born as an electron neutrino is a superposition of mass states, and "
-                      "after a distance L it turns up as a muon neutrino with probability sine squared two theta, times "
-                      "sine squared of one point two seven delta m squared L over E. That explains the missing solar and "
-                      "atmospheric neutrinos, and it proves that neutrinos have mass."):
+        with self.say("Neutrinos oscillate. An electron neutrino is a superposition of mass states, and after a distance "
+                      "L it turns up as a muon neutrino with probability sine squared two theta, times sine squared of one "
+                      "point two seven delta m squared L over E. That explains the missing solar and atmospheric "
+                      "neutrinos and proves that neutrinos have mass."):
             self.play(Write(osc), Create(axo), FadeIn(oxl), FadeIn(oyl), FadeIn(opar), run_time=2.5)
             self.add(po)
             self.play(Lt.animate.set_value(1500), run_time=self.t_left(), rate_func=linear)
@@ -503,9 +499,9 @@ class E5C09Energy(Chapter):
         ind = Tex(r"$n+{}^{235}$U: $+6.4$ MeV $>$ barrier: thermal $n$\\ $n+{}^{238}$U: $+4.9$ MeV: fast $n$ needed",
                   font_size=30, color=GREY_A).next_to(eqs, DOWN, buff=0.45).align_to(eqs, LEFT)
         with self.say("Fission (Kernspaltung) follows from the liquid drop. Stretch a nucleus at constant volume: the "
-                      "surface energy grows, the Coulomb energy falls. The sphere becomes unstable when Z squared over A "
-                      "exceeds two a s over a c, about forty-eight. Uranium has thirty-five point six, so a barrier of "
-                      "about six MeV remains, and spontaneous fission is rare."):
+                      "surface energy grows, the Coulomb energy falls. The sphere is unstable once Z squared over A "
+                      "exceeds two a s over a c, about forty-eight. Uranium has thirty-five point six: a barrier of about "
+                      "six MeV remains."):
             self.add(drop)
             self.play(FadeIn(el), Write(eqs[0]), eps.animate.set_value(0.35), run_time=2.5)
             self.play(Write(eqs[1]), eps.animate.set_value(0.1), run_time=2.5)
@@ -514,14 +510,14 @@ class E5C09Energy(Chapter):
         frags = VGroup(Circle(radius=0.95, color=PROT, fill_opacity=0.35).move_to(C + LEFT * 1.2),
                        Circle(radius=1.05, color=PROT, fill_opacity=0.35).move_to(C + RIGHT * 1.2))
         neut = VGroup(*[Dot(C, radius=0.08, color=WHITE) for _ in range(3)])
-        with self.say("Capturing a slow neutron helps. On uranium two thirty-five it releases six point four MeV, more "
-                      "than the barrier, so thermal neutrons fission it. Uranium two thirty-eight gains only four point "
-                      "nine MeV and needs fast neutrons. Each fission releases about two hundred MeV, and two or three "
-                      "new neutrons keep the chain reaction going."):
+        with self.say("A captured neutron helps. On uranium two thirty-five it releases six point four MeV, more than "
+                      "the barrier, so thermal neutrons fission it; uranium two thirty-eight gains only four point nine "
+                      "MeV and needs fast neutrons. Each fission releases about two hundred MeV and two or three new "
+                      "neutrons, which keep the chain reaction going."):
             self.play(FadeIn(ind), eps.animate.set_value(0.7), run_time=self.t_left(0.5))
             self.remove(drop)
             self.add(frags, neut)
-            self.play(frags[0].animate.shift(LEFT * 1.3), frags[1].animate.shift(RIGHT * 1.0),
+            self.play(frags[0].animate.shift(LEFT * 0.9), frags[1].animate.shift(RIGHT * 1.0),
                       neut[0].animate.shift(UP * 1.9 + LEFT * 0.3), neut[1].animate.shift(DOWN * 1.9 + RIGHT * 0.4),
                       neut[2].animate.shift(UP * 1.6 + RIGHT * 0.9), run_time=self.t_left())
         self.clear_all()
@@ -545,9 +541,9 @@ class E5C09Energy(Chapter):
                     MathTex(r"^{235}\text{U}:\ 200\ \text{MeV}=0.9\ \text{MeV per nucleon}", font_size=32, color=ORANGE),
                     MathTex(r"1\ \text{g}\ ^{235}\text{U}\approx80\ \text{GJ}\approx2.5\cdot10^6\ \text{g coal}", font_size=32)
                     ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.5, 0.3, 0])
-        with self.say("Per gram of uranium two thirty-five that is about eighty gigajoules, the energy of two and a half "
-                      "tonnes of coal. Fusion does better still per nucleon: deuterium plus tritium gives helium four and "
-                      "a neutron, with seventeen point six MeV, three and a half MeV per nucleon."):
+        with self.say("A gram of uranium two thirty-five gives about eighty gigajoules, as much as two and a half tonnes "
+                      "of coal. Fusion does better per nucleon: deuterium plus tritium gives helium four, a neutron and "
+                      "seventeen point six MeV, three and a half MeV per nucleon."):
             self.play(Create(axb), FadeIn(ytk), FadeIn(yl), run_time=1)
             self.play(LaggedStart(*[GrowFromEdge(b[0], DOWN) for b in bars], lag_ratio=0.4),
                       LaggedStart(*[FadeIn(b[1]) for b in bars], lag_ratio=0.4), run_time=2.5)
@@ -577,10 +573,9 @@ class E5C09Energy(Chapter):
         sun.next_to(lpk, DOWN, buff=0.35)
         nts = Tex("(each curve scaled to 1)", font_size=24, color=GREY_C).next_to(axg, UP, buff=0.1).align_to(axg, RIGHT)
         with self.say("Fusion needs the nuclei to touch, yet in the Sun's core k T is only one point three five keV, far "
-                      "below the Coulomb barrier. Two tails make it possible. The Maxwell-Boltzmann distribution falls "
-                      "like e to the minus E over k T; the tunnelling probability rises like e to the minus the square "
-                      "root of E G over E. Their product is a narrow window, the Gamow peak, around six keV for two "
-                      "protons in the Sun."):
+                      "below the Coulomb barrier. The Maxwell-Boltzmann tail falls like e to the minus E over k T; "
+                      "tunnelling rises like e to the minus the square root of E G over E. Their product is a narrow "
+                      "window, the Gamow peak, around six keV for two protons in the Sun."):
             self.play(Create(axg), FadeIn(gxl), FadeIn(nts), run_time=1)
             self.play(Create(mb), FadeIn(lmb), run_time=self.t_left(0.25))
             self.play(Create(tun), FadeIn(ltn), run_time=self.t_left(0.35))
@@ -599,13 +594,13 @@ class E5C09Energy(Chapter):
                        font_size=38).shift(DOWN * 2.2)
         fl2 = Tex(r"$E_\text{eff}=26.2$ MeV radiated per $^4$He", font_size=28, color=GREY_B).next_to(flux, DOWN, buff=0.25)
         with self.say("The Sun burns hydrogen in the p p chain (pp-Kette). The first step, two protons to a deuteron, a "
-                      "positron and a neutrino, needs the weak interaction during a brief encounter: a typical proton waits "
-                      "ten billion years for it, and that sets the lifetime of the Sun."):
+                      "positron and a neutrino, is weak: a typical proton waits ten billion years for it, and that sets "
+                      "the Sun's lifetime."):
             self.play(LaggedStart(*[Write(s) for s in steps], lag_ratio=0.5), run_time=self.t_left(0.6))
             self.play(FadeIn(wk), run_time=self.t_left())
-        with self.say("Net, four protons become helium four, two positrons and two neutrinos, releasing twenty-six point "
-                      "seven MeV. Two neutrinos per twenty-six MeV of sunlight: about six and a half times ten to the "
-                      "fourteen neutrinos per square metre and second, here on Earth."):
+        with self.say("Net, four protons become helium four, two positrons and two neutrinos, plus twenty-six point "
+                      "seven MeV. Two neutrinos per twenty-six MeV of sunlight: six and a half times ten to the fourteen "
+                      "per square metre and second on Earth."):
             self.play(Write(net), run_time=2.5)
             self.wait(self.t_left(0.3))
             self.play(Write(flux), FadeIn(fl2), run_time=self.t_left())
@@ -629,40 +624,41 @@ class E5C10Detectors(Chapter):
         bbf = MathTex(r"-\Big\langle\frac{\mathrm dE}{\mathrm dx}\Big\rangle=K\,z^2\,\frac ZA\,\frac1{\beta^2}"
                       r"\Big[\frac12\ln\frac{2m_ec^2\beta^2\gamma^2W_\text{max}}{I^2}-\beta^2-\frac{\delta}{2}\Big]",
                       font_size=34).to_edge(UP, buff=0.35)
-        ax = Axes(x_range=[-0.5, 3, 1], y_range=[0, 1.05, 0.5], x_length=8.0, y_length=4.4,
+        ax = Axes(x_range=[0, 3.5, 1], y_range=[0, 1.05, 0.5], x_length=8.0, y_length=4.4,
                   axis_config={"include_ticks": False}).move_to([-1.6, -1.0, 0])
-        xt = VGroup(*[MathTex(s, font_size=24, color=GREY_B).next_to(ax.c2p(v, 0), DOWN, buff=0.12)
+
+        def P(lx, ly):
+            return ax.c2p(lx + 0.5, ly)
+        xt = VGroup(*[MathTex(s, font_size=24, color=GREY_B).next_to(P(v, 0), DOWN, buff=0.12)
                       for v, s in ((0, "1"), (1, "10"), (2, "100"), (3, "1000"))])
-        yt = VGroup(*[MathTex(s, font_size=24, color=GREY_B).next_to(ax.c2p(-0.5, np.log10(float(s))), LEFT, buff=0.12)
+        yt = VGroup(*[MathTex(s, font_size=24, color=GREY_B).next_to(P(-0.5, np.log10(float(s))), LEFT, buff=0.12)
                       for s in ("1", "2", "5", "10")])
         xl = MathTex(r"\beta\gamma=p/Mc", font_size=28).next_to(ax.x_axis, DOWN, buff=0.5).align_to(ax.x_axis, RIGHT)
         yl = MathTex(r"\text{MeV cm}^2/\text{g}", font_size=26).next_to(ax.y_axis, UP, buff=0.1)
-        cur = ax.plot(lambda lx: np.log10(bb(10 ** lx)), x_range=[-0.5, 3, 0.01], color=YELLOW, stroke_width=4)
+        cur = ax.plot(lambda u: np.log10(bb(10 ** (u - 0.5))), x_range=[0, 3.5, 0.01], color=YELLOW, stroke_width=4)
         bgm = 3.1
-        mn = Dot(ax.c2p(np.log10(bgm), np.log10(bb(bgm))), color=WHITE, radius=0.07)
-        mnl = Tex(r"minimum: $\beta\gamma\approx3$--$4$,\\ $1.5$--$2$ MeV cm$^2$/g", font_size=26).next_to(mn, DOWN, buff=0.2)
-        b2l = MathTex(r"\propto1/\beta^2", font_size=30, color=GREY_A).next_to(ax.c2p(-0.25, np.log10(bb(10 ** -0.25))), RIGHT, buff=0.2)
-        rl = Tex("log.\\ rise", font_size=28, color=GREY_A).next_to(ax.c2p(2.6, np.log10(bb(10 ** 2.6))), UP, buff=0.15)
+        mn = Dot(P(np.log10(bgm), np.log10(bb(bgm))), color=WHITE, radius=0.07)
+        mnl = Tex(r"minimum: $\beta\gamma\approx3$--$4$,\\ $1.5$--$2$ MeV cm$^2$/g", font_size=26).move_to(P(1.15, 0.53))
+        b2l = MathTex(r"\propto1/\beta^2", font_size=30, color=GREY_A).next_to(P(-0.25, np.log10(bb(10 ** -0.25))), RIGHT, buff=0.2)
+        rl = Tex("log.\\ rise", font_size=28, color=GREY_A).next_to(P(2.6, np.log10(bb(10 ** 2.6))), UP, buff=0.15)
         parts = VGroup()
         for name, m, col in ((r"p", 938.27, BLUE_C), (r"K", 493.68, GREEN_C), (r"\pi", 139.57, RED_C)):
             x = np.log10(1000 / m)
-            parts.add(VGroup(Dot(ax.c2p(x, np.log10(bb(1000 / m))), color=col, radius=0.09),
-                             MathTex(name, font_size=28, color=col).next_to(ax.c2p(x, np.log10(bb(1000 / m))), UP, buff=0.12)))
-        pl = Tex(r"at $p=1$ GeV/$c$", font_size=26, color=GREY_B).move_to(ax.c2p(1.2, 0.85))
+            parts.add(VGroup(Dot(P(x, np.log10(bb(1000 / m))), color=col, radius=0.09),
+                             MathTex(name, font_size=28, color=col).next_to(P(x, np.log10(bb(1000 / m))), UP, buff=0.12)))
+        pl = Tex(r"at $p=1$ GeV/$c$", font_size=26, color=GREY_B).move_to(P(2.3, 0.92))
         notes = VGroup(Tex(r"$z^2$, $\beta\gamma$: not the mass", font_size=28),
                        Tex(r"stopping: Bragg peak", font_size=28)).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.6, 1.0, 0])
-        with self.say("Charged particles lose energy in matter mainly by ionisation. The Bethe-Bloch formula gives the "
-                      "mean loss. It goes with z squared over beta squared, times a logarithm: it depends on the particle's "
-                      "charge and velocity, not on its mass. Slow particles lose a lot; there is a minimum near beta gamma "
-                      "of three to four, about one and a half to two MeV per gram per square centimetre; then a slow "
-                      "logarithmic rise."):
+        with self.say("Charged particles lose energy mainly by ionisation. The Bethe-Bloch formula goes like z squared "
+                      "over beta squared, times a logarithm: it depends on charge and velocity, not on mass. There is a "
+                      "minimum near beta gamma of three to four, one and a half to two MeV per gram per square "
+                      "centimetre, then a slow logarithmic rise."):
             self.play(Write(bbf), run_time=3)
             self.play(Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), run_time=1)
             self.play(Create(cur), FadeIn(b2l), run_time=2.5)
             self.play(FadeIn(mn, scale=2), FadeIn(mnl), FadeIn(rl), run_time=self.t_left())
-        with self.say("At the same momentum, heavier particles are slower and lose more: that separates protons, kaons "
-                      "and pions at low momentum. And a particle that stops loses most at the very end of its range, the "
-                      "Bragg peak."):
+        with self.say("At equal momentum, heavier particles are slower and lose more. A particle that stops loses most at "
+                      "the end of its range: the Bragg peak."):
             self.play(FadeIn(pl), LaggedStart(*[FadeIn(p, scale=1.5) for p in parts], lag_ratio=0.3), run_time=2.5)
             self.play(FadeIn(notes), run_time=self.t_left())
         self.clear_all()
@@ -676,9 +672,9 @@ class E5C10Detectors(Chapter):
         for g in range(5):
             nxt = []
             for (p, ang, kind) in gen:
-                spread = 0.55 / (g + 1)
+                spread = 0.38 / (g + 1)
                 for s in (-1, 1):
-                    a2 = ang + s * spread * rng.uniform(0.5, 1.0)
+                    a2 = float(np.clip(ang + s * spread * rng.uniform(0.5, 1.0), -0.6, 0.6))
                     q = p + dxg * np.array([1, np.tan(a2), 0])
                     if kind == "e":
                         k2 = "e" if s < 0 else "g"
@@ -697,12 +693,11 @@ class E5C10Detectors(Chapter):
                      Tex(r"photo effect, Compton, pair production", font_size=28, color=GREY_A),
                      MathTex(r"\text{calorimeter: }\frac{\delta E}{E}\propto\frac{1}{\sqrt E}", font_size=34, color=YELLOW)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.8, 0.0, 0])
-        with self.say("Electrons are light and radiate. Above the critical energy, about six hundred MeV over Z, "
-                      "bremsstrahlung dominates, and their energy falls like e to the minus x over X zero, the radiation "
-                      "length (Strahlungslänge). Photons disappear in single events, by photo effect, Compton scattering "
-                      "or pair production, so a photon beam is attenuated exponentially instead of having a range. "
-                      "Bremsstrahlung and pair production together build a shower; a calorimeter measures its energy, "
-                      "with a resolution that improves like one over the square root of E."):
+        with self.say("Electrons radiate. Above the critical energy, about six hundred MeV over Z, bremsstrahlung "
+                      "dominates and their energy falls like e to the minus x over X zero, the radiation length "
+                      "(Strahlungslänge). Photons vanish in single events, photo effect, Compton or pair production, so "
+                      "a photon beam is attenuated exponentially. Together they build a shower, whose energy a "
+                      "calorimeter measures with a resolution like one over root E."):
             self.play(Write(eqs[0]), run_time=2)
             for g in range(5):
                 self.play(Create(lines[g]), run_time=0.7)
@@ -715,9 +710,9 @@ class E5C10Detectors(Chapter):
         n = 1.33
         beta = ValueTracker(0.65)
         tau = ValueTracker(0.0)
-        x0, y0 = -6.2, -0.6
+        x0, y0 = -5.0, -0.6
         dt_e = 0.25
-        age_max = 2.4
+        age_max = 1.4
 
         def ckv():
             b, t = beta.get_value(), tau.get_value()
@@ -734,24 +729,24 @@ class E5C10Detectors(Chapter):
             return g
 
         ck = always_redraw(ckv)
-        track = Line([x0, y0, 0], [x0 + 7.2, y0, 0], color=GREY_D, stroke_width=1.5)
+        track = Line([x0, y0, 0], [x0 + 6.2, y0, 0], color=GREY_D, stroke_width=1.5)
         bl = always_redraw(lambda: MathTex(rf"\beta={beta.get_value():.2f},\ n=1.33", font_size=30).move_to([-3.3, 2.6, 0]))
         ceq = VGroup(MathTex(r"\beta>\frac1n,\qquad \cos\theta=\frac{1}{\beta n}", font_size=40, color=YELLOW),
                      MathTex(r"p_\text{thr}=\frac{mc}{\sqrt{n^2-1}}", font_size=40),
                      MathTex(r"n=1.05:\ \pi\ 436\ \text{MeV}/c,\ K\ 1.54\ \text{GeV}/c", font_size=30, color=GREY_A)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([4.2, 1.2, 0])
-        with self.say("A particle faster than light in the medium, beta greater than one over n, emits Cherenkov light. "
-                      "Below threshold the wavelets stay nested and nothing radiates. Above it, they pile up on a cone "
-                      "with cosine theta equals one over beta n."):
+        with self.say("A particle faster than light in the medium, beta above one over n, emits Cherenkov light. Below "
+                      "threshold the wavelets stay nested. Above it they pile up on a cone, cos theta equals one over "
+                      "beta n."):
             self.add(track, ck, bl)
-            self.play(tau.animate.set_value(3.0), run_time=self.t_left(0.4), rate_func=linear)
+            self.play(tau.animate.set_value(2.6), run_time=self.t_left(0.4), rate_func=linear)
             self.play(Write(ceq[0]), run_time=1.5)
             beta.set_value(0.97)
             tau.set_value(0.0)
-            self.play(tau.animate.set_value(3.0), run_time=self.t_left(), rate_func=linear)
-        with self.say("The threshold momentum is m c over the square root of n squared minus one. With n equal to one "
-                      "point zero five, a pion radiates above four hundred thirty-six MeV per c, a kaon only above one "
-                      "point five four GeV: at the same momentum the threshold tells them apart."):
+            self.play(tau.animate.set_value(2.6), run_time=self.t_left(), rate_func=linear)
+        with self.say("The threshold momentum is m c over root n squared minus one. For n equal to one point zero five: "
+                      "a pion above four hundred thirty-six MeV per c, a kaon only above one point five four GeV. So the "
+                      "threshold tells them apart."):
             self.play(Write(ceq[1]), run_time=2)
             self.play(FadeIn(ceq[2]), run_time=self.t_left())
         self.clear_all()
@@ -789,20 +784,19 @@ class E5C10Detectors(Chapter):
                  r"muon: passes everything", r"neutrino: missing energy"]
         cols = [BLUE_C, YELLOW, RED_C, GREEN_C, GREY_B]
         leg = VGroup(*[Tex(s, font_size=28, color=c) for s, c in zip(names, cols)]).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
-        leg.move_to([3.9, -1.3, 0])
-        lnames = VGroup(*[Tex(s, font_size=22, color=GREY_A) for *_, s in layers])
-        for (r1, r2, _, _), t in zip(layers, lnames):
-            t.rotate(-PI / 2 + 0.0).move_to(ray(PI / 2 - 0.05, (r1 + r2) / 2) + RIGHT * 0.0)
-        lnames = VGroup(*[Tex(s, font_size=24, color=GREY_A).next_to(ray(PI / 2, (r1 + r2) / 2), LEFT, buff=0.0)
-                          for r1, r2, _, s in layers])
-        pB = MathTex(r"p\,[\text{GeV}/c]=0.3\,B\,[\text{T}]\,R\,[\text{m}]", font_size=36, color=YELLOW).move_to([3.4, 2.7, 0])
-        with self.say("In a magnetic field the curvature of a track gives the momentum: p in GeV per c equals zero point "
-                      "three B in tesla times R in metres, and the sense of curvature gives the sign of the charge. Put "
-                      "the detectors in layers, and every particle leaves its own signature. Electrons: a track and a "
-                      "shower in the electromagnetic calorimeter. Photons: the shower without a track. Hadrons: a track "
-                      "and a shower in the hadron calorimeter. Muons pass everything. Neutrinos show up only as missing "
-                      "energy."):
-            self.play(FadeIn(rings), run_time=1)
+        leg.move_to([3.6, -1.3, 0])
+        lnames = VGroup(*[VGroup(Square(0.28, fill_color=col, fill_opacity=0.8, stroke_width=1, stroke_color=GREY_B),
+                                 Tex(s, font_size=26, color=GREY_A)).arrange(RIGHT, buff=0.15)
+                          for _, _, col, s in layers])
+        lnames = VGroup(VGroup(lnames[0], lnames[1]).arrange(RIGHT, buff=0.5),
+                        VGroup(lnames[2], lnames[3]).arrange(RIGHT, buff=0.5)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        lnames.move_to([3.4, 1.55, 0])
+        pB = MathTex(r"p\,[\text{GeV}/c]=0.3\,B\,[\text{T}]\,R\,[\text{m}]", font_size=36, color=YELLOW).move_to([3.4, 2.9, 0])
+        with self.say("In a magnetic field, curvature gives momentum: p in GeV per c is zero point three B in tesla "
+                      "times R in metres, and its sense gives the charge. In a layered detector each particle has a "
+                      "signature. Electrons: a track and an electromagnetic shower. Photons: the shower without a track. "
+                      "Hadrons: a track and a hadronic shower. Muons pass everything. Neutrinos: missing energy."):
+            self.play(FadeIn(rings), FadeIn(lnames), run_time=1)
             self.play(Write(pB), run_time=2)
             self.wait(self.t_left(0.08))
             for s, l in zip(sig, leg):

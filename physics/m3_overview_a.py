@@ -222,7 +222,7 @@ class M3C02Measures(Chapter):
             segs.add(Line(line.n2p(a), line.n2p(b), stroke_width=14,
                           color=[FC, LOW, HI, UPC][(n - 1) % 4]))
         ssum = MathTex(r"\lambda\big([0,1)\big)=\tfrac12+\tfrac14+\tfrac18+\dots=1", font_size=40).shift(DOWN * 1.1)
-        rules = Tex(r"monotone,\ \ $\sigma$-subadditive,\ \ continuous from below (and from above if $\mu(A_1)<\infty$)",
+        rules = Tex(r"monotone,\ \ $\sigma$-subadditive,\ \ continuous from below;\\ from above if $\mu(A_1)<\infty$",
                     font_size=30, color=GREY_B).shift(DOWN * 2.6)
         with self.say("A measure, Maß, gives each set in the sigma algebra a size between zero and infinity: "
                       "the empty set gets zero, and for pairwise disjoint sets the measure of the union is the "
@@ -283,9 +283,9 @@ class M3C02Measures(Chapter):
         self.clear_all()
 
         # ---- probability spaces: binomial to Poisson
-        pe = MathTex(r"(\Omega,\mathcal A,P),\ \ P(\Omega)=1", font_size=44).to_edge(UP, buff=0.35).shift(LEFT * 3.2)
+        pe = MathTex(r"(\Omega,\mathcal A,P),\ \ P(\Omega)=1", font_size=44).to_corner(UL, buff=0.4)
         pl = MathTex(r"\binom mn p_m^n(1-p_m)^{m-n}\ \xrightarrow{\,m p_m\to\lambda\,}\ e^{-\lambda}\frac{\lambda^n}{n!}",
-                     font_size=42).to_edge(UP, buff=0.3).shift(RIGHT * 2.6)
+                     font_size=42).move_to([2.3, 2.3, 0])
         ax = ax_plain([-0.5, 10.5, 1], [0, 0.42, 0.1], 10, 4.4).shift(DOWN * 1.0)
         nums = VGroup(*[MathTex(str(n), font_size=26).next_to(ax.c2p(n, 0), DOWN, buff=0.15) for n in range(11)])
         lam = 3.0
@@ -435,7 +435,7 @@ class M3C03Lebesgue(Chapter):
         sp = ax.plot(sinc, x_range=[0.001, 6.2 * PI, 0.02], color=FC, stroke_width=3)
         humps = VGroup(*[ax.get_area(sp, x_range=[k * PI, (k + 1) * PI], color=[LOW, UPC][k % 2], opacity=0.45)
                          for k in range(6)])
-        sl = MathTex(r"\Big|\frac{\sin x}{x}\Big|", font_size=34, color=FC).move_to(ax.c2p(2.2, 0.85))
+        sl = MathTex(r"\Big|\frac{\sin x}{x}\Big|", font_size=34, color=FC).move_to(ax.c2p(4.6, 0.75))
         n3 = MathTex(r"\int_{-\infty}^{\infty}\frac{\sin x}{x}\,\mathrm dx=\pi\ \text{(improper)},\qquad"
                      r"\int_{\mathbb R}\Big|\frac{\sin x}{x}\Big|\,\mathrm dx\ \ge\ \sum_{k}\frac{2}{(k+1)\pi}=\infty",
                      font_size=34).next_to(n2, DOWN, buff=0.35)
@@ -463,7 +463,7 @@ class M3C04Convergence(Chapter):
         nT = ValueTracker(1)
         f = lambda x: 1 / np.sqrt(x)
         lim = DashedVMobject(ax.plot(f, x_range=[1 / 4.4 ** 2, 1, 0.002], color=FC), num_dashes=40)
-        fl = MathTex(r"f=\tfrac{1}{\sqrt x}", font_size=34, color=FC).next_to(ax.c2p(0.25, 2.0), RIGHT, buff=0.2)
+        fl = MathTex(r"f=\tfrac{1}{\sqrt x}", font_size=34, color=FC).move_to(ax.c2p(0.55, 2.6))
 
         def fn():
             n = nT.get_value()
@@ -472,14 +472,14 @@ class M3C04Convergence(Chapter):
 
         fa = always_redraw(fn)
         il = always_redraw(lambda: MathTex(rf"\int f_n\,\mathrm d\lambda=2-\tfrac1n={2 - 1 / nT.get_value():.2f}",
-                                           font_size=34, color=LOW).move_to([-3.0, 2.0, 0]))
+                                           font_size=34, color=LOW).move_to([3.4, 1.4, 0]))
         mct = MathTex(r"f_n\ \text{measurable},\ \ 0\le f_1\le f_2\le\dots", r"\ \Rightarrow\ ",
                       r"\lim_{n\to\infty}\int f_n\,\mathrm d\mu=\int\lim_{n\to\infty}f_n\,\mathrm d\mu",
                       font_size=36).to_edge(UP, buff=0.35)
         mh = Tex(r"monotone convergence (\emph{Satz von der monotonen Konvergenz})", font_size=32,
-                 color=HI).move_to([3.2, 1.6, 0])
+                 color=HI).next_to(mct, DOWN, buff=0.3)
         ser = MathTex(r"\int\sum_{k=1}^\infty g_k\,\mathrm d\mu=\sum_{k=1}^\infty\int g_k\,\mathrm d\mu\quad(g_k\ge0)",
-                      font_size=34).move_to([3.4, 0.4, 0])
+                      font_size=34).move_to([3.4, -0.5, 0])
         with self.say("The payoff of the Lebesgue integral is three convergence theorems. First, monotone convergence, "
                       "by Beppo Levi: if the f n are measurable, non-negative and increasing, then the limit of the "
                       "integrals is the integral of the limit, even when it is infinite. No integrability is needed. So "
@@ -552,7 +552,7 @@ class M3C04Convergence(Chapter):
         hyp = VGroup(
             Tex(r"Differentiation under the integral (\emph{Differenzieren unter dem Integral})", font_size=34, color=HI),
             MathTex(r"F(t)=\int f(x,t)\,\mu(\mathrm dx),\quad f(\cdot,t_0)\ \text{integrable},\quad"
-                    r"t\mapsto f(x,t)\ \text{differentiable}", font_size=34),
+                    r" t\mapsto f(x,t)\ \text{differentiable}", font_size=34),
             MathTex(r"|\partial_t f(x,t)|\le g(x)\ \ \text{for all } t\in I,\ \ g\ \text{integrable}", font_size=34),
             MathTex(r"\Rightarrow\ F'(t)=\int\partial_t f(x,t)\,\mu(\mathrm dx)", font_size=40),
         ).arrange(DOWN, buff=0.35).shift(UP * 1.0)
@@ -664,9 +664,9 @@ class M3C05Fubini(Chapter):
                      font_size=36).to_edge(UP, buff=0.3)
         tfl = Tex(r"$\phi:U\to V$ a $C^1$-diffeomorphism of open sets (\emph{Transformationssatz})", font_size=30,
                   color=GREY_B).next_to(tf, DOWN, buff=0.2)
-        ga = MathTex(r"\int_{\mathbb R^2}e^{-x^2-y^2}\,\mathrm d\lambda^2", r"=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}\,r\,\mathrm dr\,\mathrm d\varphi=\pi",
-                     font_size=32).move_to([4.5, -1.2, 0])
-        ga.scale_to_fit_width(5.0)
+        ga = VGroup(MathTex(r"\int_{\mathbb R^2}e^{-x^2-y^2}\,\mathrm d\lambda^2", font_size=34),
+                    MathTex(r"=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}\,r\,\mathrm dr\,\mathrm d\varphi=\pi", font_size=34)
+                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.4, -1.4, 0])
         with self.say("The change of variables formula, Transformationssatz. For a C one diffeomorphism phi between "
                       "open sets, the integral of f over the image equals the integral of f of phi, times the "
                       "absolute value of the Jacobian determinant. In polar coordinates the determinant is r, a "

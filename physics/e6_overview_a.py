@@ -56,11 +56,10 @@ class E6C01Bonding(Chapter):
         if cols.width > 12.6:
             cols.scale_to_fit_width(12.6)
         cols.next_to(sub, DOWN, buff=1.2)
-        with self.say("This is E6, solid state physics, in twenty minutes. We follow the course: what holds a "
-                      "crystal together, how its atoms are arranged, how diffraction reveals that order, and how "
-                      "the atoms vibrate. Then the electrons: free, in bands, in fields, and in semiconductors. "
-                      "We end with superconductivity and magnetism. For each topic, the picture and the formulas "
-                      "you should be able to write down without thinking."):
+        with self.say("This is E6, solid state physics, in twenty minutes: bonding, crystal structure and diffraction, "
+                      "lattice vibrations, then the electrons, free, in bands, in fields and in semiconductors, and "
+                      "finally superconductivity and magnetism. For each topic, the picture and the formulas to know by"
+                      " heart."):
             self.play(Write(title), FadeIn(sub), run_time=2)
             self.play(LaggedStart(*[FadeIn(m, shift=RIGHT * 0.2) for m in items], lag_ratio=0.3),
                       run_time=self.t_left(0.9))
@@ -93,11 +92,10 @@ class E6C01Bonding(Chapter):
                                                   [4.4 + 0.75 * rr.get_value(), 1.65, 0], buff=0,
                                                   stroke_width=2, tip_length=0.15, color=GREY_B))
         dot = always_redraw(lambda: Dot(ax.c2p(rr.get_value(), lj(rr.get_value())), color=WHITE, radius=0.09))
-        with self.say("Every solid is held together by electrostatics. The simplest case is a noble gas crystal. "
-                      "A fluctuating dipole in one atom induces a dipole in its neighbour, and the two attract with "
-                      "one over r to the sixth: the van der Waals force. When the closed shells overlap, the Pauli "
-                      "principle pushes back, modelled as one over r to the twelfth. Together they form the "
-                      "Lennard-Jones potential."):
+        with self.say("Every solid is held together by electrostatics. In a noble gas crystal, a fluctuating dipole in "
+                      "one atom induces a dipole in its neighbour, and the two attract with one over r to the sixth: "
+                      "the van der Waals force. When the closed shells overlap, the Pauli principle pushes back, "
+                      "modelled as one over r to the twelfth. Together: the Lennard-Jones potential."):
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(A1), FadeIn(A2), FadeIn(rline), FadeIn(rlab),
                       run_time=1.2)
             self.play(Create(att), FadeIn(attl), run_time=1.5)
@@ -118,11 +116,10 @@ class E6C01Bonding(Chapter):
             MathTex(r"\text{fcc: } R_0=1.09\,\sigma,\quad U_B=-8.6\,N\varepsilon", font_size=32, color=YELLOW),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([3.75, -0.6, 0])
         osc = ValueTracker(0)
-        with self.say("Its minimum sits at r zero equals two to the one sixth sigma, with depth minus epsilon. "
-                      "Near the minimum the curve is a parabola, with spring constant seventy-two epsilon over r "
-                      "zero squared. That spring is where lattice vibrations will come from. In an fcc crystal, "
-                      "summing over all neighbours gives R zero equals one point zero nine sigma, and a binding "
-                      "energy of minus eight point six N epsilon."):
+        with self.say("Its minimum lies at r zero equals two to the one sixth sigma, with depth minus epsilon. Near it "
+                      "the curve is a parabola with spring constant seventy-two epsilon over r zero squared. Summed "
+                      "over an fcc crystal, it gives R zero equals one point zero nine sigma and a binding energy of "
+                      "minus eight point six N epsilon."):
             self.play(Create(r0line), FadeIn(r0l), Create(epsl), FadeIn(epst), FadeIn(side[0]), run_time=1.5)
             self.play(Create(par), FadeIn(side[1]), run_time=1.5)
             n_osc = max(1, int(self.t_left() / 1.2))
@@ -149,10 +146,10 @@ class E6C01Bonding(Chapter):
         ub = MathTex(r"U_B=-\frac{N\alpha e^2}{4\pi\varepsilon_0R_0}\Big(1-\frac1n\Big)", font_size=40).move_to([3.6, -0.8, 0])
         nacl = MathTex(r"\alpha_\text{NaCl}=1.748", font_size=34, color=GREY_B).next_to(ub, DOWN, buff=0.4)
         S = np.cumsum([2 * (-1) ** (n + 1) / n for n in range(1, 13)])
-        with self.say("In an ionic crystal like sodium chloride every ion feels every other ion. Along a chain "
-                      "the neighbours alternate in sign, so the Coulomb sum alternates too: two, minus one, plus "
-                      "two thirds, and so on. It converges to the Madelung constant, two ln two. In three "
-                      "dimensions such sums converge only if you add them up in neutral cells."):
+        with self.say("In an ionic crystal every ion feels every other ion. Along a chain the neighbours alternate in "
+                      "sign, so the Coulomb sum alternates: two, minus one, plus two thirds, and so on, converging to "
+                      "the Madelung constant two ln two. In three dimensions such sums converge only when added up in "
+                      "neutral cells."):
             self.play(LaggedStart(*[FadeIn(i, scale=0.5) for i in ions], lag_ratio=0.05), Create(refbox), run_time=1.5)
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), Write(terms), run_time=1.5)
             per = self.t_left(0.8) / 12
@@ -162,9 +159,9 @@ class E6C01Bonding(Chapter):
                     anims.append(Indicate(VGroup(ions[7 - n], ions[7 + n]), scale_factor=1.25))
                 self.play(*anims, run_time=per)
             self.play(Create(lim), FadeIn(liml), run_time=self.t_left())
-        with self.say("Add a short-range repulsion, one over r to the n, and minimise. The binding energy is minus "
-                      "N alpha e squared over four pi epsilon zero R zero, times one minus one over n. For sodium "
-                      "chloride, alpha is one point seven four eight."):
+        with self.say("With a repulsion one over r to the n, the binding energy is minus N alpha e squared over four pi"
+                      " epsilon zero R zero, times one minus one over n. For sodium chloride, alpha is one point seven "
+                      "four eight."):
             self.play(Write(ub), run_time=2.5)
             self.play(FadeIn(nacl))
         self.clear_all()
@@ -188,11 +185,9 @@ class E6C01Bonding(Chapter):
                 cells.add(t)
             table.add(cells)
         rule = Line([-6.7, 1.75, 0], [6.9, 1.75, 0], color=GREY_C, stroke_width=1.5)
-        with self.say("Those are two of five bond types. Covalent bonds share electron pairs and are directional, "
-                      "which is why diamond and silicon are tetrahedral. Metals hold together through a delocalised "
-                      "electron sea. Hydrogen bonds are weak, about two tenths of an electronvolt, but they hold ice "
-                      "and DNA together. For each type, know who holds the electrons, whether the bond is "
-                      "directional, and its energy scale."):
+        with self.say("Covalent bonds share electron pairs and are directional, hence the tetrahedra of diamond and "
+                      "silicon. Metals are held by a delocalised electron sea, hydrogen bonds by a proton bridge. For "
+                      "each type, know who holds the electrons and the energy scale."):
             self.play(FadeIn(head), FadeIn(table[0]), Create(rule), run_time=1)
             self.play(LaggedStart(*[FadeIn(r, shift=UP * 0.15) for r in table[1:]], lag_ratio=0.5),
                       run_time=self.t_left(0.5))
@@ -231,10 +226,9 @@ class E6C02Lattices(Chapter):
         la1 = MathTex(r"\mathbf a_1", font_size=30, color=YELLOW).next_to(va1, DOWN, buff=0.08)
         la2 = MathTex(r"\mathbf a_2", font_size=30, color=YELLOW).next_to(va2.get_end(), LEFT, buff=0.08)
         cell = Polygon(O, O + a1, O + a1 + a2, O + a2, color=YELLOW, fill_opacity=0.15, stroke_width=3)
-        with self.say("A crystal is a lattice plus a basis. Mark one point in every repeating unit, and you get "
-                      "the Bravais lattice: all vectors R equals n one a one plus n two a two plus n three a three, "
-                      "with integer n. Put the same group of atoms, the basis, at every lattice point, and the "
-                      "crystal is back."):
+        with self.say("A crystal is a lattice plus a basis. One point per repeating unit gives the Bravais lattice: all"
+                      " vectors R equals n one a one plus n two a two plus n three a three, with integer n. Put the "
+                      "same group of atoms, the basis, at every point, and the crystal is back."):
             self.play(LaggedStart(*[FadeIn(d) for d in big], lag_ratio=0.01),
                       LaggedStart(*[FadeIn(d) for d in small], lag_ratio=0.01), run_time=1.5)
             self.play(Write(eq1), FadeIn(eq1d), run_time=1.5)
@@ -255,10 +249,10 @@ class E6C02Lattices(Chapter):
         spokes = VGroup(*[Line(P0, q, color=GREY_B, stroke_width=2) for q in nbs[:8]])
         ws = Polygon(*poly, color=GREEN_C, fill_opacity=0.25, stroke_width=4)
         wsl = Tex(r"Wigner--Seitz cell", font_size=32, color=GREEN_C).move_to([3.7, -1.9, 0])
-        with self.say("The cell spanned by primitive vectors contains exactly one lattice point. The choice is not "
-                      "unique, but every primitive cell has the same volume, a quick test for primitivity. The most "
-                      "symmetric choice is the Wigner-Seitz cell: connect a point to its neighbours, bisect the "
-                      "lines, and keep the region closest to the point."):
+        with self.say("A cell spanned by primitive vectors holds exactly one lattice point. The choice is not unique, "
+                      "but all primitive cells have the same volume, a quick test. The most symmetric choice is the "
+                      "Wigner-Seitz cell: connect a point to its neighbours, bisect the lines, and keep the region "
+                      "closest to the point."):
             self.play(Create(cell), FadeIn(cl), run_time=1.5)
             self.play(Transform(cell, alt), run_time=1.5)
             self.play(Create(spokes), run_time=1.5)
@@ -296,11 +290,10 @@ class E6C02Lattices(Chapter):
             tab.add(Tex(row[0], font_size=30, color=GREY_B).move_to([-6.9, y, 0], aligned_edge=LEFT))
             for j in range(3):
                 tab.add(Tex(row[j + 1], font_size=32).move_to([xs[j] + 0.1, y, 0]))
-        with self.say("In three dimensions, learn the three cubic lattices. Simple cubic has one point per cube and "
-                      "six nearest neighbours. Body-centred cubic adds the cube centre: two points and eight "
-                      "neighbours. Face-centred cubic adds the face centres: four points, twelve neighbours, and "
-                      "the densest packing, seventy-four percent. Diamond, silicon and sodium chloride are fcc "
-                      "lattices with a two-atom basis."):
+        with self.say("In three dimensions, learn the three cubic lattices. Simple cubic: one point per cube, six "
+                      "nearest neighbours. Body-centred cubic adds the centre: two points, eight neighbours. Face-"
+                      "centred cubic adds the face centres: four points, twelve neighbours, and the densest packing, "
+                      "seventy-four percent. Diamond, silicon and sodium chloride are fcc with a two-atom basis."):
             for c in cubes:
                 self.play(Create(c), run_time=1.2)
             self.play(LaggedStart(*[FadeIn(t) for t in tab], lag_ratio=0.08), run_time=self.t_left())
@@ -335,11 +328,11 @@ class E6C02Lattices(Chapter):
         bzl = Tex(r"1st Brillouin zone", font_size=28, color=YELLOW).next_to(bz, DOWN, buff=0.12)
         beq = MathTex(r"\mathbf b_1=2\pi\,\frac{\mathbf a_2\times\mathbf a_3}{V_Z},\qquad "
                       r"\mathbf a_i\cdot\mathbf b_j=2\pi\,\delta_{ij}", font_size=38).to_edge(UP, buff=0.25)
-        with self.say("Everything periodic in a crystal, like the electron density, is a Fourier series. Its wave "
-                      "vectors form the reciprocal lattice, spanned by b one equals two pi times a two cross a three "
-                      "over the cell volume, so that a i dot b j equals two pi delta i j. The hexagonal lattice has a "
-                      "hexagonal reciprocal lattice, turned by thirty degrees, and fcc and bcc are reciprocal to "
-                      "each other. The Wigner-Seitz cell of the reciprocal lattice is the first Brillouin zone."):
+        with self.say("Anything periodic in a crystal is a Fourier series whose wave vectors form the reciprocal "
+                      "lattice: b one equals two pi, a two cross a three, over the cell volume, so that a i dot b j "
+                      "equals two pi delta i j. The hexagonal lattice has a hexagonal reciprocal lattice, turned by "
+                      "thirty degrees, and fcc and bcc are reciprocal to each other. The Wigner-Seitz cell of the "
+                      "reciprocal lattice is the first Brillouin zone."):
             self.play(FadeIn(real), FadeIn(rt), GrowArrow(ra1), GrowArrow(ra2), FadeIn(lr1), FadeIn(lr2), run_time=1.5)
             self.play(Write(beq), run_time=2.5)
             self.play(FadeIn(recip), FadeIn(kt), GrowArrow(rb1), GrowArrow(rb2), FadeIn(lb1), FadeIn(lb2),
@@ -453,27 +446,25 @@ class E6C03Diffraction(Chapter):
             m.set_z_index(3)
         shade = Rectangle(width=4.6, height=8.2, stroke_width=0, fill_color=BLACK, fill_opacity=1).move_to([-4.85, 0, 0])
         shade.set_z_index(2)
-        with self.say("X-rays, neutrons or electrons with a wavelength of about an angstrom scatter elastically off "
-                      "the crystal. The amplitude is the Fourier transform of the scattering density: A of K equals "
-                      "the integral of rho of r, e to the minus i K dot r, with the scattering vector K equals k "
-                      "minus k zero. Only the intensity, A squared, is measured."):
+        with self.say("X-rays, neutrons or electrons with a wavelength near one angstrom scatter elastically. The "
+                      "amplitude is the Fourier transform of the scattering density, with the scattering vector K "
+                      "equals k minus k zero. Only the intensity, A squared, is measured."):
             self.add(shade)
             self.play(FadeIn(left[0]), run_time=1.5)
             self.play(FadeIn(left[1]), run_time=1.5)
             self.play(FadeIn(L), GrowArrow(k0), FadeIn(k0l), FadeIn(Ol), run_time=self.t_left())
-        with self.say("Because rho is periodic, the amplitude vanishes unless K is a reciprocal lattice vector. That "
-                      "is the Laue condition, K equals G. Ewald turned it into a picture: draw k zero ending at the "
-                      "origin of the reciprocal lattice, and a sphere of radius k around its start. Every reciprocal "
-                      "lattice point on that sphere gives a reflection."):
+        with self.say("Because rho is periodic, the amplitude vanishes unless K is a reciprocal lattice vector: the "
+                      "Laue condition, K equals G. Ewald's picture: draw k zero ending at the origin of the reciprocal "
+                      "lattice, and a sphere of radius k around its start. Every lattice point on the sphere gives a "
+                      "reflection."):
             self.play(FadeIn(left[2], scale=1.2), run_time=1.5)
             self.play(Create(sphere), run_time=2)
             K = always_redraw(kvecs)
             self.add(K)
             self.play(ang.animate.set_value(0.12), run_time=self.t_left(), rate_func=smooth)
-        with self.say("For a fixed crystal and wavelength, usually no point lies on the sphere. So you rotate the "
-                      "crystal, or use a powder of many crystallites, or a broad spectrum, as in the Laue method. "
-                      "Since K equals two k sine theta, and G equals two pi n over d, the Laue condition is Bragg's "
-                      "law: two d sine theta equals n lambda."):
+        with self.say("Usually no point lies on it, so you rotate the crystal, use a powder, or a broad spectrum, as in"
+                      " the Laue method. With K equals two k sine theta, and G equals two pi n over d, the Laue "
+                      "condition becomes Bragg's law: two d sine theta equals n lambda."):
             self.play(ang.animate.set_value(0.55), run_time=self.t_left(0.55), rate_func=linear)
             self.play(FadeIn(left[3]), FadeIn(left[4]), run_time=self.t_left())
         self.clear_all()
@@ -502,10 +493,9 @@ class E6C03Diffraction(Chapter):
         rules.scale_to_fit_width(min(rules.width, 6.6))
         rules.move_to([3.6, -0.9, 0])
         orig = Dot(Oc, radius=0.1, color=WHITE)
-        with self.say("The lattice decides where reflections can appear, and the basis decides how strong they are. "
-                      "Add up the atomic form factors f over the atoms of the cell, each with its phase: the "
-                      "structure factor, S h k l. The form factor itself tends to the number of electrons, Z, in "
-                      "the forward direction and falls off at large K."):
+        with self.say("The lattice decides where reflections can appear, the basis how strong they are. Sum the form "
+                      "factors f of the atoms in the cell, each with its phase: the structure factor, S h k l. Each "
+                      "form factor tends to the electron number Z in the forward direction."):
             self.play(Write(sfx[0]), run_time=2.5)
             self.play(FadeIn(sfx[1]), LaggedStart(*[FadeIn(d) for d in G], lag_ratio=0.005), FadeIn(hl), FadeIn(kl),
                       FadeIn(lab), FadeIn(orig), FadeIn(tag), run_time=self.t_left())
@@ -514,11 +504,11 @@ class E6C03Diffraction(Chapter):
             gone = [d for (h, k), d in grid.items() if pred(h, k) and d.get_fill_opacity() > 0.5]
             return [d.animate.set_fill(opacity=0.12).scale(0.6) for d in gone]
 
-        with self.say("Here are the reflections of a cubic crystal in the plane l equals zero. Describe bcc by the "
-                      "cube with two atoms: S equals f times one plus e to the minus i pi h plus k plus l, so every "
-                      "reflection with odd h plus k plus l vanishes. For fcc, only reflections with h, k, l all even "
-                      "or all odd survive. Diamond adds a second fcc lattice, shifted by a quarter of the diagonal, "
-                      "and also kills the even ones with h plus k plus l equal to four n plus two, like two zero zero."):
+        with self.say("Here are the reflections with l equals zero. For bcc, described by the cube with two atoms, S "
+                      "equals f times one plus e to the minus i pi h plus k plus l: reflections with odd h plus k plus "
+                      "l vanish. For fcc, only h k l all even or all odd survive. Diamond, a second fcc lattice shifted"
+                      " by a quarter diagonal, also kills the even ones with h plus k plus l equal to four n plus two, "
+                      "like two zero zero."):
             self.play(FadeIn(rules[0]), *kill(lambda h, k: (h + k) % 2 == 1),
                       Transform(tag, Tex("bcc", font_size=34).move_to(tag)), run_time=self.t_left(0.3))
             self.play(FadeIn(rules[1]), *kill(lambda h, k: h % 2 == 1 or k % 2 == 1),
@@ -526,8 +516,8 @@ class E6C03Diffraction(Chapter):
             self.play(FadeIn(rules[2]), *kill(lambda h, k: h % 2 == 0 and k % 2 == 0 and (h + k) % 4 == 2),
                       Transform(tag, Tex("diamond", font_size=34).move_to(tag)), run_time=self.t_left())
         note = Tex(r"extinctions $=$ you indexed with a non-primitive cell", font_size=34, color=YELLOW).to_edge(DOWN, buff=0.35)
-        with self.say("Such extinctions tell you that you indexed with a cell larger than the primitive one. The "
-                      "surviving points are the true reciprocal lattice: fcc for a bcc crystal, bcc for an fcc one."):
+        with self.say("Extinctions mean you indexed with a non-primitive cell. The survivors form the true reciprocal "
+                      "lattice: fcc for a bcc crystal, and bcc for an fcc one."):
             self.play(Write(note), run_time=2)
         self.clear_all()
 
@@ -572,7 +562,7 @@ class E6C04Phonons(Chapter):
             lambda x: y0 + amp * np.cos(PI * q.get_value() * x / d - 2.2 * w_of(q.get_value()) * t.get_value()),
             x_range=[xs[0], xs[-1], 0.01], color=ATOM_A, stroke_width=1.5, stroke_opacity=0.5))
         ax = Axes(x_range=[-1, 1, 0.5], y_range=[0, 2.3, 1], x_length=6.0, y_length=3.4,
-                  axis_config={"include_ticks": False}).move_to([-3.2, -1.9, 0])
+                  axis_config={"include_ticks": False}).move_to([-3.2, -1.45, 0])
         ql = MathTex("q", font_size=30).next_to(ax.x_axis.get_end(), RIGHT, buff=0.1)
         wl = MathTex(r"\omega", font_size=30).next_to(ax.y_axis.get_end(), LEFT, buff=0.1)
         zb = VGroup(*[MathTex(s, font_size=26).next_to(ax.c2p(v, 0), DOWN, buff=0.12)
@@ -583,11 +573,10 @@ class E6C04Phonons(Chapter):
                                        radius=0.09))
         eq = MathTex(r"\omega(q)=2\sqrt{\frac{C}{M}}\,\Big|\sin\frac{qa}{2}\Big|", font_size=42).move_to([3.6, -0.9, 0])
         eqs = MathTex(r"q\to0:\ \ \omega=v_s\,q", font_size=34, color=GREY_B).next_to(eq, DOWN, buff=0.35)
-        with self.say("Couple each atom to its neighbours with springs of constant C, the parabola at the bottom of "
-                      "the potential from chapter one. A wave with wave vector q runs along the chain, and Newton's "
-                      "equations give the dispersion relation: omega equals two root C over M times sine q a over "
-                      "two. At long wavelengths it is linear, sound with a constant velocity. Towards the edge of the "
-                      "zone it flattens."):
+        with self.say("Couple each atom to its neighbours by springs C, the parabola from chapter one. Newton's "
+                      "equations for a wave with wave vector q give the dispersion: omega equals two root C over M, "
+                      "times sine q a over two. At long wavelengths it is linear, sound with a constant velocity. "
+                      "Towards the zone edge it flattens."):
             self.add(springs, wave, chain)
             self.play(Create(ax), FadeIn(ql), FadeIn(wl), FadeIn(zb), run_time=1.2)
             self.play(Create(disp_c), FadeIn(qd), Write(eq), run_time=2)
@@ -602,9 +591,9 @@ class E6C04Phonons(Chapter):
         vg = MathTex(r"q=\pm\frac{\pi}{a}:\ v_g=\frac{\partial\omega}{\partial q}=0", font_size=34, color=YELLOW)
         vg.next_to(eqs, DOWN, buff=0.35)
         with self.say("Why stop at pi over a? A wave with q minus two pi over a wiggles faster between the atoms, but "
-                      "between the atoms there is nothing to move. At the atoms it gives exactly the same "
-                      "displacements. So all distinct waves fit into the first Brillouin zone. At its edge the group "
-                      "velocity is zero: a standing wave, Bragg reflected by the lattice."):
+                      "there is nothing there to move: at the atoms, the displacements are identical. So all distinct "
+                      "waves fit into the first Brillouin zone. At its edge the group velocity vanishes: a standing "
+                      "wave, Bragg reflected."):
             self.play(q.animate.set_value(0.55), run_time=1.5)
             self.play(Create(alias), FadeIn(al), FadeIn(al0), run_time=1.5)
             self.wait(self.t_left(0.45))
@@ -651,7 +640,7 @@ class E6C04Phonons(Chapter):
 
         ch = always_redraw(chain2)
         ax = Axes(x_range=[-1, 1, 0.5], y_range=[0, 1.95, 1], x_length=6.0, y_length=3.6,
-                  axis_config={"include_ticks": False}).move_to([-3.3, -1.75, 0])
+                  axis_config={"include_ticks": False}).move_to([-3.3, -1.4, 0])
         ql = MathTex("q", font_size=30).next_to(ax.x_axis.get_end(), RIGHT, buff=0.1)
         wl = MathTex(r"\omega", font_size=30).next_to(ax.y_axis.get_end(), LEFT, buff=0.1)
         zb = VGroup(*[MathTex(s, font_size=26).next_to(ax.c2p(v, 0), DOWN, buff=0.12)
@@ -664,7 +653,7 @@ class E6C04Phonons(Chapter):
                         stroke_width=0, fill_color=GREY_B, fill_opacity=0.25).move_to(ax.c2p(0, (1 + np.sqrt(2)) / 2))
         gl = VGroup(MathTex(r"\sqrt{2C/M_1}", font_size=26, color=RED_C).next_to(ax.c2p(1, np.sqrt(2)), RIGHT, buff=0.1),
                     MathTex(r"\sqrt{2C/M_2}", font_size=26, color=BLUE_C).next_to(ax.c2p(1, 1), RIGHT, buff=0.1),
-                    MathTex(r"\sqrt{2C/\mu}", font_size=26, color=RED_C).next_to(ax.c2p(0, np.sqrt(3)), UP, buff=0.08))
+                    MathTex(r"\sqrt{2C/\mu}", font_size=26, color=RED_C).next_to(ax.c2p(0.03, np.sqrt(3)), UR, buff=0.06))
         lac = Tex("acoustic", font_size=28, color=BLUE_C).next_to(ax.c2p(-0.55, 0.62), LEFT, buff=0.1)
         lop = Tex("optical", font_size=28, color=RED_C).next_to(ax.c2p(-0.55, 1.62), UP, buff=0.1)
         qd = always_redraw(lambda: Dot(ax.c2p(qq.get_value(), diatomic(qq.get_value() * PI)[0][int(round(br.get_value()))]),
@@ -673,9 +662,8 @@ class E6C04Phonons(Chapter):
                      r"-\frac{4}{M_1M_2}\sin^2\frac{qa}{2}}", font_size=30).move_to([3.7, 0.55, 0])
         eq.scale_to_fit_width(min(eq.width, 6.4))
         mm = MathTex(r"M_2=2M_1", font_size=30, color=GREY_B).next_to(eq, DOWN, buff=0.25)
-        with self.say("Now put two atoms into the cell, with masses M one and M two. The dispersion splits into two "
-                      "branches. In the acoustic branch, neighbouring atoms move together, and at long wavelengths "
-                      "this is again sound."):
+        with self.say("With two atoms per cell, of masses M one and M two, the dispersion splits into two branches. In "
+                      "the acoustic branch, neighbours move together, and at long wavelengths this is sound."):
             self.add(ch)
             self.play(Create(ax), FadeIn(ql), FadeIn(wl), FadeIn(zb), Write(eq), FadeIn(mm), run_time=2)
             self.play(Create(acu), FadeIn(lac), Create(opt), FadeIn(lop), FadeIn(qd), run_time=2)
@@ -685,11 +673,11 @@ class E6C04Phonons(Chapter):
             Tex(r"zone boundary: one kind rests", font_size=30),
             Tex(r"$p$ atoms per cell: 3 acoustic,\\ $3p-3$ optical branches", font_size=30, color=YELLOW),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.7, -2.15, 0])
-        with self.say("In the optical branch they move against each other, with omega equal to root two C over mu at "
-                      "q equals zero. In an ionic crystal that is an oscillating dipole, which couples to infrared "
-                      "light. At the zone boundary only one kind of atom moves, and between the two boundary "
-                      "frequencies there is a gap where no wave propagates. With p atoms per primitive cell there "
-                      "are three acoustic and three p minus three optical branches."):
+        with self.say("In the optical branch they move against each other, with omega equal to root two C over mu at q "
+                      "equals zero. In an ionic crystal that is an oscillating dipole, which couples to infrared light."
+                      " At the zone boundary only one kind of atom moves, and between the two boundary frequencies lies"
+                      " a gap. With p atoms per primitive cell: three acoustic and three p minus three optical "
+                      "branches."):
             self.play(br.animate.set_value(1), qq.animate.set_value(0.05), FadeIn(gl[2]), FadeIn(bul[0]), run_time=1.5)
             self.wait(self.t_left(0.3))
             self.play(qq.animate.set_value(0.999), FadeIn(gap), FadeIn(gl[0]), FadeIn(gl[1]), FadeIn(bul[1]),
@@ -728,11 +716,11 @@ class E6C04Phonons(Chapter):
                       MathTex(r"\mathbf G", font_size=30).next_to(a_G.get_center(), DR, buff=0.05),
                       MathTex(r"\mathbf q", font_size=30, color=RED_C).next_to(a_q.get_end(), RIGHT, buff=0.08))
         side = Tex(r"neutrons: whole zone\\ light (Brillouin, Raman): $q\approx0$", font_size=32).move_to([4.6, -1.6, 0])
-        with self.say("Quantum mechanically, each normal mode is an oscillator with energies n plus one half h bar "
-                      "omega. Its quanta are the phonons. They carry crystal momentum h bar q, not true momentum. "
-                      "Inelastic neutron scattering maps the whole dispersion: the neutron creates or absorbs a "
-                      "phonon, with energy conserved and k equals k zero plus or minus q plus G. Light, in Brillouin "
-                      "and Raman scattering, only reaches phonons near the zone centre."):
+        with self.say("Each normal mode is a quantum oscillator with energies n plus one half h bar omega. Its quanta "
+                      "are phonons, with crystal momentum h bar q. Inelastic neutron scattering maps the whole "
+                      "dispersion: the neutron creates or absorbs a phonon, with energy conserved and k equals k zero "
+                      "plus or minus q plus G. Light, in Brillouin and Raman scattering, reaches only phonons near the "
+                      "zone centre."):
             self.play(Write(ph[0]), run_time=2.5)
             self.wait(self.t_left(0.25))
             self.play(FadeIn(pts), GrowArrow(a_k0), FadeIn(labs[0]), run_time=1)
@@ -785,12 +773,11 @@ class E6C05HeatCapacity(Chapter):
         einl = Tex(r"Einstein", font_size=28, color=GREEN_C).next_to(ax.c2p(0.75, 1.2), LEFT, buff=0.1)
         deq = MathTex(r"D(\omega)=\frac{9N}{\omega_D^3}\,\omega^2,\quad \omega_D=v\Big(\frac{6\pi^2N}{V}\Big)^{1/3},"
                       r"\quad\Theta=\frac{\hbar\omega_D}{k_B}", font_size=36).to_edge(UP, buff=0.35)
-        with self.say("Periodic boundary conditions allow exactly N wave vectors per branch in the Brillouin zone, one "
-                      "per primitive cell. To get the heat capacity, Debye made two simplifications: every branch is "
-                      "linear, omega equals v q, and the zone is replaced by a sphere holding the same number of "
-                      "states. The density of states then grows like omega squared up to the Debye frequency, and "
-                      "Theta equals h bar omega D over k B is the Debye temperature. Einstein, before him, put all "
-                      "modes at a single frequency."):
+        with self.say("Periodic boundary conditions allow exactly N wave vectors per branch, one per primitive cell. "
+                      "Debye simplified twice: every branch is linear, omega equals v q, and the zone becomes a sphere "
+                      "holding the same number of states. The density of states then grows like omega squared up to the"
+                      " Debye frequency, and Theta equals h bar omega D over k B is the Debye temperature. Einstein, "
+                      "before him, put all modes at a single frequency."):
             self.play(FadeIn(dots), Create(bz), FadeIn(bzl), run_time=1.5)
             self.wait(self.t_left(0.25))
             self.play(Create(circ), FadeIn(circl), run_time=1.5)
@@ -816,8 +803,23 @@ class E6C05HeatCapacity(Chapter):
         lD = Tex("Debye", font_size=28, color=RED_C).next_to(ax.c2p(0.32, debye_c(0.32)), LEFT, buff=0.15)
         lE = Tex("Einstein", font_size=28, color=GREEN_C).next_to(ax.c2p(0.42, einstein_c(0.42)), RIGHT, buff=0.15)
         # log-log panel: x = log10(T/Theta) in [-1.7, 0.3], y = log10(C) in [-4, 0.2]
-        lx = Axes(x_range=[-1.7, 0.3, 1], y_range=[-4, 0.25, 1], x_length=5.2, y_length=3.2,
-                  axis_config={"include_ticks": False}).move_to([3.4, -0.4, 0])
+        # axes drawn with the origin at the lower left: data are shifted by (+1.7, +4)
+        lx0 = Axes(x_range=[0, 2.0, 1], y_range=[0, 4.25, 1], x_length=5.2, y_length=3.2,
+                   axis_config={"include_ticks": False}).move_to([3.4, -0.4, 0])
+
+        class _LX:
+            x_axis, y_axis = lx0.x_axis, lx0.y_axis
+
+            @staticmethod
+            def c2p(u, v):
+                return lx0.c2p(u + 1.7, v + 4)
+
+            @staticmethod
+            def plot(f, x_range, **kw):
+                a, b, st = x_range
+                uu = np.arange(a, b + st / 2, st)
+                return VMobject(**kw).set_points_smoothly([lx0.c2p(u + 1.7, f(u) + 4) for u in uu])
+        lx = _LX
         lxl = MathTex(r"\log\,T/\Theta", font_size=28).next_to(lx.x_axis.get_end(), DOWN, buff=0.15)
         lyl = MathTex(r"\log\,C_V", font_size=28).next_to(lx.y_axis.get_end(), RIGHT, buff=0.15)
         lD_c = lx.plot(lambda u: np.log10(debye_c(10 ** u)), x_range=[-1.7, 0.3, 0.02], color=RED_C, stroke_width=4)
@@ -833,7 +835,7 @@ class E6C05HeatCapacity(Chapter):
             self.play(Write(cv), run_time=2)
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), Create(dl), FadeIn(dll), run_time=1)
             self.play(Create(cD), FadeIn(lD), run_time=2)
-            self.play(Create(lx), FadeIn(lxl), FadeIn(lyl), run_time=1)
+            self.play(Create(lx0), FadeIn(lxl), FadeIn(lyl), run_time=1)
             self.play(Create(lD_c), FadeIn(t3), run_time=self.t_left())
         lim = MathTex(r"T\ll\Theta:\ C_V=\frac{12\pi^4}{5}Nk_B\Big(\frac{T}{\Theta}\Big)^3"
                       r"=1944\ \tfrac{\mathrm J}{\mathrm{mol\,K}}\Big(\frac{T}{\Theta}\Big)^3",
@@ -858,8 +860,17 @@ class E6C05HeatCapacity(Chapter):
 
         us = np.linspace(-2.2, 0.5, 120)
         vals = np.array([lam(u) for u in us])
-        ax = Axes(x_range=[-2.2, 0.5, 1], y_range=[vals.min() - 0.2, vals.max() + 0.4, 1], x_length=6.2, y_length=4.2,
-                  axis_config={"include_ticks": False}).move_to([-3.1, -1.0, 0])
+        v0 = vals.min() - 0.2
+        ax0 = Axes(x_range=[0, 2.7, 1], y_range=[0, vals.max() + 0.4 - v0, 1], x_length=6.2, y_length=4.2,
+                   axis_config={"include_ticks": False}).move_to([-3.1, -1.0, 0])
+
+        class _AX:
+            x_axis, y_axis = ax0.x_axis, ax0.y_axis
+
+            @staticmethod
+            def c2p(u, v):
+                return ax0.c2p(u + 2.2, v - v0)
+        ax = _AX
         xl = MathTex(r"\log T", font_size=28).next_to(ax.x_axis.get_end(), DOWN, buff=0.15)
         yl = MathTex(r"\log\Lambda", font_size=28).next_to(ax.y_axis.get_end(), RIGHT, buff=0.15)
         curve = VMobject(color=YELLOW, stroke_width=4).set_points_smoothly([ax.c2p(u, v) for u, v in zip(us, vals)])
@@ -868,22 +879,21 @@ class E6C05HeatCapacity(Chapter):
         r2 = Tex(r"$e^{\Theta/2T}$: umklapp\\ freezes out", font_size=28).next_to(ax.c2p(us[imax] + 0.2, vals[imax]), UR,
                                                                                 buff=0.1)
         r3 = Tex(r"$1/T$", font_size=28).next_to(ax.c2p(0.3, lam(0.3)), UP, buff=0.2)
-        sk = Tex("(model curve)", font_size=24, color=GREY_B).next_to(ax, DOWN, buff=0.1).align_to(ax, RIGHT)
+        sk = Tex("(model curve)", font_size=24, color=GREY_B).next_to(ax0, DOWN, buff=0.1).align_to(ax0, RIGHT)
         side = VGroup(
             MathTex(r"\Lambda=\tfrac13\,C\,v\,l,\qquad \frac1l=\sum_i\frac1{l_i}", font_size=36),
             MathTex(r"\mathbf q_1+\mathbf q_2=\mathbf q_3+\mathbf G", font_size=36, color=YELLOW),
             MathTex(r"\alpha_V=\frac{\gamma\,C_V}{B\,V}\ \ \text{(Gr\"uneisen)}", font_size=34),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([3.7, 0.4, 0])
-        with self.say("A strictly harmonic crystal would neither expand on heating nor resist a heat current. Both "
-                      "come from the anharmonic part of the potential. By the Grüneisen relation, the expansion "
-                      "coefficient follows the heat capacity. Heat is carried by the phonon gas, with Lambda equal to "
-                      "one third C v l. Only umklapp processes, where two phonons add up to a wave vector outside the "
-                      "zone, degrade the heat current. Above Theta they make Lambda fall like one over T. On cooling "
-                      "they freeze out exponentially, until the sample boundaries limit the mean free path, and "
-                      "Lambda drops like T cubed."):
+        with self.say("A strictly harmonic crystal would neither expand on heating nor resist a heat current: both come"
+                      " from anharmonicity. By the Gruneisen relation, the expansion coefficient follows the heat "
+                      "capacity. Heat is carried by the phonon gas, with Lambda equal to one third C v l. Only umklapp "
+                      "processes, where two phonons add up to a wave vector outside the zone, degrade the current. "
+                      "Above Theta they make Lambda fall like one over T. On cooling they freeze out exponentially, "
+                      "until the sample boundaries limit the mean free path, and Lambda drops like T cubed."):
             self.play(FadeIn(side[2]), run_time=1.5)
             self.wait(self.t_left(0.2))
-            self.play(FadeIn(side[0]), Create(ax), FadeIn(xl), FadeIn(yl), run_time=1.5)
+            self.play(FadeIn(side[0]), Create(ax0), FadeIn(xl), FadeIn(yl), run_time=1.5)
             self.play(FadeIn(side[1]), run_time=1)
             self.play(Create(curve), FadeIn(sk), run_time=self.t_left(0.4))
             self.play(FadeIn(r3), run_time=1)

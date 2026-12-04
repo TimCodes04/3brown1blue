@@ -254,7 +254,7 @@ class T4C07IdealGas(Chapter):
                      MathTex(r"C_V/Nk_B", font_size=30).next_to(cx.y_axis, UP, buff=0.1))
         curve = cx.plot(cv, x_range=[-1, 3.5, 0.01], color=YELLOW, stroke_width=4)
         lvls = VGroup()
-        for y, s in ((1.5, r"\tfrac32"), (2.5, r"\tfrac52"), (3.5, r"\tfrac72")):
+        for y, s in ((1.5, r"3/2"), (2.5, r"5/2"), (3.5, r"7/2")):
             lvls.add(DashedLine(cx.c2p(-1, y), cx.c2p(3.5, y), color=GREY_D, stroke_width=1.5))
             lvls.add(MathTex(s, font_size=30).next_to(cx.c2p(-1, y), LEFT, buff=0.12))
         tks = VGroup(MathTex(r"\Theta_r", font_size=28).next_to(cx.c2p(0, 0), DOWN, buff=0.15),
@@ -278,7 +278,10 @@ class T4C07IdealGas(Chapter):
                       "out: an oscillator's heat capacity falls exponentially."):
             self.play(Write(rules[0]), run_time=2)
             self.play(Create(cx), FadeIn(cxl), FadeIn(lvls), FadeIn(tks), run_time=1.5)
-            self.wait(self.t_left(0.35))
+            gap = max((self.t_left(0.55) - 3.6) / 3, 0.1)
+            for k in (1, 3, 5):
+                self.play(Indicate(lvls[k], color=YELLOW, scale_factor=1.5), run_time=1.2)
+                self.wait(gap)
             self.play(FadeIn(rules[1]), run_time=1.5)
         with self.say("So the heat capacity of a diatomic gas climbs in steps, three halves, five halves, seven "
                       "halves, as first rotation and then vibration thaw. And for a solid, three N oscillators give "

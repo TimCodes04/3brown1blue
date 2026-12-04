@@ -163,20 +163,21 @@ class E3Ch01Waves(ChapterVideo):
         self.clear_all()
 
         # ---- driving above and below the cut-off: chain of oscillators
-        tc = ValueTracker(0)
+        tc = ValueTracker(0)          # drive phase
+        wr2 = ValueTracker(0.6)       # omega/omega_0 of the lower row
         v0, w0 = 1.5, 2.5
         xs = np.linspace(0, 11.5, 26)
         xd = -5.8
+        kap = lambda: np.sqrt(w0 ** 2 - (wr2.get_value() * w0) ** 2) / v0
 
-        def chain(y0, wd):
+        def chain(y0, travelling):
             def make():
-                tv = tc.get_value()
-                if wd > w0:
-                    kd = np.sqrt(wd ** 2 - w0 ** 2) / v0
-                    u = 0.5 * np.cos(kd * xs - wd * tv)
+                ph = tc.get_value()
+                if travelling:
+                    kd = np.sqrt((1.6 * w0) ** 2 - w0 ** 2) / v0
+                    u = 0.6 * np.cos(kd * xs - ph)
                 else:
-                    kap = np.sqrt(w0 ** 2 - wd ** 2) / v0
-                    u = 0.5 * np.exp(-kap * xs) * np.cos(wd * tv)
+                    u = 0.6 * np.exp(-kap() * xs) * np.cos(ph)
                 pts = [np.array([xd + x, y0 + uu, 0]) for x, uu in zip(xs, u)]
                 g = VGroup(VMobject().set_points_as_corners(pts).set_stroke(GREY_B, 1.5))
                 for p in pts:
@@ -186,20 +187,26 @@ class E3Ch01Waves(ChapterVideo):
             return make
 
         y1, y2 = 1.55, -0.85
-        r1 = always_redraw(chain(y1, 1.6 * w0))
-        r2 = always_redraw(chain(y2, 0.6 * w0))
+        r1 = always_redraw(chain(y1, True))
+        r2 = always_redraw(chain(y2, False))
         base = VGroup(*[DashedLine([xd, y, 0], [xd + 11.5, y, 0], color=GREY_D, stroke_width=1.5) for y in (y1, y2)])
-        kap2 = np.sqrt(w0 ** 2 - (0.6 * w0) ** 2) / v0
-        env = VGroup(*[DashedVMobject(FunctionGraph(lambda x, sg=sg: y2 + sg * 0.5 * np.exp(-kap2 * (x - xd)),
-                                                    x_range=[xd, xd + 6], color=YELLOW), num_dashes=25)
-                       for sg in (1, -1)])
-        la = Tex(r"$\omega>\omega_0$: travelling wave", font_size=32).move_to([-3.6, 2.6, 0])
+        env = always_redraw(lambda: VGroup(*[DashedVMobject(FunctionGraph(
+            lambda x, sg=sg: y2 + sg * 0.6 * np.exp(-kap() * (x - xd)), x_range=[xd, xd + 11.5], color=YELLOW),
+            num_dashes=40) for sg in (1, -1)]))
+        dep = always_redraw(lambda: DashedLine([xd + 1 / kap(), y2 - 0.75, 0], [xd + 1 / kap(), y2 + 0.75, 0],
+                                               color=YELLOW, stroke_width=2))
+        depl = always_redraw(lambda: MathTex(r"1/\kappa", font_size=28, color=YELLOW).next_to(
+            [xd + 1 / kap(), y2 - 0.75, 0], DOWN, buff=0.08))
+        la = Tex(r"$\omega=1.6\,\omega_0>\omega_0$: travelling wave", font_size=32).move_to([-3.2, 2.6, 0])
         lb = Tex(r"$\omega<\omega_0$: evanescent, all in phase", font_size=32).move_to([-2.9, 0.15, 0])
+        lbr = always_redraw(lambda: MathTex(rf"\omega/\omega_0={wr2.get_value():.2f}", font_size=32,
+                                            color=YELLOW).next_to(lb, RIGHT, buff=0.5))
         drv = Tex("drive", font_size=26, color=RED_C).move_to([xd, 3.15, 0])
         ev = MathTex(r"k=i\kappa:\quad u=u_0\,e^{-\kappa x}\cos\omega t,\qquad \frac1\kappa=\frac{v_0}{\sqrt{\omega_0^2-\omega^2}}",
-                     font_size=40).move_to([0, -2.35, 0])
+                     font_size=40).move_to([0, -2.6, 0])
         exm = MathTex(r"v_0=2\cdot10^8\ \text{m/s},\ f_0=100\ \text{MHz},\ f=60\ \text{MHz}\ \Rightarrow\ \frac1\kappa=0.40\ \text{m}",
-                      font_size=34, color=GREY_B).move_to([0, -3.45, 0])
+                      font_size=34, color=GREY_B).move_to([0, -3.55, 0])
+        rate = 2.5
         with self.say("Drive it below the cut-off omega zero, and k becomes imaginary, k equals i kappa. The "
                       "wave turns into u zero e to the minus kappa x, times cosine omega t: every element swings "
                       "in phase, and the amplitude just dies away. An evanescent field, with depth one over kappa, "
@@ -207,20 +214,24 @@ class E3Ch01Waves(ChapterVideo):
                       "times ten to the eight metres per second and a hundred megahertz cut-off, driven at sixty "
                       "megahertz, reaches forty centimetres."):
             self.play(FadeIn(base), FadeIn(r1), FadeIn(r2), FadeIn(la), FadeIn(lb), FadeIn(drv), run_time=1)
-            self.play(tc.animate.set_value(5), rate_func=linear, run_time=5)
-            self.play(Write(ev), Create(env), tc.animate.set_value(8), rate_func=linear, run_time=3)
-            self.play(tc.animate.set_value(8 + self.t_left(0.5)), rate_func=linear, run_time=self.t_left(0.5))
-            self.play(FadeIn(exm), tc.animate.increment_value(1.2), rate_func=linear, run_time=1.2)
-            self.play(tc.animate.increment_value(self.t_left()), rate_func=linear, run_time=self.t_left())
+            self.play(tc.animate.set_value(5 * rate), rate_func=linear, run_time=5)
+            self.play(Write(ev), FadeIn(env), FadeIn(dep), FadeIn(depl), FadeIn(lbr),
+                      tc.animate.increment_value(3 * rate), rate_func=linear, run_time=3)
+            T = self.t_left(0.5)
+            self.play(wr2.animate.set_value(0.95), tc.animate.increment_value(T * rate), rate_func=linear, run_time=T)
+            self.play(FadeIn(exm), wr2.animate.set_value(0.6), tc.animate.increment_value(1.5 * rate),
+                      rate_func=linear, run_time=1.5)
+            self.play(tc.animate.increment_value(self.t_left() * rate), rate_func=linear, run_time=self.t_left())
         pit = Tex(r"imaginary $k$ is \textbf{not} absorption: no energy is dissipated", font_size=34, color=YELLOW)
         pit.move_to(exm)
         pitb = SurroundingRectangle(pit, color=YELLOW, buff=0.12, corner_radius=0.08)
         with self.say("Careful: an imaginary k is not absorption. Nothing is dissipated; the medium cannot carry "
                       "the wave and sends the energy back. You will meet this again in metals, total internal "
                       "reflection and waveguides."):
-            self.play(FadeOut(exm), FadeIn(pit), Create(pitb), tc.animate.increment_value(1.2), rate_func=linear,
-                      run_time=1.2)
-            self.play(tc.animate.increment_value(self.t_left()), rate_func=linear, run_time=self.t_left())
+            self.play(FadeOut(exm), FadeIn(pit), Create(pitb), tc.animate.increment_value(1.2 * rate),
+                      rate_func=linear, run_time=1.2)
+            self.play(wr2.animate.set_value(0.85), tc.animate.increment_value(self.t_left() * rate), rate_func=linear,
+                      run_time=self.t_left())
         self.clear_all()
 
         self.outro([
@@ -592,7 +603,9 @@ class E3Ch03Fourier(ChapterVideo):
         self.clear_all()
 
         # ---- GVD broadening, worked example
-        ax2 = flat_axes([-6, 18], [-1.1, 1.1], 13, 2.2).shift(UP * 0.35)
+        ax2 = Axes(x_range=[-6, 18], y_range=[-1.1, 1.1], x_length=13, y_length=2.2,
+                   axis_config={"stroke_opacity": 0.35, "include_ticks": False},
+                   y_axis_config={"stroke_opacity": 0}).shift(UP * 0.35)
 
         def chirped(xc, wd, a, c, kk=7.0):
             pts = np.linspace(xc - 3.2 * wd, xc + 3.2 * wd, 500)
@@ -608,15 +621,15 @@ class E3Ch03Fourier(ChapterVideo):
         p0 = chirped(-2.5, 0.45, 1.0, 0.0)
         p1 = chirped(10.0, 1.6, 0.53, -1.6)
         arr2 = Arrow(ax2.c2p(0.5, 0.6), ax2.c2p(6.0, 0.6), color=GREY_B, buff=0)
-        red = Tex("red ahead", font_size=28, color=RED_C).next_to(p1, UP, buff=0.05).shift(RIGHT * 1.6)
-        blue = Tex("blue behind", font_size=28, color=BLUE_C).next_to(p1, UP, buff=0.05).shift(LEFT * 1.6)
+        red = Tex("red ahead", font_size=28, color=RED_C).next_to(p1, DOWN, buff=0.15).shift(RIGHT * 1.8)
+        blue = Tex("blue behind", font_size=28, color=BLUE_C).next_to(p1, DOWN, buff=0.15).shift(LEFT * 1.8)
         gvd = MathTex(r"\tau(x)=\tau_0\sqrt{1+\Big(\frac{x\,k''}{\tau_0^2}\Big)^2},\qquad k''=\frac{\partial^2k}{\partial\omega^2}",
                       font_size=42).to_edge(UP, buff=0.4)
         exs = VGroup(
             MathTex(r"10\ \text{fs FWHM}:\ \ \tau_0=\frac{10\ \text{fs}}{2\sqrt{\ln2}}=6.0\ \text{fs}", font_size=34),
             MathTex(r"1\ \text{cm BK7},\ k''=44.7\ \text{fs}^2/\text{mm}:\ \ \frac{xk''}{\tau_0^2}=12.4", font_size=34),
             MathTex(r"\Rightarrow\ \tau=74.7\ \text{fs},\ \ \text{FWHM}=124\ \text{fs}", font_size=34, color=YELLOW),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([0, -2.6, 0])
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([0, -2.45, 0])
         with self.say("The next term, k double prime, the group velocity dispersion, sorts the colours: in glass "
                       "red runs ahead and blue lags behind, and the pulse is chirped and longer. A Gaussian pulse "
                       "grows as tau zero times the square root of one plus x k double prime over tau zero squared, "

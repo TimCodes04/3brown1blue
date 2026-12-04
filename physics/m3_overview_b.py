@@ -47,7 +47,7 @@ class M3C06Lp(Chapter):
         d1 = MathTex(r"\|f\|_p=\Big(\int|f|^p\,\mathrm d\mu\Big)^{1/p}\ \ (1\le p<\infty),\qquad"
                      r"\|f\|_\infty=\inf\big\{\lambda:\ \mu(\{|f|>\lambda\})=0\big\}", font_size=38).to_edge(UP, buff=0.4)
         d2 = MathTex(r"L^p=\mathcal L^p/\!\sim,\qquad f\sim g\iff f=g\ \ \text{a.e.}", font_size=40).next_to(d1, DOWN, buff=0.4)
-        ax = ax_plain([0, 6, 1], [0, 2.4, 1], 8, 2.8).shift(DOWN * 1.9)
+        ax = ax_plain([0, 6, 1], [0, 2.4, 1], 8, 2.8).shift(DOWN * 1.9 + LEFT * 1.8)
         f = lambda x: 1.2 + 0.7 * np.sin(1.1 * x)
         gr = ax.plot(f, x_range=[0, 6, 0.01], color=FC, stroke_width=4)
         holes = VGroup(*[Circle(radius=0.07, color=FC, stroke_width=3).move_to(ax.c2p(x, f(x))) for x in (1.3, 3.1, 4.6)])
@@ -139,7 +139,7 @@ class M3C06Lp(Chapter):
         pv = always_redraw(lambda: MathTex(
             rf"f_m(x_0)={1 if tw().get_left()[0] <= a2.c2p(x0, 0)[0] <= tw().get_right()[0] else 0}",
             font_size=30, color=HI).move_to(a2.c2p(0.62, 1.35)))
-        l2 = MathTex(r"\text{sliding blocks: }\|f_m\|_p\to0,\ \text{no point converges}", font_size=32,
+        l2 = MathTex(r"\text{sliding blocks: }\|f_m\|_p\to0,\ \text{no point converges}", font_size=30,
                      color=LOW).next_to(a2, UP, buff=0.2)
         link = Tex(r"$L^p$-convergence $\Rightarrow$ a subsequence converges a.e.;\ \ "
                    r"a.e.\ + majorant $\Rightarrow$ $L^p$", font_size=32).to_edge(DOWN, buff=0.35)
@@ -261,14 +261,16 @@ class M3C07Holomorphic(Chapter):
         # ---- holomorphic, Cauchy-Riemann
         hd = MathTex(r"f'(z)=\lim_{h\to0,\ h\in\mathbb C}\frac{f(z+h)-f(z)}{h}", font_size=38).move_to([-3.3, 2.5, 0])
         hdl = Tex(r"exists on open $U$: holomorphic (\emph{holomorph})", font_size=30, color=GREY_B).next_to(hd, DOWN, buff=0.2)
-        cr = MathTex(r"f=u+iv:\qquad \partial_xu=\partial_yv,\qquad \partial_yu=-\partial_xv", font_size=38,
+        cr = MathTex(r"f=u+iv:\quad \partial_xu=\partial_yv,\quad \partial_yu=-\partial_xv", font_size=38,
                      color=HI).move_to([-3.3, 0.6, 0])
-        crl = Tex(r"Cauchy--Riemann (\emph{Cauchy-Riemannsche Differentialgleichungen})", font_size=28,
+        crl = Tex(r"Cauchy--Riemann (\emph{Cauchy-Riemannsche Differentialgleichungen})", font_size=26,
                   color=GREY_B).next_to(cr, DOWN, buff=0.2)
         ex = VGroup(MathTex(r"z^n,\ e^z,\ \sin z:\ \checkmark", font_size=36, color=GREEN),
                     MathTex(r"\overline z:\ \partial_xu=1\ne-1=\partial_yv", font_size=36, color=RED)
                     ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([-3.3, -1.5, 0])
         cl = MathTex(r"\text{CR}\iff f(z)\,\mathrm dz\ \text{closed}", font_size=38).move_to([-3.3, -3.1, 0])
+        for m_ in (hd, hdl, cr, crl, ex, cl):
+            m_.to_edge(LEFT, buff=0.5)
         # z -> z^2 bends a grid but keeps right angles
         G = np.array([3.6, -2.4, 0])
         s = 1.05
@@ -357,9 +359,9 @@ class M3C08Cauchy(Chapter):
                                               color=UPC))
         xl = always_redraw(lambda: MathTex(r"\xi", font_size=32, color=UPC).move_to(
             O + (R + 0.35) * np.array([np.cos(tT.get_value()), np.sin(tT.get_value()), 0])))
-        cf = MathTex(r"f(z)=\frac1{2\pi i}\oint_{\partial B_r(a)}\frac{f(\xi)}{\xi-z}\,\mathrm d\xi", font_size=44).move_to([3.3, 1.9, 0])
+        cf = MathTex(r"f(z)=\frac1{2\pi i}\oint_{\partial B_r(a)}\frac{f(\xi)}{\xi-z}\,\mathrm d\xi", font_size=40).move_to([3.5, 1.9, 0])
         cfd = MathTex(r"f^{(k)}(z)=\frac{k!}{2\pi i}\oint_{\partial B_r(a)}\frac{f(\xi)}{(\xi-z)^{k+1}}\,\mathrm d\xi",
-                      font_size=40).move_to([3.3, -0.2, 0])
+                      font_size=36).move_to([3.5, -0.2, 0])
         cfl = Tex(r"$\overline B_r(a)\subset U$, $\ z\in B_r(a)$", font_size=30, color=GREY_B).next_to(cf, DOWN, buff=0.25)
         cfk = Tex(r"boundary values fix everything inside;\\ holomorphic functions are $C^\infty$", font_size=30,
                   color=HI).move_to([3.3, -2.2, 0])
@@ -387,7 +389,7 @@ class M3C08Cauchy(Chapter):
         segl = MathTex(r"(-1,1)", font_size=30, color=LOW).next_to(to(-1.5), DOWN, buff=0.2)
         ps = MathTex(r"\frac1{1+z^2}=\sum_{n=0}^\infty(-1)^nz^{2n},\quad |z|<1", font_size=40).move_to([3.5, 2.2, 0])
         an = MathTex(r"a_n=\frac{f^{(n)}(a)}{n!}=\frac1{2\pi i}\oint\frac{f(\xi)}{(\xi-a)^{n+1}}\,\mathrm d\xi",
-                     font_size=36).move_to([3.5, 0.6, 0])
+                     font_size=34).move_to([3.7, 0.6, 0])
         idt = Tex(r"identity theorem: $f=g$ on a set with an\\ accumulation point in connected $U$\\ $\Rightarrow f=g$ on $U$",
                   font_size=30, color=GREY_B).move_to([3.5, -1.6, 0])
         with self.say("So holomorphic functions are analytic: on every disc inside the domain, they equal their "

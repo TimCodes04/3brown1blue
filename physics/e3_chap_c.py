@@ -59,8 +59,8 @@ class E3Ch11Instruments(ChapterVideo):
 
     def construct(self):
         self.intro("Optische Instrumente",
-                   "Eye, glasses, magnifier, microscope and telescope are the lens equation put to work. "
-                   "The one new idea: what counts is the angle under which your eye sees the image.")
+                   "Eye, glasses, magnifier, microscope and telescope: the lens equation put to work, plus one new "
+                   "idea, the angle under which your eye sees the image.")
         self.eye()
         self.magnifier()
         self.microscope()
@@ -170,11 +170,11 @@ class E3Ch11Instruments(ChapterVideo):
             a = np.arctan2(G, Ep[0] - xo.get_value())
             return angle_arc(Ep, PI - a, PI, r=1.4, color=YELLOW)
         a0 = always_redraw(arc0)
-        e0l = MathTex(r"\epsilon_0", font_size=34, color=YELLOW).move_to(Ep + LEFT * 1.75 + UP * 0.12)
+        e0l = MathTex(r"\epsilon_0", font_size=34, color=YELLOW).move_to(Ep + LEFT * 2.05 + UP * 0.55)
         s0b = BraceBetweenPoints([-2.5, y0 - 0.15, 0], [5.0, y0 - 0.15, 0], DOWN)
         s0l = MathTex(r"s_0=25\ \text{cm}", font_size=32).next_to(s0b, DOWN, buff=0.1)
         eq0 = MathTex(r"V=\frac{\epsilon_I}{\epsilon_0},\qquad \epsilon_0=\frac{G}{s_0}", font_size=42).to_corner(UL, buff=0.5)
-        with self.say("Instruments you look through are judged by angle. How big something looks is set by the "
+        with self.say("How big something looks is set by the "
                       "visual angle, Sehwinkel. The angular magnification is the angle with the instrument divided "
                       "by the angle without, with the object at the reference distance s zero, twenty-five "
                       "centimetres."):
@@ -194,7 +194,7 @@ class E3Ch11Instruments(ChapterVideo):
                       poly(tip, [xl, y0 + G / 2], end(np.array([xl, y0 + G / 2, 0]))),
                       poly(tip, [xl, y0], end(np.array([xl, y0, 0]))))
         aI = angle_arc(Ep, PI - np.arctan(G / f), PI, r=1.0, color=ORANGE)
-        eIl = MathTex(r"\epsilon_I", font_size=34, color=ORANGE).move_to(Ep + LEFT * 1.3 + UP * 0.42)
+        eIl = MathTex(r"\epsilon_I", font_size=34, color=ORANGE).move_to(Ep + LEFT * 1.2 + UP * 0.2)
         fb = BraceBetweenPoints([0.0, y0 - 0.15, 0], [xl, y0 - 0.15, 0], DOWN)
         fl = MathTex("f", font_size=34).next_to(fb, DOWN, buff=0.1)
         eq1 = MathTex(r"\epsilon_I=\frac{G}{f}\quad\Rightarrow\quad V=\frac{s_0}{f}", font_size=42).next_to(eq0, DOWN, buff=0.35, aligned_edge=LEFT)
@@ -254,12 +254,12 @@ class E3Ch11Instruments(ChapterVideo):
             br.add(bb, MathTex(lab, font_size=30).next_to(bb, DOWN, buff=0.08))
         names = VGroup(Tex("objective", font_size=28).next_to(L1, UP, buff=0.1),
                        Tex("eyepiece", font_size=28).next_to(L2, UP, buff=0.1),
-                       Tex("intermediate image", font_size=26, color=GREEN_E).next_to(img, LEFT, buff=0.1).shift(DOWN * 0.35))
+                       Tex("intermediate image", font_size=26, color=GREEN_E).move_to([xi, y0 + 0.35, 0]))
         eq = MathTex(r"V_T^{(\text{ob})}=-\frac{t}{f_\text{ob}}", r"\qquad V=|V_T|\cdot\frac{s_0}{f_\text{ok}}"
                      r"=\frac{t\,s_0}{f_\text{ob}\,f_\text{ok}}", font_size=40).to_edge(UP, buff=0.35)
         ex = Tex(r"$f_\text{ob}=4$ mm, $f_\text{ok}=25$ mm, $t=160$ mm: \ $V=40\cdot10=400$", font_size=30,
                  color=GREY_A).next_to(eq, DOWN, buff=0.3)
-        with self.say("The microscope magnifies in two stages. The objective, with a short focal length, has the "
+        with self.say("The microscope magnifies in two stages. The short-focus objective has the "
                       "object just outside its focal point and throws a real, inverted, enlarged intermediate "
                       "image, Zwischenbild, a tube length t beyond its focal point: transverse magnification minus "
                       "t over f objective."):
@@ -315,11 +315,11 @@ class E3Ch11Instruments(ChapterVideo):
         for a_, b_, lab in [(xo_, xf, r"f_\text{ob}"), (xf, xk, r"f_\text{ok}")]:
             bb = BraceBetweenPoints([a_, y0 - 1.9, 0], [b_, y0 - 1.9, 0], DOWN, buff=0.02)
             br.add(bb, MathTex(lab, font_size=30).next_to(bb, DOWN, buff=0.08))
-        eq = MathTex(r"\epsilon_0=\frac{B'}{f_\text{ob}},\quad \epsilon_I=\frac{B'}{f_\text{ok}}\quad\Rightarrow\quad"
+        eq = MathTex(r"\epsilon_0=\frac{B'}{f_\text{ob}},\quad \epsilon_I=\frac{B'}{f_\text{ok}}\quad\Rightarrow\quad "
                      r"V=\frac{f_\text{ob}}{f_\text{ok}}", font_size=40).to_edge(UP, buff=0.35)
-        with self.say("A Kepler telescope looks at objects at infinity. A long-focus objective and a short-focus "
+        with self.say("In a Kepler telescope, a long-focus objective and a short-focus "
                       "eyepiece share a focal point. A parallel bundle entering at the angle epsilon zero is focused "
-                      "to the height epsilon zero f objective, and the eyepiece sends it out parallel again, much "
+                      "to the height epsilon zero f objective, and the eyepiece sends it out parallel again, "
                       "steeper. So V equals f objective over f eyepiece, and the image is upside down."):
             self.play(Create(axis), Create(L1), Create(L2), Create(plane), FadeIn(br), run_time=1.2)
             self.add(R)
@@ -388,7 +388,7 @@ class E3Ch12Diffraction(ChapterVideo):
         def wavelets():
             g = VGroup()
             ss = srcs()
-            op = 0.55 if len(ss) == 1 else 0.3
+            op = 0.8 if len(ss) == 1 else 0.45
             for c in ss:
                 for j in range(5):
                     rr = (r.get_value() + 0.75 * j) % 3.75
@@ -399,7 +399,7 @@ class E3Ch12Diffraction(ChapterVideo):
         WL = always_redraw(wavelets)
         D = always_redraw(lambda: VGroup(*[Dot(c, radius=0.045, color=YELLOW) for c in srcs()]))
         fronts = VGroup(*[Line([x, -3.3, 0], [x, 3.3, 0], color=BLUE_C, stroke_width=2) for x in np.arange(-6.6, -1.3, 0.75)])
-        eq = Tex("every point of the wavefront: a spherical wave", font_size=34).to_edge(DOWN, buff=0.35)
+        eq = Tex("every point of the wavefront: a spherical wave", font_size=34).move_to([3.3, -3.6, 0])
         with self.say("Huygens' principle: every point of a wavefront is the source of a spherical wave, and, as "
                       "Fresnel added, these secondary waves interfere. Unobstructed, they rebuild the plane wave. An "
                       "aperture removes some of them, the cancellation is incomplete, and light spreads into the "
@@ -460,12 +460,13 @@ class E3Ch12Diffraction(ChapterVideo):
         RES = always_redraw(resultant)
         ax = Axes(x_range=[0, 6.2, 1], y_range=[0, 4.4, 1], x_length=3.6, y_length=2.6,
                   axis_config={"include_ticks": True, "tick_size": 0.05, "font_size": 20}).move_to([4.75, -1.2, 0])
-        ax.add_coordinates(x_values=[1, 2, 3, 4, 5, 6], y_values=[4])
+        ax.add_coordinates([1, 2, 3, 4, 5, 6], [4])
         axl = VGroup(MathTex("N", font_size=28).next_to(ax.x_axis, DOWN, buff=0.35).align_to(ax.x_axis, RIGHT),
                      MathTex(r"I_P/I_0", font_size=28).next_to(ax.y_axis, UP, buff=0.1))
-        Icurve = always_redraw(lambda: ax.plot(lambda n: abs(U(n)) ** 2 / Uinf2, x_range=[0, max(N.get_value(), 0.02), 0.01],
+        Icurve = always_redraw(lambda: ax.plot(lambda n: abs(U(n)) ** 2 / Uinf2, x_range=[0, min(6.2, max(N.get_value(), 0.02)), 0.01],
                                                color=RED_C, stroke_width=3))
-        Idot = always_redraw(lambda: Dot(ax.c2p(N.get_value(), abs(U(N.get_value())) ** 2 / Uinf2), color=RED_C, radius=0.06))
+        Idot = always_redraw(lambda: Dot(ax.c2p(min(N.get_value(), 6.2), abs(U(min(N.get_value(), 6.2))) ** 2 / Uinf2),
+                                         color=RED_C, radius=0.06))
         zl = MathTex(r"x_m=\sqrt{Rm\lambda+\tfrac{m^2\lambda^2}{4}}\approx\sqrt{mR\lambda}", font_size=36).to_corner(UL, buff=0.4)
         zsub = Tex(r"path to $P$ grows by $\lambda/2$ per zone", font_size=28, color=GREY_B).next_to(zl, DOWN, buff=0.15, aligned_edge=LEFT)
         ztop = Tex("aperture seen from $P$", font_size=28, color=GREY_B).next_to(outl, DOWN, buff=0.25)
@@ -478,10 +479,10 @@ class E3Ch12Diffraction(ChapterVideo):
             self.add(ZF, edge)
             self.play(N.animate.set_value(8), run_time=self.t_left(0.6), rate_func=linear)
             self.play(N.animate.set_value(0), run_time=self.t_left(), rate_func=linear)
-        lab1 = Tex(r"1 zone: $U=2U_\text{free}$, $I=4I_0$", font_size=30, color=YELLOW).move_to([4.7, 1.1, 0])
+        lab1 = Tex(r"1 zone: $U=2U_\text{free}$, $I=4I_0$", font_size=30, color=YELLOW).move_to([4.7, 1.6, 0])
         lab2 = Tex(r"2 zones: $U\approx0$", font_size=30, color=BLUE_C).next_to(lab1, DOWN, buff=0.15, aligned_edge=LEFT)
         free = DashedLine(O, O + s * np.array([gam, 1, 0]) * Uinf2, color=GREY_A, stroke_width=3)
-        freel = Tex("free wave", font_size=26, color=GREY_A).next_to(free.get_end(), LEFT, buff=0.15)
+        freel = Tex("free wave", font_size=24, color=GREY_A).move_to(free.get_end() + RIGHT * 0.55 + DOWN * 0.35)
         with self.say("Now add the contributions as arrows while the hole opens. They curl around a slowly shrinking "
                       "circle. Exactly one zone: twice the free field, four times the intensity. Two zones: almost "
                       "dark. The free wave is only half of the first zone."):
@@ -498,7 +499,7 @@ class E3Ch12Diffraction(ChapterVideo):
         plate = VGroup(*[Annulus(inner_radius=rz(m - 1), outer_radius=rz(m), fill_color=BLACK, fill_opacity=1,
                                  stroke_width=0).move_to(Z) for m in (2, 4, 6, 8)])
         zp = MathTex(r"\text{zone plate: } f=\frac{x_1^2}{\lambda}", font_size=36, color=YELLOW).move_to([4.7, 2.5, 0])
-        with self.say("With a one millimetre hole and a red helium-neon laser, one zone is exposed at one point five "
+        with self.say("With a one millimetre hole and a helium-neon laser, one zone is exposed at one point five "
                       "eight metres, two at seventy-nine centimetres: the centre blinks as the screen moves. Block every "
                       "second zone and the rest add in phase: a zone plate, a lens for X-rays, with focal length x one "
                       "squared over lambda."):
@@ -521,13 +522,11 @@ class E3Ch12Diffraction(ChapterVideo):
         with self.say("Far from the aperture, the path from the aperture point rho to P is R minus alpha rho, plus a "
                       "term rho squared over two R. Drop that term, allowed when R is much larger than D squared over "
                       "lambda, and the diffraction integral becomes a Fourier transform: the far-field amplitude in the "
-                      "direction alpha is the Fourier transform of the aperture function, at k alpha. A one millimetre "
-                      "hole in red light reaches the far field beyond about one point six metres."):
+                      "direction alpha is the Fourier transform of the aperture function, at k alpha."):
             self.play(Write(e1), run_time=2)
             self.play(Create(cross), Write(cond), run_time=1.5)
             self.wait(self.t_left(0.25))
             self.play(Write(ft), run_time=2.5)
-            self.wait(self.t_left(0.4))
             self.play(FadeIn(exn))
         bw = ValueTracker(2.0)
         axa = Axes(x_range=[-3, 3, 1], y_range=[0, 1.3, 1], x_length=3.6, y_length=1.6,
@@ -543,7 +542,7 @@ class E3Ch12Diffraction(ChapterVideo):
             axa.c2p(bw.get_value() / 2, 1), axa.c2p(bw.get_value() / 2, 0), axa.c2p(3, 0)]).set_stroke(YELLOW, 3))
         pat = always_redraw(lambda: axp.plot(lambda q: sinc2(q * bw.get_value() / 2), x_range=[-12, 12, 0.03],
                                              color=BLUE_C, stroke_width=3))
-        wl = MathTex(r"\Delta\alpha\sim\frac{\lambda}{D}", font_size=36).move_to([-4.6, -0.75, 0])
+        wl = MathTex(r"\Delta\alpha\sim\frac{\lambda}{D}", font_size=36).move_to([-4.6, -0.2, 0])
         with self.say("So every Fourier theorem applies. A slit is a rectangle, and its far field is a sinc. Halve the "
                       "width, and the pattern doubles in angle: its width is lambda over D."):
             self.play(Create(axa), Create(axp), FadeIn(apl), FadeIn(ppl), FadeIn(rho), FadeIn(th), Create(ap),
@@ -585,13 +584,13 @@ class E3Ch12Diffraction(ChapterVideo):
         Iw, Is = Iw / Is.max(), Is / Is.max()
         ax = Axes(x_range=[-9, 9, 3], y_range=[0, 1.15, 1], x_length=6.0, y_length=3.0,
                   axis_config={"include_ticks": False}).move_to([3.6, -0.9, 0])
-        cs = ax.plot_line_graph(q, Is, add_vertex_dots=False, line_color=BLUE_C, stroke_width=4)
+        cs = ax.plot_line_graph(q, Is, add_vertex_dots=False, line_color=BLUE_C, stroke_width=9)
         cw = ax.plot_line_graph(q, np.minimum(Iw, 1.12), add_vertex_dots=False, line_color=ORANGE, stroke_width=2.5)
         leg = VGroup(Tex("slit", font_size=28, color=BLUE_C), Tex("hair, same width", font_size=28, color=ORANGE)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to([5.6, 1.4, 0])
         kal = MathTex(r"k\alpha", font_size=28).next_to(ax.x_axis, RIGHT, buff=0.1)
         bab = MathTex(r"U_P+U'_P=U_\text{free}=0\ \ \text{for }(\alpha,\beta)\neq0", font_size=34).move_to([3.4, 2.7, 0])
-        fwd = Tex("direct beam", font_size=24, color=ORANGE).next_to(ax.c2p(0, 1.12), RIGHT, buff=0.1)
+        fwd = Tex("direct beam", font_size=24, color=ORANGE).next_to(ax.c2p(1.0, 1.05), RIGHT, buff=0.1)
         with self.say("A lens brings this far field close: every direction alpha ends at one point of its focal "
                       "plane, x equals f alpha. That plane is a Fourier plane, and a mask there filters spatial "
                       "frequencies."):
@@ -618,9 +617,8 @@ class E3Ch13Gratings(ChapterVideo):
 
     def construct(self):
         self.intro("Beugung an Blenden und Gittern",
-                   "Now the far-field formula meets the apertures that matter: the slit, the circular hole and the "
-                   "grating. Out come the diffraction limit of every lens and the resolving power of every "
-                   "spectrometer.")
+                   "Now the far-field formula meets the slit, the circular hole and the grating: the diffraction "
+                   "limit of lenses and the resolving power of spectrometers.")
         self.single_slit()
         self.hair()
         self.circular()
@@ -638,8 +636,8 @@ class E3Ch13Gratings(ChapterVideo):
 
     # -------------------------------------------------------------- phasor chain
     def single_slit(self):
-        S = np.array([-5.0, -0.2, 0])
-        Lc = 3.0
+        S = np.array([-6.0, -0.3, 0])
+        Lc = 4.2
         M = 30
         Bt = ValueTracker(0.0)
 
@@ -785,10 +783,10 @@ class E3Ch13Gratings(ChapterVideo):
 
     # -------------------------------------------------------------- double slit -> grating
     def grating(self):
-        ax = Axes(x_range=[-4.4, 4.4, 1], y_range=[0, 1.1, 1], x_length=12, y_length=3.6,
-                  axis_config={"include_ticks": True, "tick_size": 0.05}).shift(DOWN * 1.2)
+        ax = Axes(x_range=[-4.4, 4.4, 1], y_range=[0, 1.1, 1], x_length=11.5, y_length=3.4,
+                  axis_config={"include_ticks": True, "tick_size": 0.05}).shift(DOWN * 0.95)
         ax.x_axis.add_numbers(x_values=[-4, -3, -2, -1, 1, 2, 3, 4], font_size=22)
-        xl = MathTex(r"\frac{d\sin\theta}{\lambda}", font_size=28).next_to(ax.x_axis, DOWN, buff=0.45).align_to(ax.x_axis, RIGHT)
+        xl = MathTex(r"\frac{d\sin\theta}{\lambda}", font_size=28).next_to(ax.x_axis, DOWN, buff=0.4).align_to(ax.x_axis, RIGHT)
         db = 4.0  # d/b
 
         def env(u):
@@ -905,7 +903,7 @@ class E3Ch14Layers(ChapterVideo):
         R = always_redraw(rays)
         phl = always_redraw(lambda: MathTex(r"\varphi", font_size=32, color=TEAL_C).move_to(
             P1 + 1.2 * np.array([-np.cos(ph.get_value() / 2), np.sin(ph.get_value() / 2), 0])))
-        dbr = BraceBetweenPoints(P1 + RIGHT * 2.3, P2 + RIGHT * 2.3, RIGHT, buff=0.05)
+        dbr = BraceBetweenPoints(P1 + RIGHT * 3.3, P2 + RIGHT * 3.3, RIGHT, buff=0.05)
         dl = MathTex("d", font_size=32).next_to(dbr, RIGHT, buff=0.08)
         eq = MathTex(r"2d\sin\varphi=n\lambda", font_size=50, color=YELLOW).move_to([3.6, 1.2, 0])
         sub = Tex(r"extra path $2d\sin\varphi$ (orange)", font_size=30, color=ORANGE).next_to(eq, DOWN, buff=0.3)
@@ -950,11 +948,11 @@ class E3Ch14Layers(ChapterVideo):
         xl = MathTex(r"\lambda\ (\text{nm})", font_size=26).next_to(ax.x_axis, DOWN, buff=0.4).align_to(ax.x_axis, RIGHT)
         yl = Tex("reflected", font_size=26).next_to(ax.y_axis, UP, buff=0.1)
         spec = always_redraw(lambda: ax.plot(lambda l: (1 - np.cos(4 * PI * 1.33 * dt.get_value() / l)) / 2,
-                                             x_range=[380, 780, 1], stroke_width=4).set_color_by_gradient(
-            PURPLE, BLUE, TEAL, GREEN, YELLOW, ORANGE, RED))
+                                             x_range=[380, 780, 1]).set_stroke(
+            color=[PURPLE, BLUE, TEAL, GREEN, YELLOW, ORANGE, RED, RED, RED], width=4).set_sheen_direction(RIGHT))
         dlab = always_redraw(lambda: MathTex(f"d={dt.get_value():.0f}\\ \\text{{nm}}", font_size=32).next_to(ax, UP, buff=0.25))
         mk = DashedLine(ax.c2p(532, 0), ax.c2p(532, 1.0), color=WHITE, stroke_width=2)
-        mkl = MathTex(r"532\ \text{nm}", font_size=26).next_to(mk, DOWN, buff=0.45)
+        mkl = MathTex(r"532\ \text{nm}", font_size=26).next_to(ax.c2p(532, 0.45), RIGHT, buff=0.1)
         soap = MathTex(r"2n_fd=\big(m-\tfrac12\big)\lambda\ \Rightarrow\ \lambda=\frac{4\cdot1.33\cdot300\ \text{nm}}{3}=532\ \text{nm}",
                        font_size=32).to_edge(DOWN, buff=0.35)
         with self.say("A thin film does the same with two surfaces. The beam reflected at the bottom travels the extra "
@@ -993,8 +991,8 @@ class E3Ch14Layers(ChapterVideo):
                     Tex("sum", font_size=26)).arrange(RIGHT, buff=0.4).next_to(axw, DOWN, buff=0.15)
         eq = MathTex(r"d=\frac{\lambda}{4n_f},\qquad n_f=\sqrt{n_1n_2}", font_size=46, color=YELLOW).move_to([3.4, 2.2, 0])
         sub = Tex(r"glass: $\sqrt{1.5}=1.22$", font_size=30).next_to(eq, DOWN, buff=0.25)
-        ax = Axes(x_range=[400, 800, 100], y_range=[0, 0.05, 0.01], x_length=6.0, y_length=2.6,
-                  axis_config={"include_ticks": True, "tick_size": 0.05}).move_to([2.7, -1.9, 0])
+        ax = Axes(x_range=[400, 800, 100], y_range=[0, 0.05, 0.01], x_length=6.0, y_length=2.4,
+                  axis_config={"include_ticks": True, "tick_size": 0.05}).move_to([2.7, -1.5, 0])
         ax.x_axis.add_numbers(x_values=[400, 500, 600, 700, 800], font_size=22)
         ax.y_axis.add_numbers(x_values=[0.01, 0.02, 0.03, 0.04], font_size=20,
                               num_decimal_places=2)
@@ -1027,15 +1025,15 @@ class E3Ch14Layers(ChapterVideo):
     # -------------------------------------------------------------- Fabry-Perot
     def fabry_perot(self):
         xa, xb = -5.6, -3.4
-        m1 = Rectangle(width=0.14, height=4.0, fill_color=GREY_A, fill_opacity=1, stroke_width=0).move_to([xa, -0.6, 0])
-        m2 = m1.copy().move_to([xb, -0.6, 0])
+        m1 = Rectangle(width=0.14, height=3.4, fill_color=GREY_A, fill_opacity=1, stroke_width=0).move_to([xa, -0.3, 0])
+        m2 = m1.copy().move_to([xb, -0.3, 0])
         y = 1.0
         dy = 0.42
         pts = [np.array([-6.9, y + dy * 1.3 / (xb - xa), 0]), np.array([xa, y, 0])]
         outs = VGroup()
         side = 1
         amp = 1.0
-        for k in range(7):
+        for k in range(6):
             y -= dy
             x = xb if side == 1 else xa
             pts.append(np.array([x, y, 0]))
@@ -1046,8 +1044,8 @@ class E3Ch14Layers(ChapterVideo):
             side *= -1
         zig = VMobject().set_points_as_corners(pts).set_stroke(RAY, 2.5, opacity=0.8)
         Rt = ValueTracker(0.3)
-        ax = Axes(x_range=[0, 4 * PI, PI], y_range=[0, 1.1, 0.5], x_length=6.8, y_length=3.0,
-                  axis_config={"include_ticks": False}).move_to([3.15, -0.9, 0])
+        ax = Axes(x_range=[0, 4 * PI, PI], y_range=[0, 1.1, 0.5], x_length=6.8, y_length=2.8,
+                  axis_config={"include_ticks": False}).move_to([3.15, -0.55, 0])
         xl = MathTex(r"\delta", font_size=32).next_to(ax.x_axis, RIGHT, buff=0.1)
         yl = MathTex(r"I_t/I_0", font_size=30).next_to(ax.y_axis, UP, buff=0.1)
         Fc = lambda R: 4 * R / (1 - R) ** 2
@@ -1057,7 +1055,7 @@ class E3Ch14Layers(ChapterVideo):
         airy_eq = MathTex(r"\frac{I_t}{I_0}=\frac{1}{1+F\sin^2(\delta/2)},\quad F=\frac{4R}{(1-R)^2},\quad",
                           r"\delta=\frac{4\pi n_fd}{\lambda}\cos\theta", font_size=36).to_edge(UP, buff=0.35)
         geo = Tex("partial waves add:\\\\geometric series", font_size=26, color=GREY_B).move_to([-4.5, -3.1, 0])
-        res = MathTex(r"d=m\frac{\lambda}{2n_f}:\ I_t=I_0", font_size=30).move_to([1.2, 1.3, 0])
+        res = MathTex(r"d=m\frac{\lambda}{2n_f}:\ I_t=I_0", font_size=30).move_to([3.3, 1.85, 0])
         with self.say("Now make both surfaces highly reflective: a Fabry-Perot. Light bounces back and forth, and all "
                       "the transmitted partial waves add, a geometric series. The result is the Airy function: one over "
                       "one plus F sine squared of delta over two, with the round-trip phase delta and F equal to four R "
@@ -1073,14 +1071,14 @@ class E3Ch14Layers(ChapterVideo):
         b = BraceBetweenPoints(ax.c2p(0, 1.05), ax.c2p(2 * PI, 1.05), UP, buff=0.05)
         bt = Tex("FSR", font_size=28).next_to(b, UP, buff=0.05)
         fsr = MathTex(r"\Delta\nu_\text{FSR}=\frac{c}{2n_fd},\qquad \tilde F=\frac{\Delta\nu_\text{FSR}}{\Delta\nu_\text{FWHM}}"
-                      r"=\frac{\pi\sqrt R}{1-R}\ \ (\neq F)", font_size=36).to_edge(DOWN, buff=0.75)
-        ex = Tex(r"$d=5$ mm, $R=0.95$: \ FSR $30$ GHz, \ $\tilde F=61$, \ width $0.49$ GHz, \ inside $1/(1-R)=20\times$",
-                 font_size=28, color=GREY_A).to_edge(DOWN, buff=0.2)
+                      r"=\frac{\pi\sqrt R}{1-R}\ \ (\neq F)", font_size=34).to_edge(DOWN, buff=0.6)
+        ex = Tex(r"$d=5$ mm, $R=0.95$: FSR $30$ GHz, $\tilde F=61$, width $0.49$ GHz, $20\times$ inside",
+                 font_size=26, color=GREY_A).to_edge(DOWN, buff=0.12)
         with self.say("The peaks repeat every free spectral range, c over two n d, and their width is that divided by the "
                       "finesse, pi root R over one minus R. Don't confuse the finesse with F. Five millimetres of air "
                       "with ninety-five percent mirrors: thirty gigahertz, finesse sixty-one, half a gigahertz wide, "
                       "and twenty times the input power circulating inside."):
-            self.play(FadeOut(res), FadeIn(b), FadeIn(bt), Write(fsr), run_time=3)
+            self.play(FadeOut(res), FadeOut(geo), FadeIn(b), FadeIn(bt), Write(fsr), run_time=3)
             self.wait(self.t_left(0.35))
             self.play(FadeIn(ex), run_time=1.2)
         self.clear_all()

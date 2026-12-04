@@ -65,11 +65,10 @@ class E5C01Scales(Chapter):
         c2 = VGroup(*items[5:]).arrange(DOWN, aligned_edge=LEFT, buff=0.32)
         cols = VGroup(c1, c2).arrange(RIGHT, buff=1.0, aligned_edge=UP)
         cols.scale_to_fit_width(min(cols.width, 12.6)).next_to(sub, DOWN, buff=0.6)
-        with self.say("This is E5, nuclear and particle physics, in twenty minutes. Not every detail of Povh, but the "
-                      "ideas that everything else hangs on, and the formulas you should be able to write down "
-                      "without thinking. Ten short chapters. We start with nuclei: how they are bound and how they "
-                      "decay. Then we scatter particles to look inside, find quarks, colour and the weak interaction, "
-                      "and end with nuclear energy and the detectors that see it all."):
+        with self.say("This is E5, nuclear and particle physics, in twenty minutes: the ideas everything else hangs on, "
+                      "and the formulas you should be able to write down without thinking. Ten short chapters. First "
+                      "nuclei, how they are bound and how they decay. Then we scatter particles to look inside, find "
+                      "quarks, colour and the weak interaction, and end with nuclear energy and detectors."):
             self.play(Write(title), FadeIn(sub), run_time=2)
             self.play(LaggedStart(*[FadeIn(m, shift=RIGHT * 0.2) for m in items], lag_ratio=0.3),
                       run_time=self.t_left(0.9))
@@ -113,12 +112,11 @@ class E5C01Scales(Chapter):
         lq = lab(cq, ["nucleon", r"$0.8$ fm", r"$\Delta(1232)$: 300 MeV up"])
         hup = MathTex(r"\Delta p\gtrsim\frac{\hbar}{\Delta x}\quad\Longrightarrow\quad\text{smaller system, larger energies}",
                       font_size=38).to_edge(UP, buff=0.35)
-        with self.say("Nuclear and particle physics is a story of scales. An atom is about a hundred thousand "
-                      "femtometres across, and its excitations cost electronvolts. Its nucleus is a few femtometres, "
-                      "with excitations of millions of electronvolts. A nucleon is under one femtometre, and its first "
-                      "excited state, the Delta, lies three hundred MeV up. The uncertainty principle is the reason: "
-                      "confine a particle to delta x, and it carries a momentum of at least h bar over delta x. "
-                      "Smaller systems, larger energies."):
+        with self.say("Nuclear and particle physics is a story of scales. An atom is a hundred thousand femtometres "
+                      "across, with excitations of electronvolts. Its nucleus is a few femtometres, with excitations of "
+                      "MeV. A nucleon is under one femtometre, and its first excited state, the Delta, lies three "
+                      "hundred MeV up. The reason is the uncertainty principle: confine a particle to delta x, and its "
+                      "momentum is at least h bar over delta x. Smaller systems, larger energies."):
             self.play(FadeIn(atom), Create(shells), FadeIn(nucdot), FadeIn(la), run_time=1.5)
             self.wait(self.t_left(0.12))
             self.play(Create(z1), LaggedStart(*[GrowFromCenter(b) for b in balls], lag_ratio=0.05), FadeIn(ln),
@@ -157,8 +155,8 @@ class E5C01Scales(Chapter):
                       "four MeV femtometres, gives any Coulomb energy in one line."):
             self.play(LaggedStart(*[Write(r) for r in rows], lag_ratio=0.6), run_time=self.t_left(0.9))
         with self.say("An exchanged boson of mass M limits the range of its force to about h bar c over M c squared. "
-                      "The massless photon reaches infinitely far. The pion, at one hundred forty MeV, reaches about "
-                      "one point four femtometres; the W, at eighty GeV, only a few thousandths of a femtometre."):
+                      "The massless photon reaches infinitely far, the pion about one point four femtometres, and the W, "
+                      "at eighty GeV, only a few thousandths of a femtometre."):
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), Create(coul), FadeIn(cl), Write(rng_eq), run_time=2)
             self.add(yuk)
             self.play(FadeIn(yk), lam.animate.set_value(1.41), run_time=self.t_left(0.6))
@@ -206,9 +204,8 @@ class E5C01Scales(Chapter):
             self.play(Create(b1), FadeIn(leg[0]), run_time=self.t_left(0.33))
             self.play(Create(b2), FadeIn(leg[1]), run_time=self.t_left(0.5))
             self.play(Create(b3), FadeIn(leg[2]), run_time=self.t_left())
-        with self.say("The forces are carried by bosons: the photon for the electromagnetic interaction, the W and Z "
-                      "for the weak, eight gluons for the strong, plus the Higgs boson. Everything else, hadrons, "
-                      "nuclei and atoms, is composite."):
+        with self.say("The forces are carried by bosons: the photon, the W and Z, eight gluons, plus the Higgs. "
+                      "Everything else, hadrons, nuclei and atoms, is composite."):
             self.play(FadeIn(bh), LaggedStart(*[FadeIn(b, shift=LEFT * 0.2) for b in bos], lag_ratio=0.4),
                       run_time=self.t_left(0.8))
         self.clear_all()
@@ -279,20 +276,19 @@ class E5C02Binding(Chapter):
         tl = VGroup(*[Tex(("" if i == 0 else r"$-$ ") + n, font_size=32, color=tcol[i]) for i, n in enumerate(names)])
         tl.arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([5.3, -0.6, 0])
         with self.say("Divide by A and plot against A. The liquid-drop model, the Bethe-Weizsäcker formula "
-                      "(Bethe-Weizsäcker-Massenformel), explains this curve term by term. The volume term: each "
-                      "nucleon binds only its neighbours, so B grows like A, fifteen point seven MeV per nucleon."):
+                      "(Bethe-Weizsäcker-Massenformel), explains it term by term. Volume: each nucleon binds only "
+                      "its neighbours, so B grows like A, fifteen point seven MeV per nucleon."):
             self.play(Write(semf), FadeIn(coef), run_time=2.5)
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), run_time=1)
             self.play(Create(curves[0]), FadeIn(tl[0]), semf[0].animate.set_color(tcol[0]), run_time=1.5)
         steps = [("Nucleons at the surface miss neighbours: subtract a term in A to the two thirds.", 1),
                  ("The protons repel each other: the Coulomb term, Z squared over A to the one third.", 2),
-                 ("The Pauli principle penalises unequal numbers of protons and neutrons: the asymmetry term, "
-                  "N minus Z, squared, over A.", 3)]
+                 ("The Pauli principle penalises a neutron excess: the asymmetry term, N minus Z, squared, over A.", 3)]
         for text, k in steps:
             with self.say(text):
                 self.play(ReplacementTransform(curves[k - 1].copy(), curves[k]), curves[k - 1].animate.set_stroke(opacity=0.25),
                           FadeIn(tl[k]), semf[k].animate.set_color(tcol[k]), run_time=self.t_left(0.8))
-        with self.say("And pairs of like nucleons bind extra, the pairing term, which separates even from odd nuclei."):
+        with self.say("And pairs of like nucleons bind extra: the pairing term."):
             self.play(FadeIn(tl[4]), semf[4].animate.set_color(tcol[4]), run_time=self.t_left(0.6))
         A_pk = 60
         pk = Dot(ax.c2p(A_pk, f(3)(A_pk)), color=YELLOW, radius=0.08)
@@ -303,9 +299,9 @@ class E5C02Binding(Chapter):
         fusl = Tex("fusion", font_size=30, color=TEAL_C).next_to(fus.get_end(), RIGHT, buff=0.1).shift(DOWN * 0.15)
         fis = Arrow(ax.c2p(235, 5.6), ax.c2p(130, 5.6), buff=0, color=ORANGE, stroke_width=5)
         fisl = Tex("fission", font_size=30, color=ORANGE).next_to(fis, DOWN, buff=0.1)
-        with self.say("The result rises steeply, peaks near iron and nickel at about eight point eight MeV per "
-                      "nucleon, and falls slowly to seven point six for uranium. That shape is all of nuclear energy: "
-                      "fusing light nuclei climbs the curve from the left, splitting heavy ones climbs it from the right."):
+        with self.say("The curve peaks near iron and nickel at about eight point eight MeV per nucleon and falls "
+                      "slowly to seven point six for uranium. Fusing light nuclei climbs it from the left, splitting "
+                      "heavy ones from the right."):
             self.play(FadeIn(pk, scale=2), FadeIn(pkl), FadeIn(ud, scale=2), FadeIn(udl), run_time=1.5)
             self.wait(self.t_left(0.45))
             self.play(GrowArrow(fus), FadeIn(fusl), run_time=1)
@@ -320,9 +316,9 @@ class E5C02Binding(Chapter):
               ("1d_{5/2}", 2, -1.15, 6), ("2s_{1/2}", 2, -0.75, 2), ("1d_{3/2}", 2, -0.4, 4),
               ("1f_{7/2}", 3, 0.05, 8), ("2p_{3/2}", 3, 0.85, 4), ("1f_{5/2}", 3, 1.15, 6), ("2p_{1/2}", 3, 1.42, 2),
               ("1g_{9/2}", 4, 1.75, 10)]
-        xL, xR = -4.4, 0.6
+        xL, xR = -5.0, -0.4
         hol = VGroup(*[Line([xL - 1.0, y, 0], [xL + 1.0, y, 0], color=GREY_A, stroke_width=4) for y in ho.values()])
-        hon = VGroup(*[MathTex(s, font_size=28, color=GREY_B).next_to(hol[i], RIGHT, buff=0.25)
+        hon = VGroup(*[MathTex(s, font_size=28, color=GREY_B).next_to(hol[i], LEFT, buff=0.2)
                        for i, s in enumerate(["2", "8", "20", "40", "70"])])
         hoh = Tex("oscillator", font_size=28, color=GREY_B).move_to([xL, -3.65, 0])
         sol = VGroup(*[Line([xR - 1.0, y, 0], [xR + 1.0, y, 0], color=WHITE, stroke_width=4) for _, _, y, _ in so])
@@ -332,28 +328,27 @@ class E5C02Binding(Chapter):
                          for _, n, y, _ in so])
         magic = VGroup()
         for gap_y, m in [(-2.7, 2), (-1.55, 8), (-0.18, 20), (0.45, 28), (2.1, 50)]:
-            magic.add(MathTex(str(m), font_size=36, color=YELLOW).move_to([xR + 2.6, gap_y, 0]))
-        gaps = VGroup(*[DashedLine([xR - 1.0, m.get_center()[1], 0], [xR + 2.2, m.get_center()[1], 0],
+            magic.add(MathTex(str(m), font_size=36, color=YELLOW).move_to([xR + 2.5, gap_y, 0]))
+        gaps = VGroup(*[DashedLine([xR - 1.0, m.get_center()[1], 0], [xR + 2.15, m.get_center()[1], 0],
                                    color=YELLOW, stroke_width=1.5, stroke_opacity=0.6) for m in magic])
-        mn = MathTex(r"2,\ 8,\ 20,\ 28,\ 50,\ 82,\ 126", font_size=40, color=YELLOW).move_to([5.0, 1.0, 0])
+        mn = MathTex(r"2,\ 8,\ 20,\ 28,\ 50,\ 82,\ 126", font_size=34, color=YELLOW).move_to([4.85, 1.3, 0])
         mnl = Tex("magic numbers", font_size=30, color=YELLOW).next_to(mn, UP, buff=0.2)
-        occ = MathTex(r"n\ell_j:\ 2j+1\ \text{nucleons}", font_size=32).move_to([5.0, -0.4, 0])
+        occ = MathTex(r"n\ell_j:\ 2j+1\ \text{nucleons}", font_size=32).move_to([4.85, -0.8, 0])
         par = MathTex(r"P=(-1)^\ell", font_size=32).next_to(occ, DOWN, buff=0.3)
-        with self.say("Because B grows like A, the nuclear force saturates and every nucleus has the same density: "
-                      "the radius grows like A to the one third, R equals one point two one A to the one third "
-                      "femtometres, with about zero point one seven nucleons per cubic femtometre."):
+        with self.say("Because B grows like A, the force saturates and all nuclei have the same density: R equals one "
+                      "point two one A to the one third femtometres, about zero point one seven nucleons per cubic "
+                      "femtometre."):
             self.play(Write(sat), run_time=self.t_left(0.6))
         with self.say("What the drop cannot explain are the magic numbers (magische Zahlen): two, eight, twenty, "
-                      "twenty-eight, fifty, eighty-two and one hundred twenty-six. Nuclei with these proton or neutron "
-                      "numbers are extra stable. The shell model explains them. Nucleons move in a common mean "
-                      "potential, which alone would give shells closing at two, eight, twenty, forty and seventy."):
+                      "twenty-eight, fifty, eighty-two, one hundred twenty-six. Such nuclei are extra stable. In the "
+                      "shell model, nucleons move in a common mean potential, which alone would close shells at two, "
+                      "eight, twenty, forty and seventy."):
             self.play(FadeIn(mnl), Write(mn), run_time=2)
             self.wait(self.t_left(0.3))
             self.play(FadeIn(hoh), LaggedStart(*[Create(l) for l in hol], lag_ratio=0.2), FadeIn(hon),
                       run_time=self.t_left(0.9))
-        with self.say("But a strong spin-orbit force pulls each level with j equal to l plus one half far down, into "
-                      "the gap below. Each level holds two j plus one nucleons, and the gaps now fall at twenty-eight "
-                      "and fifty, exactly as observed."):
+        with self.say("But a strong spin-orbit force pulls each level with j equal to l plus one half down into the gap "
+                      "below. Each level holds two j plus one nucleons, and the gaps now fall at twenty-eight and fifty."):
             self.play(FadeIn(soh), Create(conns), LaggedStart(*[Create(l) for l in sol], lag_ratio=0.1), FadeIn(son),
                       run_time=self.t_left(0.55))
             self.play(FadeIn(magic), Create(gaps), FadeIn(occ), FadeIn(par), run_time=self.t_left())
@@ -387,16 +382,15 @@ class E5C03Decay(Chapter):
         c14 = VGroup(Tex(r"$^{14}$C: $t_{1/2}=5730$ a", font_size=32, color=TEAL_C),
                      MathTex(r"t=\frac{t_{1/2}}{\ln2}\,\ln\frac{\mathcal A_0}{\mathcal A(t)}", font_size=38, color=TEAL_C)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(law, DOWN, buff=0.5).align_to(law, LEFT)
-        with self.say("Unstable nuclei decay at random, each with the same probability per unit time, lambda. "
-                      "The number left falls exponentially: N of t equals N zero e to the minus lambda t. "
-                      "The mean lifetime is one over lambda, and the half-life is l n two over lambda. The activity "
-                      "(Aktivität), the number of decays per second, measured in becquerel, is lambda N."):
+        with self.say("Each unstable nucleus decays with the same probability per unit time, lambda. So N of t equals "
+                      "N zero e to the minus lambda t. The mean lifetime is one over lambda, the half-life l n two over "
+                      "lambda, and the activity (Aktivität), decays per second in becquerel, is lambda N."):
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), Write(law[0]), run_time=2)
             self.play(Create(curve), run_time=2)
             self.play(LaggedStart(*[FadeIn(h) for h in halves], lag_ratio=0.5), Write(law[1]), run_time=2.5)
             self.play(Write(law[2]), FadeIn(law[3]), run_time=self.t_left())
         with self.say("Carbon fourteen, with a half-life of five thousand seven hundred thirty years, dates wood and "
-                      "bone: the age is the mean lifetime times the logarithm of the initial over the present activity."):
+                      "bone: the age is tau times the log of the initial over the present activity."):
             self.play(FadeIn(c14, shift=UP * 0.2), run_time=self.t_left(0.6))
         self.clear_all()
 
@@ -430,11 +424,10 @@ class E5C03Decay(Chapter):
                      MathTex(r"N_i\propto t_{1/2,i}", font_size=36, color=TEAL_C)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([5.0, -1.4, 0])
         secl = Tex(r"secular\\equilibrium", font_size=28, color=TEAL_C).next_to(sec, UP, buff=0.3)
-        with self.say("Often the daughter is radioactive too. In a chain from one to two to three, the daughter is fed "
-                      "at the rate lambda one N one and decays at lambda two N two. Solving these rate equations gives "
-                      "N two of t equals N one zero, times lambda one over lambda two minus lambda one, times the "
-                      "difference of two exponentials. The daughter grows, peaks and dies away, while the stable end "
-                      "product collects everything."):
+        with self.say("In a chain from one to two to three, the daughter is fed at the rate lambda one N one and decays "
+                      "at lambda two N two. The solution: N two equals N one zero, times lambda one over lambda two minus "
+                      "lambda one, times the difference of two exponentials. The daughter grows, peaks and dies away; "
+                      "the stable end product collects everything."):
             self.play(FadeIn(boxes), GrowArrow(arrs[0]), GrowArrow(arrs[1]), FadeIn(arl), run_time=1.5)
             self.play(Write(rate), run_time=1.5)
             self.play(Write(sol), run_time=2.5)
@@ -443,9 +436,9 @@ class E5C03Decay(Chapter):
             self.play(Create(cs[0]), Create(cs[1]), Create(cs[2]), T.animate.set_value(12),
                       run_time=self.t_left(0.85), rate_func=linear)
             self.play(FadeIn(labs), run_time=0.6)
-        with self.say("If the parent lives much longer than all its daughters, the chain settles into secular "
-                      "equilibrium (säkulares Gleichgewicht): all activities are equal, and each member's abundance is "
-                      "proportional to its half-life. That is why radon, deep in the uranium series, is always around."):
+        with self.say("If the parent lives much longer than all its daughters, the chain reaches secular equilibrium "
+                      "(säkulares Gleichgewicht): all activities are equal, and abundances are proportional to "
+                      "half-lives. That is why radon, deep in the uranium series, is always around."):
             self.play(FadeIn(secl), Write(sec), run_time=self.t_left(0.6))
         self.clear_all()
 
@@ -459,7 +452,7 @@ class E5C03Decay(Chapter):
         rs = np.linspace(Rn, 80, 300)
         pot = VMobject(color=WHITE, stroke_width=4).set_points_as_corners(
             [ax3.c2p(0, V0), ax3.c2p(Rn, V0), ax3.c2p(Rn, k / Rn)] + [ax3.c2p(r, k / r) for r in rs])
-        vc = MathTex(r"V_C=\frac{2(Z-2)\,\alpha\hbar c}{r}", font_size=34).move_to(ax3.c2p(36, 24))
+        vc = MathTex(r"V_C=\frac{2(Z-2)\,\alpha\hbar c}{r}", font_size=34).move_to(ax3.c2p(57, 24))
         E = ValueTracker(4.27)
         decay_len = 12.0
 
@@ -468,7 +461,7 @@ class E5C03Decay(Chapter):
             r1 = k / e
             amp = 4.0
             pts = []
-            for r in np.linspace(0.2, 80, 700):
+            for r in np.linspace(0.2, 80, 320):
                 if r < Rn:
                     y = amp * np.sin(2.3 * r)
                 elif r < r1:
@@ -499,18 +492,18 @@ class E5C03Decay(Chapter):
                     Tex(r"$^{212}$Po: $E_\alpha=8.8$ MeV,\\ $t_{1/2}=0.3\ \mu$s", font_size=30, color=GREY_A)
                     ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([4.6, -1.1, 0])
         gnl = Tex(r"Geiger--Nuttall: $\times2$ in $E$, $10^{24}$ in $t_{1/2}$", font_size=30, color=YELLOW).to_edge(DOWN, buff=0.25)
-        schem = Tex("(schematic)", font_size=24, color=GREY_C).next_to(ax3.c2p(0, -32), UR, buff=0.1).shift(RIGHT * 0.3)
-        with self.say("Heavy nuclei also emit alpha particles. The alpha is preformed inside the nucleus but trapped "
-                      "behind the Coulomb barrier, far higher than its energy. It escapes by tunnelling, with probability "
-                      "e to the minus two G, where the Gamow factor G grows like Z over the square root of E."):
+        schem = Tex("(schematic)", font_size=24, color=GREY_C).next_to(ax3.c2p(80, -32), UL, buff=0.1)
+        with self.say("Heavy nuclei emit alpha particles. The alpha is trapped behind a Coulomb barrier far higher than "
+                      "its energy and escapes by tunnelling, with probability e to the minus two G. The Gamow factor G "
+                      "grows like Z over the square root of E."):
             self.play(Create(ax3), FadeIn(rx), FadeIn(vy), Create(pot), FadeIn(vc), run_time=2)
             self.add(bar, eline, elab)
             self.play(FadeIn(bar), Create(wav), FadeIn(schem), run_time=1.5)
             self.play(Write(gam), run_time=self.t_left())
-        with self.say("Because G sits in an exponent, small differences in energy matter enormously. Uranium two "
-                      "thirty-eight emits at four point two MeV and has a half-life of four and a half billion years. "
+        with self.say("Because G sits in an exponent, small energy differences matter enormously. Uranium two "
+                      "thirty-eight emits at four point two MeV, with a half-life of four and a half billion years. "
                       "Polonium two twelve emits at eight point eight MeV and lasts a third of a microsecond. Twice the "
-                      "energy, twenty-four orders of magnitude in lifetime: the Geiger-Nuttall rule."):
+                      "energy, twenty-four orders of magnitude: the Geiger-Nuttall rule."):
             self.play(FadeIn(gn[0]), run_time=1)
             self.wait(self.t_left(0.25))
             self.play(E.animate.set_value(8.78), run_time=self.t_left(0.45))
@@ -539,7 +532,7 @@ class E5C04Beta(Chapter):
         def panel(A, zs, center, title):
             ms = {z: m_rel(A, z) for z in zs}
             m0 = min(ms.values())
-            ax = Axes(x_range=[zs[0] - 0.6, zs[-1] + 0.6, 1], y_range=[0, 10, 2], x_length=5.4, y_length=3.9,
+            ax = Axes(x_range=[zs[0] - 0.6, zs[-1] + 0.6, 1], y_range=[0, 11, 2], x_length=5.4, y_length=3.9,
                       axis_config={"include_ticks": False}).move_to(center)
             xt = VGroup(*[MathTex(str(z), font_size=24, color=GREY_B).next_to(ax.c2p(z, 0), DOWN, buff=0.12) for z in zs])
             xl = MathTex("Z", font_size=28).next_to(ax.x_axis, RIGHT, buff=0.1)
@@ -547,12 +540,12 @@ class E5C04Beta(Chapter):
             tt = MathTex(title, font_size=34).next_to(ax, UP, buff=0.05).shift(RIGHT * 1.2)
             curves = VGroup()
             if A % 2:
-                curves.add(ax.plot(lambda z: m_rel(A, z) - m0, x_range=[zs[0] - 0.4, zs[-1] + 0.4, 0.02],
+                curves.add(ax.plot(lambda z: m_rel(A, z) - m0, x_range=[zs[0] - 0.3, zs[-1] + 0.3, 0.02],
                                    color=GREY_B, stroke_width=2))
             else:
                 for s, c in ((-1, GREEN_C), (1, PURPLE_B)):
                     base = lambda z: -0.782 * z - b_semf(A, z, pairing=False) - m0
-                    curves.add(ax.plot(lambda z, s=s: base(z) + s * DP / A ** 0.5, x_range=[zs[0] - 0.4, zs[-1] + 0.4, 0.02],
+                    curves.add(ax.plot(lambda z, s=s: base(z) + s * DP / A ** 0.5, x_range=[zs[0] - 0.3, zs[-1] + 0.3, 0.02],
                                        color=c, stroke_width=2))
             dots = VGroup(*[Dot(ax.c2p(z, ms[z] - m0), radius=0.09,
                                 color=YELLOW if (ms[z] < ms.get(z - 1, 1e9) and ms[z] < ms.get(z + 1, 1e9)) else WHITE)
@@ -565,14 +558,13 @@ class E5C04Beta(Chapter):
                                          color=col, stroke_width=3, max_tip_length_to_length_ratio=0.25))
             return VGroup(ax, xt, xl, yl, tt), curves, dots, arrows
 
-        pa = panel(101, list(range(41, 48)), [-3.4, -1.45, 0], r"A=101\ \text{(odd)}")
-        pb = panel(104, list(range(42, 49)), [3.4, -1.45, 0], r"A=104\ \text{(even)}")
-        with self.say("Which isobar is stable? At fixed A the mass formula is a parabola in Z. On the neutron-rich "
-                      "side, nuclei slide down by beta minus decay: a neutron turns into a proton, an electron and an "
-                      "antineutrino. On the proton-rich side, beta plus decay or electron capture lowers Z. With atomic "
-                      "masses the conditions are simple. Beta minus needs M of A, Z above M of A, Z plus one. "
-                      "Electron capture needs M of A, Z above M of A, Z minus one, and beta plus needs two electron "
-                      "masses more."):
+        pa = panel(101, list(range(41, 47)), [-3.4, -1.45, 0], r"A=101\ \text{(odd)}")
+        pb = panel(104, list(range(42, 48)), [3.4, -1.45, 0], r"A=104\ \text{(even)}")
+        with self.say("Which isobar is stable? At fixed A the mass formula is a parabola in Z. Neutron-rich nuclei slide "
+                      "down by beta minus decay, a neutron turning into a proton, an electron and an antineutrino. "
+                      "Proton-rich ones lower Z by beta plus decay or electron capture. With atomic masses: beta minus "
+                      "needs M of A, Z above M of A, Z plus one; electron capture needs M of A, Z above M of A, Z minus "
+                      "one; beta plus needs two electron masses more."):
             self.play(FadeIn(pa[0]), Create(pa[1]), run_time=1.5)
             self.play(LaggedStart(*[FadeIn(d, scale=1.5) for d in pa[2]], lag_ratio=0.15), run_time=1.5)
             self.play(LaggedStart(*[GrowArrow(a) for a in pa[3]], lag_ratio=0.2), FadeIn(react), run_time=2.5)
@@ -600,7 +592,7 @@ class E5C04Beta(Chapter):
         smax = max(spec(t) for t in Ts)
         ax = Axes(x_range=[0, 20, 5], y_range=[0, 1.1, 0.5], x_length=7.2, y_length=3.8,
                   axis_config={"include_ticks": True, "font_size": 24},
-                  x_axis_config={"numbers_to_include": [5, 10, 15, 20]}).move_to([-2.6, -1.3, 0])
+                  x_axis_config={"numbers_to_include": [5, 10, 15, 20]}).move_to([-2.6, -0.9, 0])
         xl = MathTex(r"T_e\ (\text{keV})", font_size=28).next_to(ax.x_axis, DOWN, buff=0.45).align_to(ax.x_axis, RIGHT)
         yl = MathTex(r"\mathrm dN/\mathrm dE_e", font_size=28).next_to(ax.y_axis, UP, buff=0.1)
         sp = ax.plot(lambda t: spec(t / 1000) / smax, x_range=[0, 18.63, 0.02], color=YELLOW, stroke_width=4)
@@ -638,17 +630,17 @@ class E5C04Beta(Chapter):
         x3 = MathTex(r"E_e-E_0\ (\text{eV})", font_size=28).next_to(ax3.x_axis, DOWN, buff=0.2).align_to(ax3.x_axis, RIGHT)
         y3 = MathTex(r"K(E_e)", font_size=28).next_to(ax3.y_axis, UP, buff=0.1)
         t0 = VGroup(*[MathTex(s, font_size=24, color=GREY_B).next_to(ax3.c2p(v, 0), DOWN, buff=0.12)
-                      for v, s in ((-10, "-10"), (-5, "-5"), (0, "0"))])
+                      for v, s in ((-10, "-10"), (-5, "-5"))])
         k0 = ax3.plot(lambda x: -x, x_range=[-10, 0, 0.01], color=GREY_A, stroke_width=3)
-        k0l = MathTex(r"m_\nu=0", font_size=28, color=GREY_A).next_to(ax3.c2p(-6.5, 6.5), UP, buff=0.1).shift(LEFT * 0.2)
+        k0l = MathTex(r"m_\nu=0", font_size=28, color=GREY_A).next_to(ax3.c2p(-7, 7), UR, buff=0.1)
         m = 2.0
         km = ax3.plot(lambda x: np.sqrt(max(-x * np.sqrt(max(x * x - m * m, 0)), 0)), x_range=[-10, -m, 0.002],
                       color=YELLOW, stroke_width=4)
-        kml = MathTex(r"m_\nu c^2=2\ \text{eV}", font_size=28, color=YELLOW).next_to(ax3.c2p(-4.5, 3.9), DR, buff=0.1)
-        sh = DoubleArrow(ax3.c2p(-m, 0.5), ax3.c2p(0, 0.5), buff=0, color=YELLOW, tip_length=0.15, stroke_width=3)
-        shl = MathTex(r"m_\nu c^2", font_size=26, color=YELLOW).next_to(sh, UP, buff=0.1)
+        kml = MathTex(r"m_\nu c^2=2\ \text{eV}", font_size=28, color=YELLOW).next_to(ax3.c2p(-3.2, 1.5), DL, buff=0.1)
+        sh = DoubleArrow(ax3.c2p(-m, -0.7), ax3.c2p(0, -0.7), buff=0, color=YELLOW, tip_length=0.15, stroke_width=3)
+        shl = MathTex(r"m_\nu c^2", font_size=26, color=YELLOW).next_to(sh, LEFT, buff=0.15)
         kf = MathTex(r"K\propto\sqrt{(E_0-E_e)\sqrt{(E_0-E_e)^2-m_\nu^2c^4}}", font_size=36).to_edge(UP, buff=0.4)
-        res = Tex(r"KATRIN (tritium): $m_\nu<0.45$ eV$/c^2$", font_size=32, color=TEAL_C).move_to([4.3, 1.4, 0])
+        res = Tex(r"KATRIN (tritium):\\ $m_\nu<0.45$ eV$/c^2$", font_size=32, color=TEAL_C).move_to([4.7, 0.3, 0])
         with self.say("Near the endpoint the neutrino carries almost no energy, and that is where its mass shows. "
                       "In a Kurie plot the spectrum becomes a straight line that ends at E zero. A neutrino mass moves "
                       "the end down by m nu c squared and bends the line. The tritium experiments, most recently "
@@ -692,24 +684,21 @@ class E5C05Scattering(Chapter):
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([3.4, 0.9, 0])
         coll = MathTex(r"\mathcal L=\frac{N_aN_b\,j\,v/U}{4\pi\sigma_x\sigma_y}", font_size=42, color=YELLOW)
         coll.next_to(eqs, DOWN, buff=0.55).align_to(eqs, LEFT)
-        with self.say("How do we look inside a nucleus? By scattering. The cross section (Wirkungsquerschnitt) is the "
-                      "effective area that one target particle presents to the beam. Picture a thin target with N b "
-                      "particles, each a disc of area sigma, under a beam of flux Phi a, particles per area and time. "
-                      "The fraction of the beam that hits a disc gives the reaction rate: Phi a times N b times sigma."):
+        with self.say("We look inside nuclei by scattering. The cross section (Wirkungsquerschnitt) is the effective "
+                      "area one target particle presents to the beam. Picture a thin target of N b discs of area sigma, "
+                      "under a beam of flux Phi a. The rate of hits is Phi a times N b times sigma."):
             self.play(FadeIn(sq), FadeIn(tl), run_time=1)
             self.play(LaggedStart(*[GrowFromCenter(d) for d in discs], lag_ratio=0.08), FadeIn(sl), run_time=1.5)
             self.play(LaggedStart(*[FadeIn(d, scale=3) for d in hd], lag_ratio=0.04), run_time=self.t_left(0.7))
             self.play(Write(eqs[0]), run_time=self.t_left())
-        with self.say("Phi a times N b is the luminosity, so the rate is luminosity times cross section. Cross sections "
-                      "are measured in barn, ten to the minus twenty-eight square metres. Two protons collide with "
-                      "about forty millibarn; a neutrino of a few GeV on a proton, with only some ten to the minus "
-                      "fourteen barn."):
+        with self.say("Phi a times N b is the luminosity: rate equals luminosity times cross section. One barn is ten "
+                      "to the minus twenty-eight square metres. Two protons: about forty millibarn. A neutrino of a few "
+                      "GeV on a proton: some ten to the minus fourteen barn."):
             self.play(Write(eqs[1]), run_time=2)
             self.play(FadeIn(eqs[2]), run_time=1)
             self.play(FadeIn(eqs[3]), run_time=self.t_left())
-        with self.say("In a collider the target is the other bunch. The luminosity is N a times N b times j v over U, "
-                      "the crossing frequency of j bunches in a ring of circumference U, over the overlap area, four "
-                      "pi sigma x sigma y."):
+        with self.say("In a collider the target is the other bunch: N a times N b, times the crossing frequency j v "
+                      "over U, over the overlap area four pi sigma x sigma y."):
             self.play(Write(coll), run_time=self.t_left(0.7))
         self.clear_all()
 
@@ -741,10 +730,9 @@ class E5C05Scattering(Chapter):
                      MathTex(r"\Delta\Omega=\frac{A_D}{r^2}", font_size=40),
                      MathTex(r"\sigma=\int\frac{\mathrm d\sigma}{\mathrm d\Omega}\,\mathrm d\Omega", font_size=40)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([4.5, 1.2, 0])
-        with self.say("A real detector covers only a small solid angle, delta Omega equals A D over r squared, in the "
-                      "direction theta. It counts the luminosity times d sigma by d Omega times delta Omega. The angular "
-                      "distribution is where the physics is; integrating it over all angles gives back the total cross "
-                      "section."):
+        with self.say("A detector covers a small solid angle, A D over r squared, at the angle theta. It counts "
+                      "luminosity times d sigma by d Omega times delta Omega. The angular distribution holds the physics; "
+                      "integrated over all angles it gives the total cross section."):
             self.play(GrowArrow(beam), FadeIn(bl), FadeIn(tgt), Create(axl), run_time=1)
             self.play(LaggedStart(*[Create(r) for r in rays], lag_ratio=0.02), run_time=1.5)
             self.play(Create(det), Create(cone), Create(arc), FadeIn(thl), FadeIn(dl), FadeIn(rl), run_time=1.5)
@@ -772,10 +760,10 @@ class E5C05Scattering(Chapter):
                       MathTex(r"\sqrt s=2\sqrt{E_eE_p}=318\ \text{GeV}", font_size=34, color=YELLOW),
                       MathTex(r"\text{fixed target: }E_e=\frac{s}{2m_pc^2}=54\ \text{TeV}", font_size=34, color=TEAL_C)
                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.0, -0.8, 0])
-        with self.say("To make new particles you need energy in the centre-of-mass frame. Every particle obeys E "
-                      "squared minus p squared c squared equals m squared c to the fourth, and the invariant that "
-                      "counts is s, the square of the total four-momentum. On a fixed target, the square root of s grows "
-                      "only like the square root of the beam energy. In a collider it grows like the beam energy itself."):
+        with self.say("To make new particles you need energy in the centre-of-mass frame. Each particle obeys E squared "
+                      "minus p squared c squared equals m squared c to the fourth, and what counts is s, the square of the "
+                      "total four-momentum. On a fixed target, root s grows only like the square root of the beam "
+                      "energy; in a collider, like the beam energy itself."):
             self.play(Write(inv), run_time=2.5)
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), run_time=1)
             self.play(Create(fix), FadeIn(fixl), run_time=1.5)

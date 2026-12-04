@@ -240,7 +240,7 @@ class T4C02Potentials(Chapter):
             cells += [VGroup(Tex(n, font_size=30), Tex(f"({g})", font_size=22, color=GREY_B)).arrange(DOWN, buff=0.08),
                       MathTex(d, font_size=34, color=YELLOW), MathTex(df, font_size=32)]
         tab = VGroup(*cells).arrange_in_grid(rows=4, cols=3, buff=(0.5, 0.45), col_alignments="lll")
-        tab.scale_to_fit_width(min(tab.width, 13.2)).to_edge(UP, buff=0.5)
+        tab.scale_to_fit_width(min(tab.width, 13.2)).move_to(UP * 1.0)
         mins = VGroup(
             Tex(r"heat bath ($T$, $V$, $N$ fixed): $F$ is minimal", font_size=32),
             Tex(r"heat and pressure bath ($T$, $P$, $N$): $G$ is minimal", font_size=32),
@@ -265,16 +265,15 @@ class T4C02Potentials(Chapter):
         m1 = MathTex(r"\frac{\partial^2F}{\partial V\,\partial T}=\frac{\partial^2F}{\partial T\,\partial V}",
                      r"\quad\Rightarrow\quad", r"\Big(\frac{\partial S}{\partial V}\Big)_T=\Big(\frac{\partial P}{\partial T}\Big)_V",
                      font_size=44)
-        m1b = SurroundingRectangle(m1[2], color=YELLOW, buff=0.12, corner_radius=0.08)
-        lab1 = Tex("not measurable", font_size=28, color=RED_B)
-        lab2 = Tex("equation of state", font_size=28, color=GREEN_B)
+        lab1 = Tex("not measurable", font_size=26, color=RED_B)
+        lab2 = Tex("equation of state", font_size=26, color=GREEN_B)
         hz = MathTex(r"\Big(\frac{\partial E}{\partial V}\Big)_T=T\Big(\frac{\partial P}{\partial T}\Big)_V-P",
                      font_size=44, color=TEAL_B)
         hzl = Tex("Helmholtz equation", font_size=28, color=GREY_B)
         ex = MathTex(r"\text{ideal gas: }0,\qquad\text{van der Waals: }\ \frac{aN^2}{V^2}", font_size=38)
         col = VGroup(m0, m1, hz, ex).arrange(DOWN, buff=0.7).shift(UP * 0.2)
-        lab1.next_to(m1[2], DOWN, buff=0.25).shift(LEFT * 1.0)
-        lab2.next_to(m1[2], DOWN, buff=0.25).shift(RIGHT * 1.2)
+        m1b = SurroundingRectangle(m1[2], color=YELLOW, buff=0.12, corner_radius=0.08)
+        VGroup(lab1, lab2).arrange(RIGHT, buff=0.5).next_to(m1b, DOWN, buff=0.1)
         hzl.next_to(hz, RIGHT, buff=0.4)
         if hzl.get_right()[0] > 7.0:
             hzl.next_to(hz, DOWN, buff=0.15)
@@ -302,10 +301,10 @@ class T4C02Potentials(Chapter):
             MathTex(r"\text{ideal gas: }C_P-C_V=NR", font_size=32, color=GREY_B),
             MathTex(r"C_V\ge0,\qquad \kappa_T\ge0", font_size=42, color=TEAL_B),
         ).arrange(DOWN, buff=0.42).move_to([-2.6, 0, 0])
-        axV = Axes(x_range=[0, 4, 1], y_range=[-1.6, 1.4, 1], x_length=3.6, y_length=2.4,
-                   axis_config={"include_ticks": False}).move_to([4.6, 1.7, 0])
-        axT = Axes(x_range=[0, 3, 1], y_range=[-3.5, 1, 1], x_length=3.6, y_length=2.4,
-                   axis_config={"include_ticks": False}).move_to([4.6, -1.9, 0])
+        axV = Axes(x_range=[0, 4, 1], y_range=[-1.6, 1.4, 1], x_length=3.6, y_length=2.1,
+                   axis_config={"include_ticks": False}).move_to([4.6, 2.0, 0])
+        axT = Axes(x_range=[0, 3, 1], y_range=[-3.5, 1, 1], x_length=3.6, y_length=2.1,
+                   axis_config={"include_ticks": False}).move_to([4.6, -1.45, 0])
         fV = axV.plot(lambda v: -np.log(v), x_range=[0.25, 4], color=YELLOW, stroke_width=3.5)
         fT = axT.plot(lambda t: 0.5 - t ** 2 / 2, x_range=[0, 2.8], color=YELLOW, stroke_width=3.5)
         lV = VGroup(MathTex("V", font_size=28).next_to(axV.x_axis, RIGHT, buff=0.08),
@@ -404,7 +403,7 @@ class T4C03Engines(Chapter):
         qout = Polygon(ts.c2p(sA, 0), ts.c2p(sB, 0), ts.c2p(sB, T2), ts.c2p(sA, T2), stroke_width=0,
                        fill_color=COLD, fill_opacity=0.45)
         qinl = MathTex(r"Q_{\text{in}}=T_1\Delta S", font_size=30, color=HOT).next_to(ts.c2p((sA + sB) / 2, T1), UP, buff=0.12)
-        qoutl = MathTex(r"|Q_{\text{out}}|=T_2\Delta S", font_size=30, color=COLD).move_to(ts.c2p((sA + sB) / 2, T2 / 2))
+        qoutl = MathTex(r"|Q_{\text{out}}|", font_size=32, color=WHITE).move_to(ts.c2p((sA + sB) / 2, T2 / 2))
         with self.say("In the P V plane, the enclosed area is the work per cycle. In the T S plane the cycle is a "
                       "rectangle. Reversible heat is T d S, so the area under the top edge is the heat taken in, "
                       "and the area under the bottom edge is the heat given off."):
@@ -558,12 +557,12 @@ class T4C04Phases(Chapter):
                     font_size=46, color=YELLOW),
             MathTex(r"\text{ice}\to\text{water: }\Delta v<0\ \Rightarrow\ \frac{\mathrm dP}{\mathrm dT}\approx-135\ \frac{\text{bar}}{\text{K}}",
                     font_size=32, color=BLUE_B),
-        ).arrange(DOWN, buff=0.45).move_to([3.3, 0.2, 0])
+        ).arrange(DOWN, buff=0.6).move_to([3.3, 0.2, 0])
         for m in cc:
             if m.width > 6.6:
                 m.scale_to_fit_width(6.6)
         ccb = SurroundingRectangle(cc[2], color=YELLOW, buff=0.12, corner_radius=0.08)
-        ccl = Tex("Clausius--Clapeyron", font_size=28, color=GREY_B).next_to(ccb, UP, buff=0.1).align_to(ccb, RIGHT)
+        ccl = Tex("Clausius--Clapeyron", font_size=26, color=GREY_B).next_to(ccb, DOWN, buff=0.06).align_to(ccb, RIGHT)
         with self.say("Along the coexistence line both chemical potentials must change by the same amount. Minus "
                       "s one d T plus v one d P equals the same with index two, so the slope of the line is "
                       "delta s over delta v: the Clausius-Clapeyron equation, d P by d T equals l over T delta "
@@ -603,7 +602,7 @@ class T4C04Phases(Chapter):
         t9, Pst, v1, v2, v3 = 0.9, 0.646998, 0.603402, 1.090527, 2.348842
         sp1, sp2 = 0.71869, 1.52840
         bad = vx.plot(lambda v: P(v, t9), x_range=[sp1, sp2, 0.005], color=RED, stroke_width=6)
-        badl = MathTex(r"\frac{\partial P}{\partial V}>0", font_size=32, color=RED).next_to(vx.c2p(1.2, P(1.2, t9)), UP, buff=0.35)
+        badl = MathTex(r"\frac{\partial P}{\partial V}>0", font_size=30, color=RED).move_to(vx.c2p(1.35, 0.2))
         line = vx.plot(lambda v: Pst, x_range=[v1, v3], color=YELLOW, stroke_width=3)
         g9 = vx.plot(lambda v: P(v, t9), x_range=[v1, v3, 0.005])
         a1 = vx.get_area(g9, x_range=[v1, v2], bounded_graph=line, color=TEAL_C, opacity=0.5)
@@ -651,10 +650,10 @@ class T4C05Probability(Chapter):
         self.card(5, "Probability and the Gaussian", "Wahrscheinlichkeitsrechnung")
         p = 0.3
         zx = Axes(x_range=[-4, 4, 1], y_range=[0, 0.75, 0.25], x_length=6.2, y_length=3.6,
-                  axis_config={"include_ticks": False}).move_to([-3.4, -1.6, 0])
-        fx = Axes(x_range=[0, 1, 0.5], y_range=[0, 1.1, 0.5], x_length=5.6, y_length=3.6,
+                  axis_config={"include_ticks": False}).move_to([-3.4, -1.2, 0])
+        fx = Axes(x_range=[0, 1, 0.5], y_range=[0, 1.1, 0.5], x_length=5.0, y_length=3.6,
                   axis_config={"include_ticks": False},
-                  x_axis_config={"include_ticks": True, "numbers_to_include": [0, 0.5, 1], "font_size": 24}).move_to([3.6, -1.6, 0])
+                  x_axis_config={"include_ticks": True, "numbers_to_include": [0, 0.5, 1], "font_size": 24}).move_to([3.4, -1.2, 0])
         zl = VGroup(MathTex(r"\frac{m-np}{\sqrt{npq}}", font_size=28).next_to(zx.x_axis, DOWN, buff=0.15),
                     MathTex(r"m/n", font_size=30).next_to(fx.x_axis, RIGHT, buff=0.1))
         gauss = zx.plot(lambda z: np.exp(-z * z / 2) / np.sqrt(2 * np.pi), color=YELLOW, stroke_width=3)
@@ -680,7 +679,7 @@ class T4C05Probability(Chapter):
 
         ns = [5, 10, 20, 50, 100, 300]
         zg, fg = bars(ns[0])
-        nl = MathTex(r"n=5", font_size=36).move_to([0.1, 0.4, 0])
+        nl = MathTex(r"n=5", font_size=36).move_to([0.1, 1.2, 0])
         top = VGroup(
             MathTex(r"f_n(m)=\binom nm p^m q^{n-m}", font_size=40),
             MathTex(r"\langle m\rangle=np,\quad \sigma^2=npq,\quad \frac{\sigma}{\langle m\rangle}\propto\frac{1}{\sqrt n}", font_size=38),
@@ -701,7 +700,7 @@ class T4C05Probability(Chapter):
         gl = MathTex(r"\text{Gaussian}", font_size=30, color=YELLOW).next_to(zx.c2p(1.6, 0.3), UR, buff=0.05)
         st = VGroup(MathTex(r"n!\approx n^ne^{-n}\sqrt{2\pi n}", font_size=36),
                     MathTex(r"n=10^{23}:\ \ \frac{\sigma}{\langle m\rangle}\approx3\times10^{-12}", font_size=36, color=YELLOW)
-                    ).arrange(DOWN, buff=0.3).move_to([0.1, 1.3, 0])
+                    ).arrange(DOWN, buff=0.3).move_to([0.1, 1.75, 0])
         with self.say("For large n the binomial turns into a Gaussian, the de Moivre-Laplace theorem, which you "
                       "derive with Stirling's formula: n factorial is about n to the n, e to the minus n, root two "
                       "pi n. For ten to the twenty-three particles, the relative width is three times ten to the "
@@ -740,10 +739,10 @@ class T4C05Probability(Chapter):
             MathTex(r"\kappa^{(j)}(Z_n)\propto n^{1-j/2}", font_size=36),
             MathTex(r"\int e^{-ax^2+bx}\,\mathrm dx=\sqrt{\frac{\pi}{a}}\,e^{b^2/4a}", font_size=36, color=TEAL_B),
             Tex(r"Cauchy: no variance, no CLT", font_size=30, color=RED_B),
-        ).arrange(DOWN, buff=0.5).move_to([4.2, 0.4, 0])
+        ).arrange(DOWN, buff=0.5).move_to([3.9, 0.4, 0])
         for m in clt:
-            if m.width > 5.6:
-                m.scale_to_fit_width(5.6)
+            if m.width > 5.4:
+                m.scale_to_fit_width(5.4)
         src = Tex(r"$X_i$ exponential", font_size=28, color=GREY_B).next_to(cx, UP, buff=0.15).align_to(cx, LEFT)
         with self.say("This is not special to coin flips. The central limit theorem says that the sum of many "
                       "independent variables with finite variance is Gaussian, whatever their own distribution. "
