@@ -750,7 +750,7 @@ class M3Ch03Convergence(ChapterVideo):
         xl = MathTex("x", font_size=30).next_to(ax.x_axis, RIGHT, buff=0.1)
         maj = ax.plot(lambda x: x * x * np.exp(-t0 * x * x), x_range=[-4, 4, 0.01], color=UPC, stroke_width=3)
         majd = DashedVMobject(maj, num_dashes=50)
-        majl = MathTex(r"g=x^2e^{-t_0x^2}", font_size=30, color=UPC).move_to(ax.c2p(2.9, 0.78))
+        majl = MathTex(r"g=x^2e^{-t_0x^2}", font_size=30, color=UPC).move_to(ax.c2p(3.25, 0.8))
         tT = ValueTracker(t0)
         cur = always_redraw(lambda: ax.plot(lambda x: x * x * np.exp(-tT.get_value() * x * x), x_range=[-4, 4, 0.01],
                                             color=FC, stroke_width=4))

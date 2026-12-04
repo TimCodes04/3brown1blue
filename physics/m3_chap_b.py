@@ -504,7 +504,7 @@ class M3Ch08Residues(ChapterVideo):
         xc3 = 1 / np.log(5.5)
         panels = []
         for k, cx in enumerate((-4.7, 0.0, 4.7)):
-            a = ax_plain([-1, 1, 1], [0, 6, 1], 3.6, 3.0).move_to([cx, -1.3, 0])
+            a = ax_plain([-1, 1, 1], [0, 6, 1], 3.6, 3.0, tips=False).move_to([cx, -1.3, 0])
             a.add(MathTex("0", font_size=24).next_to(a.c2p(0, 0), DOWN, buff=0.1))
             panels.append(a)
         g1 = panels[0].plot(f1, x_range=[-1, 1, 0.01], color=GREEN, stroke_width=4)
@@ -522,8 +522,8 @@ class M3Ch08Residues(ChapterVideo):
         for h, t, a in zip(heads, types, panels):
             h.next_to(a, UP, buff=0.2)
             t.next_to(a, DOWN, buff=0.35)
-        top = Tex(r"$f$ holomorphic on a punctured disc around $s$; $\ |f(x)|$ along the real axis near $s=0$",
-                  font_size=30, color=GREY_B).to_edge(UP, buff=0.35)
+        top = Tex(r"$|f(x)|$ along the real axis, near the singularity $s=0$", font_size=30,
+                  color=GREY_B).to_edge(UP, buff=0.35)
         crit = MathTex(r"\text{pole of order }k:\ f(z)=\frac{g(z)}{(z-s)^k},\ g(s)\ne0", font_size=32
                        ).next_to(top, DOWN, buff=0.25)
         with self.say("Let f be holomorphic on a punctured disc around s. The singularity is removable, hebbar, if f "
@@ -648,7 +648,7 @@ class M3Ch08Residues(ChapterVideo):
         self.clear_all()
 
         self.outro([
-            (r"removable / pole / essential: no / finitely many / infinitely many negative powers",
+            (r"principal part: none / finite / infinite $\Rightarrow$ removable / pole / essential",
              "Classify a singularity by the principal part of its Laurent series on the punctured disc."),
             (r"$\operatorname{Res}_sf=a_{-1}$: $\ \lim(z-s)f$, $\ g(s)/h'(s)$, or the order-$k$ formula",
              "Compute residues with the cheapest formula: the limit, g over h prime, or the derivative formula."),
@@ -839,7 +839,7 @@ class M3Ch09RealIntegrals(ChapterVideo):
         self.outro([
             (r"full period: $z=e^{i\varphi}$, residues inside $|z|=1$",
              "Over a full period, substitute z equals e to the i phi, and sum the residues inside the unit circle."),
-            (r"over $\mathbb R$: close with a semicircle, \emph{write the arc estimate}, $2\pi i\sum_{\mathbb H^+}\operatorname{Res}$",
+            (r"over $\mathbb R$: semicircle, \emph{written arc estimate}, $2\pi i\sum_{\mathbb H^+}\operatorname{Res}$",
              "Over the real line, close with a semicircle, write down the arc estimate, and sum the residues above."),
             (r"$e^{i\omega x}$: close where $e^{-\omega y}$ decays; a simple real pole counts half",
              "With e to the i omega x, close where it decays. A simple pole on the axis counts half."),
