@@ -38,5 +38,20 @@
   "chapter": "c08",
   "title": "Scattering",
   "seconds": 175
+ },
+ {
+  "chapter": "c09",
+  "title": "Geometric optics",
+  "seconds": 209
+ },
+ {
+  "chapter": "c10",
+  "title": "Aberrations",
+  "seconds": 206
+ },
+ {
+  "chapter": "c11",
+  "title": "Optical instruments",
+  "seconds": 207
  }
 ]

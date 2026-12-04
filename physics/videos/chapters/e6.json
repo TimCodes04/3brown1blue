@@ -23,5 +23,15 @@
   "chapter": "c06",
   "title": "Lattice dynamics",
   "seconds": 193
+ },
+ {
+  "chapter": "c07",
+  "title": "Anharmonic lattice properties",
+  "seconds": 198
+ },
+ {
+  "chapter": "c08",
+  "title": "Electrons in solids",
+  "seconds": 184
  }
 ]

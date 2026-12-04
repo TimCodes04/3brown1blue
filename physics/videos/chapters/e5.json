@@ -13,5 +13,20 @@
   "chapter": "c03",
   "title": "Stability of nuclei",
   "seconds": 200
+ },
+ {
+  "chapter": "c04",
+  "title": "Scattering",
+  "seconds": 198
+ },
+ {
+  "chapter": "c05",
+  "title": "Geometric shape of nuclei",
+  "seconds": 188
+ },
+ {
+  "chapter": "c06",
+  "title": "Elastic scattering off nucleons",
+  "seconds": 180
  }
 ]
