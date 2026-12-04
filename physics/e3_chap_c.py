@@ -74,8 +74,6 @@ class E3Ch11Instruments(ChapterVideo):
              "over f eyepiece."),
             (r"glasses: virtual image at the far point or near point, $\frac1f=\frac1g+\frac1{b'}$, $b'<0$",
              "Glasses put a virtual image where the eye sees sharply."),
-            (r"resolution $1.22\,\lambda/D$, light $\propto D^2$",
-             "And diffraction, not magnification, sets the finest detail."),
         ])
 
     # -------------------------------------------------------------- eye + glasses
@@ -143,9 +141,9 @@ class E3Ch11Instruments(ChapterVideo):
                      Tex(r"near point $1.25$ m: \ $\frac{1}{0.25\,\mathrm m}-\frac{1}{1.25\,\mathrm m}=+3.2$ dpt",
                          font_size=30)).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_corner(UL, buff=0.45)
         with self.say("The fix is always the same: the glasses form a virtual intermediate image where the eye sees "
-                      "sharply. Far point at two metres: g is infinity, b is minus two metres, so the lens has minus "
-                      "zero point five dioptres, diverging. A long-sighted eye with its near point at one hundred "
-                      "twenty-five centimetres reads at twenty-five with plus three point two dioptres."):
+                      "sharply. Far point at two metres: g is infinity, b is minus two metres, so minus zero point five "
+                      "dioptres, diverging. A near point at one hundred twenty-five centimetres needs plus three point "
+                      "two dioptres to read at twenty-five."):
             self.play(FadeOut(normal), FadeOut(myl), Create(dl), run_time=1)
             self.play(Create(rays), run_time=1.5)
             self.play(Create(back), FadeIn(sfd), FadeIn(sfl), run_time=1)
@@ -201,10 +199,9 @@ class E3Ch11Instruments(ChapterVideo):
         fl = MathTex("f", font_size=34).next_to(fb, DOWN, buff=0.1)
         eq1 = MathTex(r"\epsilon_I=\frac{G}{f}\quad\Rightarrow\quad V=\frac{s_0}{f}", font_size=42).next_to(eq0, DOWN, buff=0.35, aligned_edge=LEFT)
         note = Tex(r"image at $\infty$: $|V_T|\to\infty$, but $V$ is finite", font_size=30, color=GREY_B).to_corner(UR, buff=0.5)
-        with self.say("A magnifier lets the relaxed eye view the object from its focal length. Put the object in the "
-                      "focal plane: the rays leave parallel, at the angle G over f. So V equals s zero over f; a lens "
-                      "of five centimetres magnifies five times. The transverse magnification is infinite here, "
-                      "since the image is at infinity. V is not V T."):
+        with self.say("A magnifier lets the relaxed eye view the object from its focal length. With the object in the "
+                      "focal plane the rays leave parallel, at the angle G over f, so V equals s zero over f: five "
+                      "centimetres magnify five times. The transverse magnification is infinite here. V is not V T."):
             self.play(FadeOut(s0b), FadeOut(s0l), FadeIn(ghost), Create(lens), run_time=1)
             self.play(xo.animate.set_value(0.0), run_time=1.5)
             for m in (ray0, a0):
@@ -337,10 +334,9 @@ class E3Ch11Instruments(ChapterVideo):
                       Tex(r"$900/20=45$; \ $D=10$ cm: $1.22\cdot550$ nm$/0.1$ m $=6.7\ \mu$rad $\approx1.4''$",
                           font_size=30, color=GREY_A)
                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_corner(DL, buff=0.3)
-        with self.say("A Galilean telescope uses a diverging eyepiece: upright image, shorter tube. And why big "
-                      "objectives? They collect light in proportion to D squared, and they resolve angles down to "
-                      "one point two two lambda over D. Nine hundred over twenty millimetres magnifies forty-five "
-                      "times; a ten centimetre objective resolves about one point four arc seconds."):
+        with self.say("A Galilean telescope uses a diverging eyepiece: upright image, shorter tube. Big objectives "
+                      "collect light as D squared and resolve angles down to one point two two lambda over D. Nine "
+                      "hundred over twenty millimetres magnifies forty-five times."):
             self.play(FadeOut(br), run_time=0.5)
             for m in more:
                 self.play(FadeIn(m, shift=UP * 0.2), run_time=1)
@@ -854,4 +850,480 @@ class E3Ch13Gratings(ChapterVideo):
             self.play(Write(eq), FadeIn(just), run_time=1.5)
             self.play(Nt.animate.set_value(25), FadeOut(just), run_time=self.t_left(0.45), rate_func=linear)
             self.play(FadeIn(na), run_time=1)
+        self.clear_all()
+
+
+# ========================================================================== c14
+class E3Ch14Layers(ChapterVideo):
+    COURSE = "e3"
+    CHAPTER = "c14"
+    TITLE = "Interference in layer systems"
+
+    def construct(self):
+        self.intro("Interferenz an Schichtsystemen",
+                   "Waves reflected at stacked surfaces interfere. That one idea explains Bragg reflection, soap-film "
+                   "colours, anti-reflection coatings and the Fabry-Perot interferometer.")
+        self.bragg()
+        self.thin_film()
+        self.ar_coating()
+        self.fabry_perot()
+        self.outro([
+            (r"path difference $2n_fd\cos\theta_f$, \ $+\lambda/2$ per reflection at a denser medium",
+             "Path difference two n f d cosine theta f, plus half a wavelength per reflection at a denser medium."),
+            (r"Bragg: $2d\sin\varphi=n\lambda$, $\varphi$ from the planes",
+             "Bragg: the angle is measured from the planes."),
+            (r"AR coating: $d=\frac{\lambda}{4n_f}$, \ $n_f=\sqrt{n_1n_2}$",
+             "Anti-reflection: a quarter wave, with n f the root of n one n two."),
+            (r"Fabry--P\'erot: $\Delta\nu_\mathrm{FSR}=\frac{c}{2n_fd}$, \ $\tilde F=\frac{\pi\sqrt R}{1-R}$, "
+             r"\ $F=\frac{4R}{(1-R)^2}$",
+             "Fabry-Perot: free spectral range c over two n d, and the finesse, pi root R over one minus R."),
+        ])
+
+    # -------------------------------------------------------------- Bragg
+    def bragg(self):
+        d = 1.0
+        rows = VGroup()
+        for i in range(4):
+            y = -0.2 - i * d
+            rows.add(VGroup(*[Dot([x, y, 0], radius=0.07, color=GREY_B) for x in np.arange(-6.4, -0.5, 0.5)]))
+            rows.add(Line([-6.6, y, 0], [-0.4, y, 0], color=GREY_D, stroke_width=1.5))
+        ph = ValueTracker(np.radians(30))
+        P1 = np.array([-3.5, -0.2, 0])
+        P2 = P1 + DOWN * d
+
+        def rays():
+            a = ph.get_value()
+            u = np.array([np.cos(a), -np.sin(a), 0])
+            v = np.array([np.cos(a), np.sin(a), 0])
+            Fi = P2 + np.dot(P1 - P2, u) * u
+            Fo = P2 + np.dot(P1 - P2, v) * v
+            g = VGroup(poly(P1 - 3.0 * u, P1, P1 + 3.0 * v), poly(P2 - 4.0 * u, P2, P2 + 4.0 * v, color=RAY, opacity=0.8),
+                       Line(Fi, P2, color=ORANGE, stroke_width=7), Line(P2, Fo, color=ORANGE, stroke_width=7),
+                       DashedLine(P1, Fi, color=GREY_B, stroke_width=1.5), DashedLine(P1, Fo, color=GREY_B, stroke_width=1.5),
+                       angle_arc(P1, PI - a, PI, r=0.9, color=TEAL_C))
+            return g
+        R = always_redraw(rays)
+        phl = always_redraw(lambda: MathTex(r"\varphi", font_size=32, color=TEAL_C).move_to(
+            P1 + 1.2 * np.array([-np.cos(ph.get_value() / 2), np.sin(ph.get_value() / 2), 0])))
+        dbr = BraceBetweenPoints(P1 + RIGHT * 2.3, P2 + RIGHT * 2.3, RIGHT, buff=0.05)
+        dl = MathTex("d", font_size=32).next_to(dbr, RIGHT, buff=0.08)
+        eq = MathTex(r"2d\sin\varphi=n\lambda", font_size=50, color=YELLOW).move_to([3.6, 1.2, 0])
+        sub = Tex(r"extra path $2d\sin\varphi$ (orange)", font_size=30, color=ORANGE).next_to(eq, DOWN, buff=0.3)
+        ex = Tex(r"Cu K$\alpha$ ($154$ pm) on NaCl ($d=282$ pm):", font_size=28).next_to(sub, DOWN, buff=0.45)
+        ex2 = MathTex(r"\varphi=15.8^\circ,\ 33.1^\circ,\ 55.0^\circ", font_size=32).next_to(ex, DOWN, buff=0.15)
+        with self.say("Start with many parallel planes: the lattice planes of a crystal. An X-ray reflected from the "
+                      "next plane down travels an extra two d sine phi, with phi measured from the planes, not from the "
+                      "normal. The reflections add up when that is a whole number of wavelengths: the Bragg condition. "
+                      "Copper K alpha on rock salt reflects first at fifteen point eight degrees."):
+            self.play(LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.15), run_time=1.2)
+            self.add(R, phl)
+            self.play(FadeIn(R), FadeIn(phl), FadeIn(dbr), FadeIn(dl), run_time=1.2)
+            self.play(Write(eq), FadeIn(sub), run_time=1.5)
+            self.play(ph.animate.set_value(np.radians(45)), run_time=self.t_left(0.35))
+            self.play(ph.animate.set_value(np.radians(22)), FadeIn(ex), FadeIn(ex2), run_time=self.t_left())
+        self.clear_all()
+
+    # -------------------------------------------------------------- thin film
+    def thin_film(self):
+        film = Rectangle(width=5.6, height=1.0, fill_color=TEAL_E, fill_opacity=0.5, stroke_width=1).move_to([-3.5, -0.9, 0])
+        n1 = MathTex("n_1", font_size=30).move_to([-6.0, 0.2, 0])
+        nf = MathTex("n_f,\\ d", font_size=30).move_to([-5.7, -0.9, 0])
+        n2 = MathTex("n_2", font_size=30).move_to([-6.0, -2.0, 0])
+        th = np.radians(35)
+        tf = np.arcsin(np.sin(th) / 1.33)
+        A = np.array([-3.9, -0.4, 0])
+        Bp = A + np.array([np.tan(tf), -1.0, 0])
+        C = Bp + np.array([np.tan(tf), 1.0, 0])
+        inc = Line(A + 2.4 * np.array([-np.sin(th), np.cos(th), 0]), A, color=RAY, stroke_width=4)
+        r1 = Arrow(A, A + 2.4 * np.array([np.sin(th), np.cos(th), 0]), buff=0, color=RAY, stroke_width=4)
+        inside = VMobject().set_points_as_corners([A, Bp, C]).set_stroke(ORANGE, 4)
+        r2 = Arrow(C, C + 2.4 * np.array([np.sin(th), np.cos(th), 0]), buff=0, color=ORANGE, stroke_width=4)
+        tfa = angle_arc(A, -PI / 2, -PI / 2 + tf, r=0.55, color=GREY_A)
+        tfl = MathTex(r"\theta_f", font_size=26).move_to(A + np.array([0.28, -0.8, 0]))
+        pd = MathTex(r"L=2n_fd\cos\theta_f", r"\ +\tfrac{\lambda}{2}\ \text{per reflection at a denser medium}",
+                     font_size=36).to_edge(UP, buff=0.35)
+        pd[1].set_color(GREY_B)
+        dt = ValueTracker(300.0)
+        ax = Axes(x_range=[380, 780, 100], y_range=[0, 1.1, 0.5], x_length=5.4, y_length=2.6,
+                  axis_config={"include_ticks": True, "tick_size": 0.05}).move_to([3.7, -0.9, 0])
+        ax.x_axis.add_numbers(x_values=[400, 500, 600, 700], font_size=22)
+        xl = MathTex(r"\lambda\ (\text{nm})", font_size=26).next_to(ax.x_axis, DOWN, buff=0.4).align_to(ax.x_axis, RIGHT)
+        yl = Tex("reflected", font_size=26).next_to(ax.y_axis, UP, buff=0.1)
+        spec = always_redraw(lambda: ax.plot(lambda l: (1 - np.cos(4 * PI * 1.33 * dt.get_value() / l)) / 2,
+                                             x_range=[380, 780, 1], stroke_width=4).set_color_by_gradient(
+            PURPLE, BLUE, TEAL, GREEN, YELLOW, ORANGE, RED))
+        dlab = always_redraw(lambda: MathTex(f"d={dt.get_value():.0f}\\ \\text{{nm}}", font_size=32).next_to(ax, UP, buff=0.25))
+        mk = DashedLine(ax.c2p(532, 0), ax.c2p(532, 1.0), color=WHITE, stroke_width=2)
+        mkl = MathTex(r"532\ \text{nm}", font_size=26).next_to(mk, DOWN, buff=0.45)
+        soap = MathTex(r"2n_fd=\big(m-\tfrac12\big)\lambda\ \Rightarrow\ \lambda=\frac{4\cdot1.33\cdot300\ \text{nm}}{3}=532\ \text{nm}",
+                       font_size=32).to_edge(DOWN, buff=0.35)
+        with self.say("A thin film does the same with two surfaces. The beam reflected at the bottom travels the extra "
+                      "optical path two n f d cosine theta f, with the angle inside the film. Add half a wavelength for "
+                      "every reflection at an optically denser medium, optisch dichter."):
+            self.play(FadeIn(film), FadeIn(n1), FadeIn(nf), FadeIn(n2), run_time=1)
+            self.play(Create(inc), run_time=0.8)
+            self.play(GrowArrow(r1), Create(inside), FadeIn(tfa), FadeIn(tfl), run_time=1.2)
+            self.play(GrowArrow(r2), run_time=0.8)
+            self.play(Write(pd[0]), run_time=1.5)
+            self.play(FadeIn(pd[1]), run_time=1)
+        with self.say("A soap film in air has one such jump. Three hundred nanometres of soapy water, index one point "
+                      "three three, reflects best at five hundred thirty-two nanometres: it looks green. As the film "
+                      "thins, the colours shift."):
+            self.play(Create(ax), FadeIn(xl), FadeIn(yl), run_time=1)
+            self.add(spec, dlab)
+            self.play(Create(mk), FadeIn(mkl), Write(soap), run_time=2)
+            self.play(FadeOut(mk), FadeOut(mkl), dt.animate.set_value(380), run_time=self.t_left(0.4))
+            self.play(dt.animate.set_value(150), run_time=self.t_left())
+        self.clear_all()
+
+    # -------------------------------------------------------------- anti-reflection coating
+    def ar_coating(self):
+        def Rcoat(lam, nf, d, n1=1.0, n2=1.5):
+            r1 = (n1 - nf) / (n1 + nf)
+            r2 = (nf - n2) / (nf + n2)
+            e = np.exp(-1j * 4 * PI * nf * d / lam)
+            return abs((r1 + r2 * e) / (1 + r1 * r2 * e)) ** 2
+        t = ValueTracker(0.0)
+        axw = Axes(x_range=[0, 4 * PI, PI], y_range=[-1.2, 1.2, 1], x_length=5.0, y_length=1.8,
+                   axis_config={"include_ticks": False, "stroke_opacity": 0.4}).move_to([-3.8, 0.9, 0])
+        w1 = always_redraw(lambda: axw.plot(lambda x: np.sin(x - t.get_value()), color=RAY, stroke_width=3))
+        w2 = always_redraw(lambda: axw.plot(lambda x: -np.sin(x - t.get_value()), color=ORANGE, stroke_width=3))
+        ws = always_redraw(lambda: axw.plot(lambda x: 0 * x, color=WHITE, stroke_width=5))
+        wl = VGroup(Tex("top reflection", font_size=26, color=RAY), Tex(r"bottom, $\lambda/2$ later", font_size=26, color=ORANGE),
+                    Tex("sum", font_size=26)).arrange(RIGHT, buff=0.4).next_to(axw, DOWN, buff=0.15)
+        eq = MathTex(r"d=\frac{\lambda}{4n_f},\qquad n_f=\sqrt{n_1n_2}", font_size=46, color=YELLOW).move_to([3.4, 2.2, 0])
+        sub = Tex(r"glass: $\sqrt{1.5}=1.22$", font_size=30).next_to(eq, DOWN, buff=0.25)
+        ax = Axes(x_range=[400, 800, 100], y_range=[0, 0.05, 0.01], x_length=6.0, y_length=2.6,
+                  axis_config={"include_ticks": True, "tick_size": 0.05}).move_to([2.7, -1.9, 0])
+        ax.x_axis.add_numbers(x_values=[400, 500, 600, 700, 800], font_size=22)
+        ax.y_axis.add_numbers(x_values=[0.01, 0.02, 0.03, 0.04], font_size=20,
+                              num_decimal_places=2)
+        xl = MathTex(r"\lambda\ (\text{nm})", font_size=26).next_to(ax.x_axis, DOWN, buff=0.4).align_to(ax.x_axis, RIGHT)
+        yl = MathTex("R", font_size=28).next_to(ax.y_axis, UP, buff=0.1)
+        bare = ax.plot(lambda l: 0.04, x_range=[400, 800, 5], color=GREY_B, stroke_width=3)
+        mg = ax.plot(lambda l: Rcoat(l, 1.38, 550 / (4 * 1.38)), x_range=[400, 800, 2], color=TEAL_C, stroke_width=3)
+        idl = ax.plot(lambda l: Rcoat(l, np.sqrt(1.5), 550 / (4 * np.sqrt(1.5))), x_range=[400, 800, 2], color=YELLOW, stroke_width=3)
+        labs = VGroup(Tex(r"bare glass $4\%$", font_size=26, color=GREY_B),
+                      Tex(r"MgF$_2$, $\lambda/4$ at 550 nm: $1.4\%$", font_size=26, color=TEAL_C),
+                      Tex(r"$n_f=1.22$: zero at 550 nm", font_size=26, color=YELLOW)).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+        labs.move_to([-3.9, -2.2, 0])
+        with self.say("Now use it on purpose. A coating a quarter wavelength thick sends the second reflection back half "
+                      "a wavelength later, and both reflections have the same phase jump, so they cancel. They cancel "
+                      "completely if the amplitudes match: n f equal to the square root of n one n two, one point two "
+                      "two for glass. Magnesium fluoride, one point three eight, still cuts four percent to one point "
+                      "four."):
+            self.play(Create(axw), FadeIn(wl), run_time=1)
+            self.add(w1, w2, ws)
+            self.play(t.animate.set_value(TAU), run_time=2.5, rate_func=linear)
+            self.play(Write(eq), t.animate.set_value(2 * TAU), run_time=2, rate_func=linear)
+            self.play(FadeIn(sub), t.animate.set_value(2.5 * TAU), run_time=1.2, rate_func=linear)
+            self.play(Create(ax), FadeIn(xl), FadeIn(yl), Create(bare), FadeIn(labs[0]), t.animate.set_value(3 * TAU),
+                      run_time=1.2, rate_func=linear)
+            self.play(Create(idl), FadeIn(labs[2]), run_time=1.2)
+            self.play(Create(mg), FadeIn(labs[1]), t.animate.set_value(3 * TAU + self.t_left()), run_time=self.t_left(),
+                      rate_func=linear)
+        self.clear_all()
+
+    # -------------------------------------------------------------- Fabry-Perot
+    def fabry_perot(self):
+        xa, xb = -5.6, -3.4
+        m1 = Rectangle(width=0.14, height=4.0, fill_color=GREY_A, fill_opacity=1, stroke_width=0).move_to([xa, -0.6, 0])
+        m2 = m1.copy().move_to([xb, -0.6, 0])
+        y = 1.0
+        dy = 0.42
+        pts = [np.array([-6.9, y + dy * 1.3 / (xb - xa), 0]), np.array([xa, y, 0])]
+        outs = VGroup()
+        side = 1
+        amp = 1.0
+        for k in range(7):
+            y -= dy
+            x = xb if side == 1 else xa
+            pts.append(np.array([x, y, 0]))
+            if side == 1:
+                outs.add(Arrow([xb, y, 0], [xb + 2.0, y - dy * 2.0 / (xb - xa), 0], buff=0, color=RAY,
+                               stroke_width=4, max_tip_length_to_length_ratio=0.12).set_opacity(amp))
+                amp *= 0.62
+            side *= -1
+        zig = VMobject().set_points_as_corners(pts).set_stroke(RAY, 2.5, opacity=0.8)
+        Rt = ValueTracker(0.3)
+        ax = Axes(x_range=[0, 4 * PI, PI], y_range=[0, 1.1, 0.5], x_length=6.8, y_length=3.0,
+                  axis_config={"include_ticks": False}).move_to([3.15, -0.9, 0])
+        xl = MathTex(r"\delta", font_size=32).next_to(ax.x_axis, RIGHT, buff=0.1)
+        yl = MathTex(r"I_t/I_0", font_size=30).next_to(ax.y_axis, UP, buff=0.1)
+        Fc = lambda R: 4 * R / (1 - R) ** 2
+        air = always_redraw(lambda: ax.plot(lambda dd: 1 / (1 + Fc(Rt.get_value()) * np.sin(dd / 2) ** 2),
+                                            x_range=[0, 4 * PI, 0.004], color=YELLOW, stroke_width=3))
+        Rl = always_redraw(lambda: MathTex(f"R={Rt.get_value():.2f}", font_size=34).move_to([5.6, 1.3, 0]))
+        airy_eq = MathTex(r"\frac{I_t}{I_0}=\frac{1}{1+F\sin^2(\delta/2)},\quad F=\frac{4R}{(1-R)^2},\quad",
+                          r"\delta=\frac{4\pi n_fd}{\lambda}\cos\theta", font_size=36).to_edge(UP, buff=0.35)
+        geo = Tex("partial waves add:\\\\geometric series", font_size=26, color=GREY_B).move_to([-4.5, -3.1, 0])
+        res = MathTex(r"d=m\frac{\lambda}{2n_f}:\ I_t=I_0", font_size=30).move_to([1.2, 1.3, 0])
+        with self.say("Now make both surfaces highly reflective: a Fabry-Perot. Light bounces back and forth, and all "
+                      "the transmitted partial waves add, a geometric series. The result is the Airy function: one over "
+                      "one plus F sine squared of delta over two, with the round-trip phase delta and F equal to four R "
+                      "over one minus R squared. On resonance everything is transmitted, for any R."):
+            self.play(FadeIn(m1), FadeIn(m2), run_time=0.8)
+            self.play(Create(zig), run_time=1.5)
+            self.play(LaggedStart(*[GrowArrow(a) for a in outs], lag_ratio=0.3), FadeIn(geo), run_time=1.5)
+            self.play(Write(airy_eq), run_time=2.5)
+            self.play(Create(ax), FadeIn(xl), FadeIn(yl), run_time=0.8)
+            self.add(air, Rl)
+            self.play(Rt.animate.set_value(0.95), run_time=self.t_left(0.6))
+            self.play(FadeIn(res), run_time=0.8)
+        b = BraceBetweenPoints(ax.c2p(0, 1.05), ax.c2p(2 * PI, 1.05), UP, buff=0.05)
+        bt = Tex("FSR", font_size=28).next_to(b, UP, buff=0.05)
+        fsr = MathTex(r"\Delta\nu_\text{FSR}=\frac{c}{2n_fd},\qquad \tilde F=\frac{\Delta\nu_\text{FSR}}{\Delta\nu_\text{FWHM}}"
+                      r"=\frac{\pi\sqrt R}{1-R}\ \ (\neq F)", font_size=36).to_edge(DOWN, buff=0.75)
+        ex = Tex(r"$d=5$ mm, $R=0.95$: \ FSR $30$ GHz, \ $\tilde F=61$, \ width $0.49$ GHz, \ inside $1/(1-R)=20\times$",
+                 font_size=28, color=GREY_A).to_edge(DOWN, buff=0.2)
+        with self.say("The peaks repeat every free spectral range, c over two n d, and their width is that divided by the "
+                      "finesse, pi root R over one minus R. Don't confuse the finesse with F. Five millimetres of air "
+                      "with ninety-five percent mirrors: thirty gigahertz, finesse sixty-one, half a gigahertz wide, "
+                      "and twenty times the input power circulating inside."):
+            self.play(FadeOut(res), FadeIn(b), FadeIn(bt), Write(fsr), run_time=3)
+            self.wait(self.t_left(0.35))
+            self.play(FadeIn(ex), run_time=1.2)
+        self.clear_all()
+
+
+# ========================================================================== c15
+def clip_line(khat, p, box):
+    """Segment of the line {r: khat.r = p} inside box = (x0, x1, y0, y1), or None."""
+    x0, x1, y0, y1 = box
+    kx, ky = khat
+    # r(s) = p*khat + s*(-ky, kx)
+    lo, hi = -1e9, 1e9
+    for c, dcoef, a, b in ((p * kx, -ky, x0, x1), (p * ky, kx, y0, y1)):
+        if abs(dcoef) < 1e-9:
+            if not (a <= c <= b):
+                return None
+            continue
+        s1, s2 = (a - c) / dcoef, (b - c) / dcoef
+        lo, hi = max(lo, min(s1, s2)), min(hi, max(s1, s2))
+    if hi - lo < 0.05:
+        return None
+    pt = lambda s: np.array([p * kx - s * ky, p * ky + s * kx, 0])
+    return pt(lo), pt(hi)
+
+
+def fronts(khat, lam, shift, box, color, width=2, opacity=0.75):
+    xs = [box[0], box[1]]
+    ys = [box[2], box[3]]
+    proj = [khat[0] * x + khat[1] * y for x in xs for y in ys]
+    g = VGroup()
+    p = np.floor((min(proj) - shift) / lam) * lam + shift
+    while p <= max(proj):
+        seg = clip_line(khat, p, box)
+        if seg is not None:
+            g.add(Line(*seg, color=color, stroke_width=width, stroke_opacity=opacity))
+        p += lam
+    return g
+
+
+class E3Ch15Holography(ChapterVideo):
+    COURSE = "e3"
+    CHAPTER = "c15"
+    TITLE = "Holography"
+
+    def construct(self):
+        self.intro("Holographie",
+                   "A photograph stores only intensity. A hologram stores the whole wave, amplitude and phase, and "
+                   "gives it back: a truly three-dimensional image.")
+        self.two_waves()
+        self.reconstruct()
+        self.points()
+        self.three_terms()
+        self.outro([
+            (r"record $|E_O+E_R|^2$: the cross terms store the phase $\phi_O$",
+             "The cross terms of the recorded intensity store the object phase."),
+            (r"two plane waves: cosine grating, $\Lambda=\lambda/\sin\theta$; a point: a zone plate",
+             "Two plane waves write a cosine grating; a point writes a zone plate."),
+            (r"lit by $E_R$: reference, object wave $\propto e^{i\phi_O}$, conjugate $\propto e^{-i\phi_O+2i\phi_R}$",
+             "Lit by the reference: the reference, the object wave, and its conjugate."),
+            (r"every piece of the film shows the whole object",
+             "And every piece of the film shows the whole object."),
+        ])
+
+    # -------------------------------------------------------------- two plane waves -> cosine grating
+    def two_waves(self):
+        box = (-6.7, 1.3, -3.0, 2.2)
+        lam = 0.6
+        th = np.radians(30)
+        kR = np.array([1.0, 0.0])
+        kO = np.array([np.cos(th), np.sin(th)])
+        t = ValueTracker(0.0)
+        ref = always_redraw(lambda: fronts(kR, lam, t.get_value() % lam, box, BLUE_C))
+        obj = always_redraw(lambda: fronts(kO, lam, t.get_value() % lam, box, GREEN))
+        xF = 1.45
+        film = Rectangle(width=0.1, height=5.2, fill_color=GREY_C, fill_opacity=1, stroke_width=0).move_to([xF, -0.4, 0])
+        ys = np.linspace(-3.0, 2.2, 161)
+        phi = lambda yy: 2 * PI / lam * (xF * (np.cos(th) - 1) + yy * np.sin(th))
+        strip = VGroup(*[Rectangle(width=0.45, height=ys[1] - ys[0] + 0.004, stroke_width=0, fill_color=WHITE,
+                                   fill_opacity=(1 + np.cos(phi((a + b) / 2))) / 2).move_to([xF + 0.35, (a + b) / 2, 0])
+                         for a, b in zip(ys[:-1], ys[1:])])
+        prof = ParametricFunction(lambda s: np.array([2.15 + 0.9 * (1 + np.cos(phi(s))) / 2, s, 0]), t_range=[-3.0, 2.2, 0.01],
+                                  color=YELLOW, stroke_width=3)
+        profl = MathTex(r"I=2I_0(1+\cos\varphi)", font_size=28, color=YELLOW).move_to([2.6, 2.6, 0])
+        top = Tex(r"film records only $|E|^2$: the phase is lost", font_size=32).move_to([-2.7, 3.5, 0])
+        lr = Tex("reference", font_size=28, color=BLUE_C).move_to([-5.7, -3.35, 0])
+        lo = Tex("object wave", font_size=28, color=GREEN).move_to([-3.6, -3.35, 0])
+        tha = MathTex(r"\theta=30^\circ", font_size=28, color=GREEN).move_to([-1.6, -3.35, 0])
+        eqs = VGroup(MathTex(r"\varphi(x)=\frac{2\pi x\sin\theta}{\lambda}", font_size=32),
+                     MathTex(r"\Lambda=\frac{\lambda}{\sin\theta}", font_size=40, color=YELLOW),
+                     Tex(r"$633$ nm, $30^\circ$:", font_size=28),
+                     Tex(r"$\Lambda=1.27\ \mu$m", font_size=28),
+                     Tex(r"$\approx 790$ lines/mm", font_size=28),
+                     Tex(r"grain must be finer", font_size=26, color=GREY_B)).arrange(DOWN, buff=0.22).move_to([5.3, -0.4, 0])
+        with self.say("A film records only intensity, the square of the field. The phase, which carries the shape of the "
+                      "wavefront, is lost. Holography, Holographie, rescues it with a coherent reference wave. Take "
+                      "the simplest case: two plane waves meeting at the angle theta."):
+            self.play(FadeIn(top), FadeIn(film), run_time=1)
+            self.add(ref)
+            self.play(FadeIn(ref), FadeIn(lr), t.animate.set_value(1.2), run_time=2, rate_func=linear)
+            self.add(obj)
+            self.play(FadeIn(obj), FadeIn(lo), FadeIn(tha), t.animate.set_value(2.4), run_time=2, rate_func=linear)
+            self.play(t.animate.set_value(2.4 + self.t_left() * 0.6), run_time=self.t_left(), rate_func=linear)
+        with self.say("Where crests meet crests the film is exposed: a cosine grating with period lambda over sine theta. "
+                      "At thirty degrees and six hundred thirty-three nanometres that is one point two seven "
+                      "micrometres, nearly eight hundred lines per millimetre, so the film grain must be much finer than "
+                      "in ordinary film."):
+            self.play(FadeIn(strip), Create(prof), FadeIn(profl), t.animate.increment_value(1.5), run_time=2, rate_func=linear)
+            for m in eqs:
+                self.play(FadeIn(m, shift=UP * 0.15), t.animate.increment_value(0.75), run_time=1, rate_func=linear)
+            self.play(t.animate.increment_value(self.t_left() * 0.6), run_time=self.t_left(), rate_func=linear)
+        self.clear_all()
+
+    # -------------------------------------------------------------- the grating diffracts the reference into the object wave
+    def reconstruct(self):
+        xF = -1.5
+        lam = 0.6
+        th = np.radians(30)
+        Lam = lam / np.sin(th)
+        ys = np.linspace(-2.6, 2.6, 161)
+        strip = VGroup(*[Rectangle(width=0.35, height=ys[1] - ys[0] + 0.004, stroke_width=0, fill_color=WHITE,
+                                   fill_opacity=(1 + np.cos(2 * PI * (a + b) / 2 / Lam)) / 2).move_to([xF, (a + b) / 2, 0])
+                         for a, b in zip(ys[:-1], ys[1:])])
+        t = ValueTracker(0.0)
+        ref = always_redraw(lambda: fronts(np.array([1.0, 0.0]), lam, t.get_value() % lam, (-6.8, xF - 0.25, -2.6, 2.6),
+                                           BLUE_C))
+        O = np.array([xF + 0.2, 0, 0])
+        beams = VGroup()
+        for ang, col, lab in [(0, BLUE_C, r"$0$: reference"), (th, GREEN, r"$+1$: the object wave, recreated"),
+                              (-th, GREY_B, r"$-1$")]:
+            d = np.array([np.cos(ang), np.sin(ang), 0])
+            a = Arrow(O, O + 4.6 * d, buff=0, color=col, stroke_width=8, max_tip_length_to_length_ratio=0.06)
+            l = Tex(lab, font_size=28, color=col).next_to(O + 4.6 * d, RIGHT if ang == 0 else (UP if ang > 0 else DOWN), buff=0.15)
+            if ang > 0:
+                l.shift(LEFT * 1.2)
+            beams.add(VGroup(a, l))
+        eq = MathTex(r"\sin\theta_1=\frac{\lambda}{\Lambda}=\sin\theta", font_size=42, color=YELLOW).to_corner(UL, buff=0.4)
+        idea = Tex(r"two coherent fields write a grating\\ that diffracts one into the other", font_size=32).to_edge(DOWN, buff=0.3)
+        box = SurroundingRectangle(idea, color=YELLOW, buff=0.15)
+        with self.say("Develop it and light it with the reference wave alone. The first diffraction order leaves at sine "
+                      "theta one equals lambda over Lambda: exactly the direction of the object wave, although the "
+                      "object is gone. A cosine grating has only the orders zero and plus or minus one. The idea in one "
+                      "sentence: two coherent fields write a grating that diffracts one into the other."):
+            self.play(FadeIn(strip), run_time=0.8)
+            self.add(ref)
+            self.play(FadeIn(ref), t.animate.set_value(1.2), run_time=1.5, rate_func=linear)
+            self.play(GrowArrow(beams[0][0]), FadeIn(beams[0][1]), t.animate.increment_value(1.0), run_time=1.2, rate_func=linear)
+            self.play(GrowArrow(beams[1][0]), FadeIn(beams[1][1]), Write(eq), t.animate.increment_value(1.6), run_time=2,
+                      rate_func=linear)
+            self.play(GrowArrow(beams[2][0]), FadeIn(beams[2][1]), t.animate.increment_value(1.0), run_time=1.2, rate_func=linear)
+            self.play(t.animate.increment_value(self.t_left(0.4) * 0.8), run_time=self.t_left(0.4), rate_func=linear)
+            self.play(FadeIn(idea), Create(box), t.animate.increment_value(self.t_left() * 0.8), run_time=self.t_left(),
+                      rate_func=linear)
+        self.clear_all()
+
+    # -------------------------------------------------------------- point -> zone plate, object -> many zone plates
+    def points(self):
+        npx = 301
+        g = np.linspace(-1.6, 1.6, npx)
+        X, Y = np.meshgrid(g, g)
+        c = 0.36  # sqrt(lambda z0) in drawing units: bright rings at r = sqrt(2m) c
+        zp = (1 + np.cos(PI * (X ** 2 + Y ** 2) / c ** 2)) / 2
+        img1 = gray_image(zp, 3.6).move_to([-3.6, -0.6, 0])
+        E = np.ones_like(X, dtype=complex)
+        for (x0, y0, cc) in [(-0.5, 0.35, 0.30), (0.45, 0.2, 0.40), (0.0, -0.5, 0.48)]:
+            E = E + 0.45 * np.exp(1j * PI * ((X - x0) ** 2 + (Y - y0) ** 2) / cc ** 2)
+        I = np.abs(E) ** 2
+        img2 = gray_image(I / I.max(), 3.6).move_to([3.4, -0.6, 0])
+        l1 = Tex("hologram of one point", font_size=30).next_to(img1, UP, buff=0.2)
+        l2 = Tex("of three points at different depths", font_size=30).next_to(img2, UP, buff=0.2)
+        eq = MathTex(r"r_m=\sqrt{2m\lambda z_0}", font_size=40, color=YELLOW).next_to(img1, DOWN, buff=0.25)
+        zl = Tex("= a Fresnel zone plate", font_size=30, color=YELLOW).next_to(eq, RIGHT, buff=0.2)
+        VGroup(eq, zl).next_to(img1, DOWN, buff=0.25)
+        dl = Tex("ring scale $\\to$ depth", font_size=30, color=YELLOW).next_to(img2, DOWN, buff=0.3)
+        with self.say("A point of the object sends a spherical wave. With a plane reference wave it writes rings at radii "
+                      "the square root of two m lambda z zero: a Fresnel zone plate, which focuses light back to that "
+                      "point. A real object is many points, so its hologram is many overlapping zone plates, each scaled "
+                      "by the distance of its point. That is where the depth comes from."):
+            self.play(FadeIn(img1), FadeIn(l1), run_time=1.5)
+            self.play(Write(eq), FadeIn(zl), run_time=1.5)
+            self.wait(self.t_left(0.35))
+            self.play(FadeIn(img2), FadeIn(l2), run_time=1.5)
+            self.wait(self.t_left(0.4))
+            self.play(FadeIn(dl), run_time=1)
+        self.clear_all()
+
+    # -------------------------------------------------------------- the three reconstructed fields
+    def three_terms(self):
+        e1 = MathTex(r"I\sim|E_O+E_R|^2=E_{O,0}^2+E_{R,0}^2", r"+E_{R,0}E_{O,0}\,e^{i(\phi_O-\phi_R)}",
+                     r"+E_{R,0}E_{O,0}\,e^{-i(\phi_O-\phi_R)}", font_size=36).to_edge(UP, buff=0.35)
+        e1[1].set_color(GREEN)
+        e1[2].set_color(RED_C)
+        e2 = MathTex(r"E_R\,\alpha I=", r"\underbrace{\alpha(E_{O,0}^2+E_{R,0}^2)E_{R,0}e^{i\phi_R}}_{E_1}",
+                     r"+\underbrace{\alpha E_{R,0}^2E_{O,0}\,e^{i\phi_O}}_{E_2}",
+                     r"+\underbrace{\alpha E_{R,0}^2E_{O,0}\,e^{-i\phi_O+2i\phi_R}}_{E_3}", font_size=34)
+        e2[2].set_color(GREEN)
+        e2[3].set_color(RED_C)
+        if e2.width > 13.2:
+            e2.scale_to_fit_width(13.2)
+        e2.next_to(e1, DOWN, buff=0.35)
+        xp = -0.6
+        plate = Rectangle(width=0.16, height=2.4, fill_color=GREY_B, fill_opacity=1, stroke_width=0).move_to([xp, -2.4, 0])
+        hp = [-1.6, -2.4, -3.2]
+        refs = VGroup(*[Arrow([-3.2, y, 0], [xp - 0.1, y, 0], buff=0, color=BLUE_C, stroke_width=4,
+                              max_tip_length_to_length_ratio=0.12) for y in hp])
+        rl = MathTex("E_R", font_size=30, color=BLUE_C).next_to(refs, UP, buff=0.1)
+        E1 = VGroup(*[Line([xp + 0.1, y, 0], [1.9, y, 0], color=GREY_B, stroke_width=2.5) for y in hp])
+        V = np.array([-3.6, -3.75, 0])
+        Ri = np.array([2.6, -3.75, 0])
+        E2, E2b, E3 = VGroup(), VGroup(), VGroup()
+        for y in hp:
+            P = np.array([xp, y, 0])
+            d = (P - V) / np.linalg.norm(P - V)
+            E2.add(Line(P, P + d * 2.4 / d[0], color=GREEN, stroke_width=3))
+            E2b.add(DashedLine(V, P, color=GREEN, stroke_width=1.5, stroke_opacity=0.6))
+            E3.add(Line(P, Ri, color=RED_C, stroke_width=3))
+        Vd = Dot(V, color=GREEN)
+        Vl = Tex("virtual image, where the object was", font_size=24, color=GREEN).next_to(Vd, RIGHT, buff=0.15)
+        Rd = Dot(Ri, color=RED_C)
+        Rl = Tex("real image, depth inverted", font_size=24, color=RED_C).next_to(Rd, RIGHT, buff=0.15)
+        l1 = MathTex("E_1", font_size=28, color=GREY_B).next_to(E1, RIGHT, buff=0.1)
+        l2 = MathTex("E_2", font_size=28, color=GREEN).next_to(E2[0].get_end(), RIGHT, buff=0.1)
+        l3 = MathTex("E_3", font_size=28, color=RED_C).next_to(Ri, UP, buff=0.25)
+        with self.say("In general the film records the summed field squared, and its two cross terms carry the object "
+                      "phase. Its transmission is proportional to that intensity. Lit by the reference wave, it gives "
+                      "three fields: the attenuated reference; the object wave itself, so you see a virtual image exactly "
+                      "where the object was; and the conjugate wave, which converges to a real image with inverted "
+                      "depth, called pseudoscopic."):
+            self.play(Write(e1), run_time=2.5)
+            self.play(Write(e2), run_time=2.5)
+            self.play(FadeIn(plate), LaggedStart(*[GrowArrow(a) for a in refs], lag_ratio=0.2), FadeIn(rl), run_time=1.2)
+            self.play(Create(E1), FadeIn(l1), run_time=1)
+            self.play(Create(E2), Create(E2b), FadeIn(Vd), FadeIn(Vl), FadeIn(l2), run_time=1.5)
+            self.wait(self.t_left(0.4))
+            self.play(Create(E3), FadeIn(Rd), FadeIn(Rl), FadeIn(l3), run_time=1.5)
+        note = Tex(r"script: ``$E_3$ very weak'' --- no, same amplitude as $E_2$, only another direction",
+                   font_size=28, color=ORANGE).next_to(e2, DOWN, buff=0.3)
+        piece = Rectangle(width=0.3, height=0.6, color=YELLOW, stroke_width=4).move_to([xp, -2.4, 0])
+        with self.say("Careful: the script calls the conjugate image very weak, but it has the same amplitude; it just "
+                      "travels in another direction. And since every point of the film saw every point of the object, "
+                      "any piece of a hologram shows the whole scene, from its own viewpoint, at lower resolution."):
+            self.play(FadeIn(note), Indicate(e2[3], color=RED_C), run_time=1.5)
+            self.wait(self.t_left(0.3))
+            self.play(Create(piece), run_time=1)
+            self.play(piece.animate.shift(UP * 0.6), run_time=1)
+            self.play(piece.animate.shift(DOWN * 1.2), run_time=1.2)
         self.clear_all()

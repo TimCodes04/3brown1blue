@@ -320,7 +320,7 @@ class T4C08Spins(Chapter):
         sat = Tex("saturation", font_size=28, color=YELLOW).move_to(ax.c2p(3.2, 0.85))
         x = ValueTracker(0.05)
         dot = always_redraw(lambda: Dot(ax.c2p(x.get_value(), np.tanh(x.get_value())), color=WHITE))
-        lv, bars = levels_inset(4.6, -2.6, -1.1, (r"-\mu B", r"+\mu B"),
+        lv, bars = levels_inset(4.0, -2.6, -1.1, (r"-\mu B", r"+\mu B"),
                                 lambda: (np.exp(x.get_value()) / (2 * np.cosh(x.get_value())),
                                          np.exp(-x.get_value()) / (2 * np.cosh(x.get_value()))))
         eqs = VGroup(
@@ -354,7 +354,7 @@ class T4C08Spins(Chapter):
         pkl = MathTex(r"k_BT\approx0.42\,\Delta", font_size=32, color=YELLOW).next_to(sx.c2p(tm, cm), RIGHT, buff=0.3)
         t = ValueTracker(0.05)
         sd = always_redraw(lambda: Dot(sx.c2p(t.get_value(), C(t.get_value())), color=WHITE))
-        lv2, bars2 = levels_inset(4.6, -2.6, -1.1, (r"0", r"\Delta"),
+        lv2, bars2 = levels_inset(4.0, -2.6, -1.1, (r"0", r"\Delta"),
                                   lambda: (1 / (1 + np.exp(-1 / t.get_value())),
                                            np.exp(-1 / t.get_value()) / (1 + np.exp(-1 / t.get_value()))))
         notes = VGroup(
@@ -380,9 +380,9 @@ class T4C08Spins(Chapter):
         # ---- Ising chain: Hamiltonian, transfer matrix, m(h), domain wall
         ns = 14
         xs = [-3.6 + 0.55 * i for i in range(ns)]
-        spins = VGroup(*[Arrow([x0, 2.25, 0], [x0, 2.95, 0], buff=0, color=BLUE_B, stroke_width=4,
+        spins = VGroup(*[Arrow([x0, 2.4, 0], [x0, 3.1, 0], buff=0, color=BLUE_B, stroke_width=4,
                                max_tip_length_to_length_ratio=0.3) for x0 in xs])
-        Hm = MathTex(r"H=-J\sum_i s_is_{i+1}-h\sum_i s_i,\qquad s_i=\pm1", font_size=38).move_to([0, 1.4, 0])
+        Hm = MathTex(r"H=-J\sum_i s_is_{i+1}-h\sum_i s_i,\qquad s_i=\pm1", font_size=38).move_to([0, 1.6, 0])
         tm_ = MathTex(r"\mathsf T=\begin{pmatrix}e^{\beta(J+h)}&e^{-\beta J}\\ e^{-\beta J}&e^{\beta(J-h)}\end{pmatrix}",
                       font_size=36).move_to([-3.7, -0.4, 0])
         zt = MathTex(r"Z=\mathrm{tr}\,\mathsf T^N=\lambda_+^N+\lambda_-^N", font_size=36, color=YELLOW).next_to(tm_, DOWN, buff=0.4)
@@ -396,7 +396,7 @@ class T4C08Spins(Chapter):
             self.play(Write(tm_), run_time=2)
             self.play(Write(zt), run_time=1.5)
         mx = Axes(x_range=[-1, 1, 0.5], y_range=[-1.1, 1.1, 0.5], x_length=5.2, y_length=3.8,
-                  axis_config={"include_ticks": False}).move_to([3.5, -1.3, 0])
+                  axis_config={"include_ticks": False}).move_to([3.5, -1.5, 0])
         mxl = VGroup(MathTex(r"h/J", font_size=28).next_to(mx.x_axis, RIGHT, buff=0.08),
                      MathTex(r"m", font_size=28).next_to(mx.y_axis, UP, buff=0.08))
         mf = lambda h, T: np.sinh(h / T) / np.sqrt(np.sinh(h / T) ** 2 + np.exp(-4 / T))
@@ -410,10 +410,9 @@ class T4C08Spins(Chapter):
             self.play(Create(mx), FadeIn(mxl), run_time=1)
             self.play(LaggedStart(*[Create(c) for c in curves], lag_ratio=0.4), FadeIn(cl), run_time=2.5)
             self.play(Write(res), run_time=1.5)
-        wall = DashedLine([xs[6] + 0.275, 2.05, 0], [xs[6] + 0.275, 3.15, 0], color=YELLOW)
+        wall = DashedLine([xs[6] + 0.275, 2.2, 0], [xs[6] + 0.275, 3.3, 0], color=YELLOW)
         wl = MathTex(r"+2J", font_size=30, color=YELLOW).next_to(wall, RIGHT, buff=0.12).shift(UP * 0.35)
-        dw = MathTex(r"\Delta F=2J-k_BT\ln N<0", font_size=34, color=YELLOW).next_to(spins, RIGHT, buff=0.4)
-        fit(dw, 6.9 - spins.get_right()[0] - 0.4)
+        dw = MathTex(r"\Delta F=2J-k_BT\ln N<0", font_size=36, color=YELLOW).next_to(zt, DOWN, buff=0.5)
         with self.say("The reason is the domain wall. Flipping half the chain costs only two J of energy, but the "
                       "wall can sit at any of N places, which is an entropy of k B log N. For a long chain the "
                       "entropy always wins."):
@@ -686,7 +685,8 @@ class T4C10MeanField(Chapter):
             self.play(Create(lx), FadeIn(lxl), Create(rx), FadeIn(rxl), run_time=1.2)
             self.add(fcur, fmin, rd)
             self.play(Write(top[1]), run_time=1.5)
-            self.play(Create(m0c), tau2.animate.set_value(0.45), run_time=self.t_left(0.55), rate_func=linear)
+            self.play(Create(m0c), run_time=1)
+            self.play(tau2.animate.set_value(0.45), run_time=self.t_left(0.55), rate_func=linear)
             self.play(Write(ex), run_time=1.5)
         self.clear_all()
         lim = VGroup(
