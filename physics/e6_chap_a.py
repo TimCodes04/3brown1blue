@@ -1424,9 +1424,9 @@ class E6Ch07Anharmonic(ChapterVideo):
         cu = col([r"\text{Cu: }\gamma=2.0,\ B=138\ \text{GPa},\ \Theta=347\ \text{K}",
                   r"300\ \text{K}:\ C_V/V=0.94\cdot3nk_B=3.3\times10^{6}\ \tfrac{\text{J}}{\text{m}^3\text{K}}",
                   r"\alpha_L=\frac{\gamma C_V}{3BV}=1.6\times10^{-5}\ \text{K}^{-1}",
-                  r"\text{measured: }1.65\times10^{-5}\ \text{K}^{-1}"], fs=30, buff=0.35).move_to([3.6, 0.2, 0])
-        if cu.width > 6.6:
-            cu.scale_to_fit_width(6.6).move_to([3.65, 0.2, 0])
+                  r"\text{measured: }1.65\times10^{-5}\ \text{K}^{-1}"], fs=30, buff=0.35).move_to([3.8, 0.2, 0])
+        if cu.width > 6.1:
+            cu.scale_to_fit_width(6.1).move_to([3.8, 0.2, 0])
         cu[2].set_color(YELLOW)
         cu[3].set_color(GREY_B)
         with self.say("Grüneisen puts this into one assumption: the phonon frequencies depend on volume, measured by "
@@ -1542,9 +1542,9 @@ class E6Ch07Anharmonic(ChapterVideo):
         naf = col([r"\text{NaF, }16.5\ \text{K}:\ \Lambda=2.4\times10^4\ \tfrac{\text{W}}{\text{m\,K}}",
                    r"C=1.3\times10^4\ \tfrac{\text{J}}{\text{m}^3\text{K}},\ \ v=3.45\ \tfrac{\text{km}}{\text{s}}",
                    r"l=\frac{3\Lambda}{Cv}=1.6\ \text{mm}\ \approx\ \text{sample size}"], fs=30, buff=0.32)
-        naf.move_to([3.75, -1.0, 0])
-        if naf.width > 6.4:
-            naf.scale_to_fit_width(6.4).move_to([3.75, -1.0, 0])
+        naf.move_to([3.85, -1.0, 0])
+        if naf.width > 6.0:
+            naf.scale_to_fit_width(6.0).move_to([3.85, -1.0, 0])
         naf[2].set_color(YELLOW)
         with self.say("Treat the phonons as a gas: lambda equals one third C v l, with the heat capacity per volume "
                       "and the mean free path l. Above Theta almost every collision is umklapp, and lambda falls like "

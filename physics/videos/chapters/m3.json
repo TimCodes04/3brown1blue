@@ -13,5 +13,15 @@
   "chapter": "c02",
   "title": "The Lebesgue integral",
   "seconds": 176
+ },
+ {
+  "chapter": "c03",
+  "title": "Lebesgue convergence theorems",
+  "seconds": 178
+ },
+ {
+  "chapter": "c04",
+  "title": "Product measures, Fubini and change of variables",
+  "seconds": 190
  }
 ]
