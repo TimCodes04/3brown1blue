@@ -101,13 +101,13 @@ class Legendre(VoiceScene):
             return VGroup(seg, h, d)
 
         mk = always_redraw(slope_marker)
-        slab = MathTex(r"\xi=f'(x)", color=TCOL, font_size=36).move_to(fax.c2p(0.4, 4.3))
+        slab = MathTex(r"\xi=f'(x)", color=TCOL, font_size=36).move_to(fax.c2p(3.0, -2.5))
         with self.say("Take a convex function f of x, a stand-in for the energy as a function of entropy. "
                       "Its slope, xi, equals f prime of x, and plays the role of the temperature."):
             self.play(Create(fax), FadeIn(self.flabs), Create(fc), FadeIn(flab), run_time=2)
             self.play(FadeIn(mk), Write(slab))
 
-        sub_f = MathTex(r"\tilde g(\xi)=f\big(x(\xi)\big)", font_size=36, color=SCOL).move_to(gax.c2p(0, 4.4))
+        sub_f = MathTex(r"\tilde g(\xi)=f\big(x(\xi)\big)", font_size=36, color=SCOL).next_to(gax, UP, buff=0.1)
         gsub = gax.plot(g_sub, x_range=[-2.5, 2.5], color=SCOL, stroke_width=4)
         gdot = always_redraw(lambda: Dot(gax.c2p(xi, f(xi + a.get_value(), a.get_value())), color=WHITE))
         with self.say("The naive idea: describe the curve by its slope. For each slope xi, find the point on "
@@ -167,7 +167,7 @@ class Legendre(VoiceScene):
             self.play(xi.animate.set_value(2.0), run_time=self.t_left())
         gcurve = gax.plot(lambda s: g(s, 1.0), x_range=[-2.2, 2.0], color=GCOL, stroke_width=4)
         self.add(gcurve)
-        self.remove(trace)
+        self.remove(trace, gdot)
         self.play(FadeIn(glab))
 
         self.fc.clear_updaters()
@@ -218,6 +218,7 @@ class Legendre(VoiceScene):
         gc.clear_updaters()
         ex = MathTex(r"f=\tfrac12(x-a)^2+c", r"\;\Rightarrow\;", r"g=\tfrac12\xi^2+a\,\xi-c,", r"\quad",
                      r"\tilde g=\tfrac12\xi^2+c", font_size=36).to_edge(DOWN, buff=0.15)
+        ex.add_background_rectangle(opacity=1, buff=0.12)
         ex[2].set_color(GCOL)
         ex[4].set_color(SCOL)
         with self.say("For this example, the parabola one half x minus a squared plus c, the transform is one "
