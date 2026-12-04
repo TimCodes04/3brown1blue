@@ -1,7 +1,7 @@
 #!/bin/bash
 # Render the 3-minute chapter videos of a course: ./make_chapters.sh e3 [ql] [c05 c06 ...]
 # Finds every ChapterVideo subclass in <course>_chap_*.py and renders each to
-# videos/chapters/<course>_<chapter>.mp4 (1080p30), PAR at a time (one media dir per scene),
+# videos/chapters/<course>_<chapter>.mp4 (720p30: enough for a phone, under half the pixels of 1080p), PAR at a time (one media dir per scene),
 # then writes videos/chapters/<course>.json (chapter, title, seconds).
 # Second argument "ql" = quick low-res test into render_<course>_chap_ql/ with one contact
 # sheet per scene.  Further arguments restrict to those chapters.
@@ -36,7 +36,7 @@ for ch, name, f, title in sorted(rows):
 EOF
 cat "$SCENES"
 
-if [ "$Q" = ql ]; then FLAGS="-ql"; else FLAGS="--resolution 1920,1080 --frame_rate 30"; fi
+if [ "$Q" = ql ]; then FLAGS="-ql"; else FLAGS="--resolution 1280,720 --frame_rate 30"; fi
 render() {
   IFS=: read -r f c ch t <<< "$1"
   if $MANIM $FLAGS --media_dir "$OUT/m_$c" "$f" "$c" > "$OUT/$c.log" 2>&1; then echo "OK $c"; else echo "FAIL $c"; return 1; fi
