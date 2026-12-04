@@ -196,8 +196,8 @@ class BandGaps(VoiceScene):
                                dashed_ratio=0.25)
         fill_s = dax.get_area(dax.plot(lambda x: np.cos(np.pi * x) ** 2), x_range=[0, 5], color=SYM, opacity=0.25)
         fill_a = dax.get_area(dax.plot(lambda x: np.sin(np.pi * x) ** 2), x_range=[0, 5], color=ANTI, opacity=0.2)
-        rl = MathTex(r"|\psi|^2", font_size=34).next_to(dax, LEFT, buff=0.1)
-        tl = Tex("travelling wave", font_size=28, color=GREY_B).next_to(dax.c2p(5, 0.5), RIGHT, buff=0.1)
+        rl = MathTex(r"|\psi|^2", font_size=34).next_to(dax.c2p(0, 0.95), LEFT, buff=0.15)
+        tl = Tex(r"travelling\\wave", font_size=26, color=GREY_B).next_to(dax.c2p(0, 0.4), LEFT, buff=0.15)
         with self.say("But look at where each one puts the electron. The cosine squared piles the charge right "
                       "on top of the ions, where the potential energy is lowest. The sine squared puts it in "
                       "between, where the potential energy is highest. A travelling wave, for comparison, "
@@ -210,14 +210,14 @@ class BandGaps(VoiceScene):
 
         # energy level splitting
         self.play(FadeOut(VGroup(psi_s, psi_a, lab2, rho_s, rho_a, rho_t, fill_s, fill_a, rl, tl)),
-                  self.lattice.animate.shift(DOWN * 0.2).set_opacity(0.4))
+                  VGroup(*self.lattice[1:]).animate.shift(DOWN * 0.2).fade(0.6))
         exp = MathTex(r"\tilde V(x)=2\tilde V_g\cos\frac{2\pi x}{a}", r",\quad \tilde V_g<0", font_size=40)
         ev = MathTex(r"\langle\tilde V\rangle_s=+\tilde V_g", r"\qquad", r"\langle\tilde V\rangle_a=-\tilde V_g",
                      font_size=40)
         ev[0].set_color(SYM)
         ev[2].set_color(ANTI)
         VGroup(exp, ev).arrange(DOWN, buff=0.45).to_edge(UP, buff=0.5).shift(LEFT * 2.5)
-        lev_x = 4.3
+        lev_x = 3.0
         e0 = DashedLine([lev_x - 1, 0.9, 0], [lev_x + 1, 0.9, 0], color=GREY_B)
         e0l = MathTex(r"E^0", font_size=34, color=GREY_B).next_to(e0, LEFT)
         lo = Line([lev_x - 1, -0.2, 0], [lev_x + 1, -0.2, 0], color=SYM, stroke_width=5)
@@ -246,7 +246,7 @@ class BandGaps(VoiceScene):
         sol = MathTex(r"E_\pm=\tfrac12\big(E^0_k+E^0_{k-g}\big)\pm\sqrt{\tfrac14\big(E^0_k-E^0_{k-g}\big)^2"
                       r"+\tilde V_g^2}", font_size=38)
         VGroup(mat, sol).arrange(DOWN, buff=0.4).to_edge(UP, buff=0.35)
-        ax = Axes(x_range=[0, 2, 1], y_range=[0, 2.4, 1], x_length=7.5, y_length=4.2,
+        ax = Axes(x_range=[0, 2, 1], y_range=[0, 2.4, 1], x_length=7.5, y_length=3.8,
                   axis_config={"include_ticks": False}).to_edge(DOWN, buff=0.6).shift(LEFT * 1.5)
         kl = k_axis(ax, ks=(0, 1, 2))
         el = MathTex("E", font_size=34).next_to(ax.y_axis.get_end(), LEFT)
@@ -364,12 +364,12 @@ class BandGaps(VoiceScene):
     def summary(self):
         head = Tex("Summary", font_size=56).to_edge(UP, buff=0.6)
         rows = VGroup(
-            Tex(r"Bragg reflection at $k=n\pi/a$ $\Rightarrow$ two standing waves", font_size=38),
+            Tex(r"Bragg reflection at $k=n\pi/a$ $\Rightarrow$ two standing waves", font_size=42),
             Tex(r"$\cos^2$: charge on the ions (low),\quad $\sin^2$: between them (high)", font_size=38),
             MathTex(r"E_g=2|\tilde V_{G}|,\qquad \tilde V_{G}=\frac1a\int_0^a\tilde V(x)\,e^{-iGx}\,\mathrm dx",
                     font_size=42, color=YELLOW),
             Tex(r"Trap: $2V_1\cos gx$ has $\tilde V_g=V_1$, not $2V_1$", font_size=38, color=RED_C),
-        ).arrange(DOWN, buff=0.55).next_to(head, DOWN, buff=0.7)
+        ).arrange(DOWN, buff=0.8).next_to(head, DOWN, buff=0.9)
         with self.say("To sum up. At k equals n pi over a, the electron is Bragg reflected and the stationary "
                       "states are two standing waves. One puts its charge on the ions and is lowered, the other "
                       "puts it between them and is raised. The gap is twice the Fourier coefficient of the "
