@@ -133,8 +133,8 @@ class E5Ch01HorsDoeuvre(ChapterVideo):
                       font_size=40).to_edge(UP, buff=0.3)
         est = MathTex(r"\text{nucleon in }R=2\ \text{fm}:\ E_\text{kin}\approx5\ \text{MeV}", font_size=34,
                       color=YELLOW).to_edge(DOWN, buff=0.3)
-        with self.say("Subatomic physics is a story of scales. An atom is a hundred thousand femtometres across, with "
-                      "excitations of electronvolts. Its nucleus spans a few femtometres, with excitations of MeV. A "
+        with self.say("Subatomic physics is a story of scales. An atom spans a hundred thousand femtometres, with "
+                      "excitations of electronvolts; its nucleus a few femtometres, with excitations of MeV. A "
                       "nucleon is under one femtometre, and its first excited state lies three hundred MeV up. The "
                       "uncertainty principle (Unschärferelation) explains it: confine a particle to a region R, and its "
                       "momentum is at least h bar over R. A nucleon held in two femtometres has about five MeV of "
@@ -261,8 +261,8 @@ class E5Ch01HorsDoeuvre(ChapterVideo):
         cont = DashedLine(axc.c2p(9.09, 0), axc.c2p(9.09, 50), color=GREY_B, stroke_width=1.5)
         contl = Tex(r"contact", font_size=24, color=GREY_B).next_to(axc.c2p(9.09, 50), RIGHT, buff=0.1)
         with self.say("The workhorse is h bar c. In SI units it is three point one six times ten to the minus "
-                      "twenty-six joule metres. Divide by one point six times ten to the minus thirteen joules per MeV, "
-                      "and a metre is ten to the fifteen femtometres: one hundred ninety-seven MeV femtometres."):
+                      "twenty-six joule metres. Converting joules to MeV and metres to femtometres "
+                      "gives one hundred ninety-seven MeV femtometres."):
             self.play(Write(l1), run_time=self.t_left(0.45))
             self.play(Write(l2), run_time=self.t_left())
         with self.say("The electric coupling is the fine-structure constant, alpha, one over one hundred thirty-seven. "
@@ -340,7 +340,7 @@ class E5Ch02GlobalProperties(ChapterVideo):
         fe = MathTex(r"^{56}\text{Fe}:\ B=492.3\ \text{MeV},\ B/A=8.79\ \text{MeV}", font_size=32, color=GREY_A)
         fe.to_corner(DL, buff=0.5)
         with self.say("A nucleus A Z X holds Z protons and N neutrons, A nucleons in all. Same Z: isotopes; same A: "
-                      "isobars; same N: isotones. A nucleus weighs less than its parts. The binding energy is the mass "
+                      "isobars; same N: isotones. The binding energy is the mass "
                       "deficit: Z hydrogen atoms plus N neutrons, minus the atomic mass, times c squared. With atomic "
                       "masses throughout, the electrons cancel. Iron fifty-six is bound by four hundred ninety-two MeV, "
                       "eight point eight per nucleon."):
@@ -503,8 +503,8 @@ class E5Ch03Stability(ChapterVideo):
 
     def construct(self):
         self.intro(r"Stabilit\"at der Kerne",
-                   "Most combinations of protons and neutrons are unstable. This chapter asks which nuclei decay, by "
-                   "which route, and how fast: beta, alpha, or fission.")
+                   "Most combinations of protons and neutrons are unstable. Which nuclei decay, by which route, and "
+                   "how fast?")
 
         # ---- mass parabolas and beta decay
         cond = VGroup(MathTex(r"\beta^-:\ M(A,Z)>M(A,Z+1)", font_size=32, color=BLUE_C),
@@ -640,7 +640,7 @@ class E5Ch03Stability(ChapterVideo):
                       MathTex("N_2", font_size=32, color=YELLOW).next_to(ax2.c2p(3.2, n2(1.6)), UP, buff=0.12),
                       MathTex("N_3", font_size=32, color=GREEN_C).next_to(ax2.c2p(10.5, n3(10.5)), DOWN, buff=0.15))
         with self.say("In a chain, the daughter is fed at lambda one N one and decays at lambda two N two. It grows, "
-                      "peaks and dies away, as the radon daughters collected on the charged balloon of sheet three do."):
+                      "peaks and dies away, like the radon daughters on the charged balloon of sheet three."):
             self.play(FadeIn(boxes), GrowArrow(arrs[0]), GrowArrow(arrs[1]), FadeIn(arl), Write(rate), run_time=2)
             self.play(Write(sol), Create(ax2), FadeIn(tx), run_time=2)
             self.add(sweep, dots)
