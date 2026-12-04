@@ -39,7 +39,9 @@ def readout(label, value, decimals=2, fs=30, unit=None, color=WHITE):
         parts.append(MathTex(unit, font_size=fs, color=color))
     g = VGroup(*parts).arrange(RIGHT, buff=0.12)
     if unit and unit.startswith("^"):
-        parts[2].next_to(num, RIGHT, buff=0.05).align_to(num, UP).shift(UP * 0.05)
+        parts[2].add_updater(lambda m: m.next_to(num, RIGHT, buff=0.05).align_to(num, UP).shift(UP * 0.05))
+    elif unit:
+        parts[2].add_updater(lambda m: m.next_to(num, RIGHT, buff=0.12))
     return g, num
 
 
@@ -1307,7 +1309,8 @@ class E3Ch21Laser(ChapterVideo):
                 g.add(Line([x0 - 1.4, base + y, 0], [x0 + 0.6, base + y, 0], color=WHITE, stroke_width=3))
             for y, N in zip(ys, pops):
                 if True:
-                    g.add(Rectangle(width=max(0.02, 1.8 * N), height=0.2, stroke_width=0, fill_color=TEAL_C, fill_opacity=0.85)
+                    g.add(Rectangle(width=max(0.02, 1.8 * N), height=0.2, stroke_width=0, fill_color=TEAL_C,
+                                    fill_opacity=0.85 if N > 0.01 else 0.0)
                           .move_to([x0 - 1.35, base + y + 0.12, 0], aligned_edge=LEFT))
             a, b = pump
             g.add(Arrow([x0 + 0.9, base + ys[a], 0], [x0 + 0.9, base + ys[b], 0], buff=0.03, color=BLUE_C, stroke_width=4,
@@ -1443,7 +1446,7 @@ class E3Ch21Laser(ChapterVideo):
             return g
 
         cm = always_redraw(comb)
-        rL, nL = readout(r"L=", 30, decimals=0, unit=r"\text{cm}")
+        rL, nL = readout(r"L=", 30, decimals=1, unit=r"\text{cm}")
         rS, nS = readout(r"c/2L=", 500, decimals=0, unit=r"\text{MHz}")
         VGroup(rL, rS).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([-4.6, 1.15, 0])
         nL.add_updater(lambda m: m.set_value(100 * Lm.get_value()))

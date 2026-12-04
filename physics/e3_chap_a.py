@@ -381,9 +381,11 @@ class E3Ch02EMWaves(ChapterVideo):
         ax = flat_axes([0, 6 * PI, PI], [0, 1.1, 0.5], 6.6, 2.6).move_to([-3.2, 0.4, 0])
         tl = MathTex("t", font_size=32).next_to(ax.x_axis, RIGHT, buff=0.1)
         T = ValueTracker(0.05)
-        c2 = always_redraw(lambda: ax.plot(lambda x: np.cos(x) ** 2, x_range=[0, T.get_value(), 0.02], color=EC,
-                                           stroke_width=3))
-        run = always_redraw(lambda: ax.plot(lambda x: 0.5 + np.sin(2 * x) / (4 * x), x_range=[0.05, T.get_value(), 0.02],
+        scr = ValueTracker(0)
+        c2 = always_redraw(lambda: ax.plot(lambda x: np.cos(x - scr.get_value()) ** 2, x_range=[0, T.get_value(), 0.02],
+                                           color=EC, stroke_width=3))
+        run = always_redraw(lambda: ax.plot(lambda x: 0.5 + (np.sin(2 * (x - scr.get_value())) + np.sin(2 * scr.get_value()))
+                                            / (4 * x), x_range=[0.05, T.get_value(), 0.02],
                                             color=YELLOW, stroke_width=3))
         half = DashedLine(ax.c2p(0, 0.5), ax.c2p(6 * PI, 0.5), color=GREY_B)
         lc2 = MathTex(r"\cos^2\omega t", font_size=30, color=EC).next_to(ax, UP, buff=0.05).align_to(ax, LEFT)
@@ -404,8 +406,10 @@ class E3Ch02EMWaves(ChapterVideo):
                       "Solve for the amplitude: E zero is the square root of two I over c epsilon zero, about one "
                       "kilovolt per metre, and B zero is only three point four microtesla."):
             for m in ex:
-                self.play(FadeIn(m, shift=LEFT * 0.2), run_time=1.2)
-                self.wait(self.t_left(0.3))
+                self.play(FadeIn(m, shift=LEFT * 0.2), scr.animate.increment_value(1.2 * 2), rate_func=linear,
+                          run_time=1.2)
+                tw = self.t_left(0.3)
+                self.play(scr.animate.increment_value(tw * 2), rate_func=linear, run_time=tw)
         ud = MathTex(r"u_E=\tfrac{\varepsilon_0}{2}E^2=u_B=\tfrac{1}{2\mu_0}B^2,\qquad I=c\,\langle u\rangle\ \ (\text{vacuum})",
                      font_size=36).move_to([0, -1.9, 0])
         tip = Tex(r"classic mistakes: forgetting the $\tfrac12$, forgetting the $n$", font_size=34, color=YELLOW)
@@ -414,9 +418,12 @@ class E3Ch02EMWaves(ChapterVideo):
         with self.say("In a travelling wave the energy is split evenly: the electric and the magnetic energy "
                       "densities are equal at every place and time, and the intensity is c times the mean energy "
                       "density. The two classic exam mistakes: forgetting the one half, and forgetting n."):
-            self.play(Write(ud), run_time=2.5)
-            self.wait(self.t_left(0.4))
-            self.play(FadeIn(tip), Create(tipb), run_time=1)
+            self.play(Write(ud), scr.animate.increment_value(5), rate_func=linear, run_time=2.5)
+            tw = self.t_left(0.4)
+            self.play(scr.animate.increment_value(tw * 2), rate_func=linear, run_time=tw)
+            self.play(FadeIn(tip), Create(tipb), scr.animate.increment_value(2), rate_func=linear, run_time=1)
+            tw = self.t_left()
+            self.play(scr.animate.increment_value(tw * 2), rate_func=linear, run_time=tw)
         self.clear_all()
 
         self.outro([

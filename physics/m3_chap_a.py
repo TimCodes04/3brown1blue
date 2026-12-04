@@ -158,7 +158,8 @@ class M3Ch00Riemann(ChapterVideo):
         dlab = always_redraw(lambda: MathTex(rf"\varepsilon=1:\ \ \delta(p)\le {dl_(pT.get_value()):.3f}",
                                              font_size=34, color=HI).move_to([3.4, 0.2, 0]))
         seq = MathTex(r"x_n=\tfrac1n,\ p_n=\tfrac1{n+1}:\ \ |x_n-p_n|\to0,\ \ |f(x_n)-f(p_n)|=1",
-                      font_size=30).move_to([3.3, -0.9, 0])
+                      font_size=30)
+        seq.scale_to_fit_width(min(seq.width, 6.3)).move_to([3.75, -0.9, 0])
         hei = VGroup(Tex(r"Heine: $f$ continuous on $[a,b]$", font_size=32, color=LOW),
                      Tex(r"$\Rightarrow$ uniformly continuous", font_size=32, color=LOW),
                      Tex(r"$\Rightarrow\ \varphi\le f\le\psi$ with $\psi-\varphi\le\varepsilon$", font_size=32, color=LOW),
@@ -301,7 +302,7 @@ class M3Ch01Measures(ChapterVideo):
         t1 = MathTex(r"\mathcal B_{\mathbb R}=\sigma\big(\text{open sets}\big)=\sigma\big(\{(a,b)\}\big)",
                      font_size=40).to_edge(UP, buff=0.3)
         t2 = Tex(r"Do the rays $(-\infty,b)$ generate $\mathcal B_{\mathbb R}$?", font_size=36, color=HI).next_to(t1, DOWN, buff=0.3)
-        nl = NumberLine(x_range=[-1, 4, 1], length=11, include_numbers=True, font_size=28).move_to([0.4, 0.0, 0])
+        nl = NumberLine(x_range=[-1, 4, 1], length=11, include_numbers=True, font_size=28).move_to([-0.6, 0.0, 0])
         a, b = 1.0, 3.0
         up1, dn1, dn2 = UP * 0.75, DOWN * 0.85, DOWN * 1.6
         nT = ValueTracker(1)
@@ -348,7 +349,7 @@ class M3Ch01Measures(ChapterVideo):
 
         # ---- measure, sigma additivity, continuity from above
         meq = MathTex(r"\mu:\mathcal A\to[0,\infty],\qquad \mu(\emptyset)=0,\qquad"
-                      r"\mu\Big(\dot{\bigcup_{n}}A_n\Big)=\sum_{n}\mu(A_n)", font_size=40).to_edge(UP, buff=0.4)
+                      r"\mu\Big(\dot{\bigcup}_{n}A_n\Big)=\sum_{n}\mu(A_n)", font_size=40).to_edge(UP, buff=0.4)
         mql = Tex(r"pairwise disjoint $A_n$: $\sigma$-additivity (\emph{Maß}); $\mu(\Omega)=1$: probability space",
                   font_size=30, color=GREY_B).next_to(meq, DOWN, buff=0.25)
         line = NumberLine(x_range=[0, 1, 0.5], length=11, include_numbers=True, font_size=28).shift(UP * 0.8)
@@ -565,10 +566,10 @@ class M3Ch02Lebesgue(ChapterVideo):
         # ---- worked example: sin(x)/x, improper Riemann but not Lebesgue
         X = 6 * PI
         at = ax_plain([0, X + 0.3, PI], [0, 1.05, 0.5], 8.2, 2.3).move_to([-2.35, 1.15, 0])
-        ab = ax_plain([0, X + 0.3, PI], [0, 2.0, 0.5], 8.2, 2.1).move_to([-2.35, -2.25, 0])
+        ab = ax_plain([0, X + 0.3, PI], [0, 2.3, 0.5], 8.2, 2.1).move_to([-2.35, -2.25, 0])
         ttl = MathTex(r"f(x)=\frac{\sin x}{x}\ \ \text{on}\ [0,\infty),\ f(0)=1", font_size=36).to_edge(UP, buff=0.2).shift(LEFT * 2.3)
-        ab_l = MathTex(r"\int_0^a f\,\mathrm dx", font_size=28, color=FC).next_to(ab.c2p(0, 2.0), RIGHT, buff=0.15)
-        at_l = MathTex(r"|f|", font_size=30, color=FC).next_to(at.c2p(0, 1.0), RIGHT, buff=0.15).shift(RIGHT * 0.3)
+        ab_l = MathTex(r"a\mapsto\int_0^a f\,\mathrm dx", font_size=28, color=FC).next_to(ab.c2p(3 * PI, 2.15), RIGHT, buff=0.15)
+        at_l = MathTex(r"|f|", font_size=30, color=FC).move_to(at.c2p(4.5 * PI, 0.7))
         pis = VGroup(*[MathTex(s, font_size=24).next_to(at.c2p(k * PI, 0), DOWN, buff=0.1)
                        for k, s in ((1, r"\pi"), (2, r"2\pi"), (3, r"3\pi"), (6, r"6\pi"))])
         absf = at.plot(lambda x: abs(np.sinc(x / PI)), x_range=[0, X, 0.01], color=FC, stroke_width=3)
@@ -615,4 +616,579 @@ class M3Ch02Lebesgue(ChapterVideo):
              "f is integrable exactly when the integral of its absolute value is finite, and null sets never matter."),
             (r"convergence by cancellation (improper Riemann) $\ne$ Lebesgue",
              "An improper integral that converges only by cancellation is not a Lebesgue integral."),
+        ])
+
+
+# =========================================================================== c03
+class M3Ch03Convergence(ChapterVideo):
+    COURSE = "m3"
+    CHAPTER = "c03"
+    TITLE = "Lebesgue convergence theorems"
+
+    def construct(self):
+        self.intro("Konvergenzsätze der Lebesgue-Theorie",
+                   "The payoff of the Lebesgue integral: three theorems that say when limit and integral may be "
+                   "swapped, and what follows for integrals that depend on a parameter.")
+
+        # ---- monotone convergence
+        ax = ax_plain([0, 1.05, 0.5], [0, 4.4, 1], 6.0, 4.4).move_to([-3.4, -1.1, 0])
+        nT = ValueTracker(1)
+        f = lambda x: 1 / np.sqrt(x)
+        lim = DashedVMobject(ax.plot(f, x_range=[1 / 4.4 ** 2, 1, 0.002], color=FC), num_dashes=40)
+        fl = MathTex(r"f=\tfrac{1}{\sqrt x}", font_size=34, color=FC).move_to(ax.c2p(0.55, 2.6))
+
+        def fn():
+            n = nT.get_value()
+            gr = ax.plot(lambda x: min(f(x), n), x_range=[0.0005, 1, 0.001], color=LOW, stroke_width=3)
+            return VGroup(ax.get_area(gr, x_range=[0.0005, 1], color=LOW, opacity=0.45), gr)
+
+        fa = always_redraw(fn)
+        il = always_redraw(lambda: MathTex(rf"f_n=\min(f,n):\ \int f_n\,\mathrm d\lambda=2-\tfrac1n={2 - 1 / nT.get_value():.2f}",
+                                           font_size=32, color=LOW).move_to([3.3, 0.9, 0]))
+        il2 = MathTex(r"\to\int f\,\mathrm d\lambda=2", font_size=32, color=FC).move_to([3.3, 0.1, 0])
+        mct = MathTex(r"f_n\ \text{measurable},\ \ 0\le f_1\le f_2\le\dots", r"\ \Rightarrow\ ",
+                      r"\lim_{n\to\infty}\int f_n\,\mathrm d\mu=\int\lim_{n\to\infty}f_n\,\mathrm d\mu",
+                      font_size=36).to_edge(UP, buff=0.35)
+        mh = Tex(r"monotone convergence (\emph{Satz von der monotonen Konvergenz})", font_size=32,
+                 color=HI).next_to(mct, DOWN, buff=0.3)
+        ser = MathTex(r"\int\sum_{k=1}^\infty g_k\,\mathrm d\mu=\sum_{k=1}^\infty\int g_k\,\mathrm d\mu\quad(g_k\ge0)",
+                      font_size=32).move_to([3.3, -1.6, 0])
+        with self.say("First, monotone convergence, by Beppo Levi. If the f n are measurable, non-negative and "
+                      "increasing, the limit of the integrals is the integral of the limit, finite or not. No "
+                      "integrability is needed. Capping one over root x at n gives integrals two minus one over n, "
+                      "which climb to two. So a series of non-negative functions may be integrated term by term."):
+            self.play(Write(mct), FadeIn(mh), run_time=2.5)
+            self.play(Create(ax), Create(lim), FadeIn(fl), run_time=1)
+            self.add(fa, il)
+            self.play(nT.animate.set_value(4.2), run_time=self.t_left(0.55), rate_func=linear)
+            self.play(FadeIn(il2), run_time=0.8)
+            self.play(Write(ser), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- escaping mass, Fatou
+        nT = ValueTracker(1)
+        axs = VGroup(*[ax_plain([0, 8, 1], [0, 6.3, 1], 3.9, 2.7) for _ in range(3)]).arrange(RIGHT, buff=0.55)
+        axs.move_to([0, 0.9, 0])
+        seqs = [lambda n: (n, n + 1, 1.0), lambda n: (0, 1 / n, n), lambda n: (0, n, 1 / n)]
+        labels = [r"1_{[n,n+1]}", r"n\,1_{(0,1/n)}", r"\tfrac1n\,1_{[0,n]}"]
+        cols = [FC, UPC, LOW]
+        blocks = VGroup(*[always_redraw(lambda i=i: box(axs[i], *seqs[i](nT.get_value()), cols[i], op=0.55, sw=2))
+                          for i in range(3)])
+        ls = VGroup(*[MathTex(labels[i], font_size=32, color=cols[i]).next_to(axs[i], UP, buff=0.15)
+                      for i in range(3)])
+        ones = VGroup(*[MathTex(r"\int=1,\ \ f_n\to0", font_size=28).next_to(axs[i], DOWN, buff=0.2)
+                        for i in range(3)])
+        nl = always_redraw(lambda: MathTex(rf"n={nT.get_value():.1f}", font_size=32).to_corner(UL, buff=0.3))
+        fat = MathTex(r"\int\liminf_{n\to\infty}f_n\,\mathrm d\mu\ \le\ \liminf_{n\to\infty}\int f_n\,\mathrm d\mu",
+                      font_size=40).move_to([0, -2.1, 0])
+        fh = Tex(r"Fatou ($f_n\ge0$ measurable): mass can be lost, never gained", font_size=32,
+                 color=HI).next_to(fat, DOWN, buff=0.25)
+        with self.say("Without hypotheses, mass escapes. A block runs off to infinity, a spike concentrates at a "
+                      "point, a flat block spreads out. Each has integral one, yet tends to zero at every point. "
+                      "Fatou's lemma says mass can only be lost: for non-negative measurable functions, the "
+                      "integral of the limit inferior is at most the limit inferior of the integrals."):
+            self.play(Create(axs), FadeIn(ls), FadeIn(ones), run_time=1.2)
+            self.add(blocks, nl)
+            self.play(nT.animate.set_value(6), run_time=self.t_left(0.5), rate_func=linear)
+            self.play(Write(fat), FadeIn(fh), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- dominated convergence
+        dct = VGroup(
+            Tex(r"dominated convergence (\emph{majorisierte Konvergenz}):", font_size=36, color=HI),
+            MathTex(r"f_n\ \text{measurable},\ \ f_n\to f\ \text{a.e.},\ \ |f_n|\le g\ \text{a.e. for all } n,"
+                    r"\ \ \int g\,\mathrm d\mu<\infty", font_size=36),
+            MathTex(r"\Rightarrow\ f\ \text{integrable},\ \ \lim_{n\to\infty}\int f_n\,\mathrm d\mu=\int f\,\mathrm d\mu",
+                    font_size=36),
+        ).arrange(DOWN, buff=0.25).to_edge(UP, buff=0.3)
+        ax = ax_plain([0, 1.05, 0.5], [0, 8.5, 2], 6.4, 3.6).move_to([-2.6, -1.85, 0])
+        spikes = VGroup(*[box(ax, 0, 1 / n, n, UPC, op=0.12, sw=1.5) for n in range(1, 9)])
+        sup = ax.plot(lambda x: np.ceil(1 / x) - 1 if x < 1 else 1, x_range=[1 / 8.3, 1, 0.0005],
+                      color=RED, stroke_width=3, use_smoothing=False)
+        supa = ax.get_area(sup, x_range=[1 / 8.3, 1], color=RED, opacity=0.3)
+        supl = MathTex(r"\sup_n f_n\approx\tfrac1x,\ \ \int=\infty", font_size=32, color=RED).move_to([3.5, -0.9, 0])
+        nom = Tex(r"no integrable majorant\\ $\Rightarrow$ theorem does not apply", font_size=30).move_to([3.5, -1.9, 0])
+        cnt = Tex(r"counting measure on $\mathbb N$:\\ $\sum_n a_n=\int a\,\mathrm dc$, same theorems for series",
+                  font_size=28, color=LOW).move_to([3.5, -3.1, 0])
+        with self.say("The workhorse is dominated convergence, Satz von der majorisierten Konvergenz. If f n "
+                      "converges almost everywhere and one integrable g bounds every absolute value of f n, the "
+                      "limit is integrable and limit and integral commute. Finding g is the whole task. For the "
+                      "spikes, the smallest candidate, their supremum, behaves like one over x: no majorant, no "
+                      "theorem. With the counting measure, series are integrals, so all three theorems hold for "
+                      "series too."):
+            self.play(FadeIn(dct[0]), Write(dct[1]), run_time=2.5)
+            self.play(Write(dct[2]), run_time=2)
+            self.play(Create(ax), LaggedStart(*[FadeIn(s) for s in spikes], lag_ratio=0.2), run_time=2)
+            self.play(Create(sup), FadeIn(supa), FadeIn(supl), run_time=self.t_left(0.3))
+            self.play(FadeIn(nom), run_time=self.t_left(0.4))
+            self.play(FadeIn(cnt), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- differentiation under the integral sign
+        hyp = VGroup(
+            Tex(r"Differentiation under the integral (\emph{Differenzieren unter dem Integral})", font_size=34, color=HI),
+            MathTex(r"F(t)=\int f(x,t)\,\mu(\mathrm dx),\quad f(\cdot,t_0)\ \text{integrable},\quad"
+                    r" t\mapsto f(x,t)\ \text{differentiable}", font_size=34),
+            MathTex(r"|\partial_t f(x,t)|\le g(x)\ \ \text{for all } t\in I,\ \ g\ \text{integrable}", font_size=34),
+            MathTex(r"\Rightarrow\ F'(t)=\int\partial_t f(x,t)\,\mu(\mathrm dx)", font_size=40),
+        ).arrange(DOWN, buff=0.35).shift(UP * 0.6)
+        hyp[2].set_color(UPC)
+        proof = Tex(r"proof: mean value theorem $\Rightarrow$ difference quotients $\le g$, then dominated convergence",
+                    font_size=30, color=GREY_B).move_to([0, -2.4, 0])
+        with self.say("Differentiation under the integral sign is dominated convergence applied to difference "
+                      "quotients. You need: f integrable for one t, differentiable in t, and its t derivative "
+                      "bounded by one integrable g, for all t in the interval."):
+            self.play(FadeIn(hyp[0]), Write(hyp[1]), run_time=2.5)
+            self.play(Write(hyp[2]), run_time=2)
+            self.play(Write(hyp[3]), run_time=1.5)
+            self.play(FadeIn(proof), Circumscribe(hyp[2], color=UPC), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        t0 = 0.5
+        ax = ax_plain([-4, 4, 1], [0, 0.85, 0.5], 7.0, 3.6).move_to([-3.2, -1.3, 0])
+        xl = MathTex("x", font_size=30).next_to(ax.x_axis, RIGHT, buff=0.1)
+        maj = ax.plot(lambda x: x * x * np.exp(-t0 * x * x), x_range=[-4, 4, 0.01], color=UPC, stroke_width=3)
+        majd = DashedVMobject(maj, num_dashes=50)
+        majl = MathTex(r"g=x^2e^{-t_0x^2}", font_size=30, color=UPC).move_to(ax.c2p(2.9, 0.78))
+        tT = ValueTracker(t0)
+        cur = always_redraw(lambda: ax.plot(lambda x: x * x * np.exp(-tT.get_value() * x * x), x_range=[-4, 4, 0.01],
+                                            color=FC, stroke_width=4))
+        curl = always_redraw(lambda: MathTex(rf"|\partial_te^{{-tx^2}}|=x^2e^{{-tx^2}},\ t={tT.get_value():.2f}",
+                                             font_size=30, color=FC).next_to(ax, UP, buff=0.25))
+        g1 = MathTex(r"G(t)=\int_{\mathbb R}e^{-tx^2}\,\lambda(\mathrm dx)=\sqrt{\frac\pi t}", font_size=36).move_to([0, 3.3, 0])
+        rc = VGroup(
+            Tex(r"$t\ge t_0>0$: majorant $g$ works", font_size=30, color=UPC),
+            MathTex(r"G'(t)=-\int x^2e^{-tx^2}\,\mathrm dx", font_size=32),
+            MathTex(r"G'(t)=-\frac{\sqrt\pi}{2}\,t^{-3/2}", font_size=32),
+            MathTex(r"t=1:\ \int_{\mathbb R}x^2e^{-x^2}\,\mathrm dx=\frac{\sqrt\pi}2\approx0.886", font_size=32, color=HI),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.7, -0.2, 0])
+        with self.say("Sheet three: G of t, the integral of e to the minus t x squared, equals root of pi over t. "
+                      "The t derivative of the integrand has absolute value x squared e to the minus t x squared. "
+                      "No single majorant works for all t above zero, so restrict to t at least t zero: then x "
+                      "squared e to the minus t zero x squared dominates, and it never depends on t. Differentiate "
+                      "both sides and set t equal to one: the integral of x squared e to the minus x squared is "
+                      "root pi over two."):
+            self.play(Write(g1), run_time=2)
+            self.play(Create(ax), FadeIn(xl), run_time=1)
+            self.add(cur, curl)
+            self.play(tT.animate.set_value(2.5), run_time=self.t_left(0.25))
+            self.play(Create(majd), FadeIn(majl), FadeIn(rc[0]), run_time=1.5)
+            self.play(tT.animate.set_value(t0), run_time=self.t_left(0.3))
+            self.play(Write(rc[1]), tT.animate.set_value(1.0), run_time=self.t_left(0.35))
+            self.play(Write(rc[2]), run_time=self.t_left(0.45))
+            self.play(Write(rc[3]), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        self.outro([
+            (r"monotone: $0\le f_n\nearrow f$ $\Rightarrow$ $\int f_n\to\int f$, no integrability needed",
+             "Monotone convergence: increasing, non-negative, no integrability needed."),
+            (r"dominated: $f_n\to f$ a.e., $|f_n|\le g$, $\int g<\infty$ $\Rightarrow$ $\int f_n\to\int f$",
+             "Dominated convergence: one integrable majorant for all n."),
+            (r"Fatou: $\int\liminf f_n\le\liminf\int f_n$", "Fatou: mass can be lost, never gained."),
+            (r"$F'(t)=\int\partial_tf\,\mathrm d\mu$ if $|\partial_tf|\le g$; $g$ may depend on $t_0$, never on $t$",
+             "Differentiate under the integral with one majorant; it may depend on t zero, never on t."),
+        ])
+
+
+# =========================================================================== c04
+class M3Ch04Fubini(ChapterVideo):
+    COURSE = "m3"
+    CHAPTER = "c04"
+    TITLE = "Product measures, Fubini and change of variables"
+
+    def construct(self):
+        self.intro("Produktmaße, Satz von Fubini und Transformationssatz",
+                   "Integrals in several dimensions: slice them, swap the order of integration, or change "
+                   "coordinates, and know exactly when each step is allowed.")
+
+        # ---- Cavalieri: disc and ball by slicing
+        R = 1.5
+        c1, c2 = np.array([-5.0, -0.7, 0]), np.array([-1.6, -0.7, 0])
+        disc = Circle(radius=R, color=FC, fill_opacity=0.25).move_to(c1)
+        ball = Circle(radius=R, color=FC, fill_opacity=0.12).move_to(c2)
+        equ = DashedVMobject(Ellipse(width=2 * R, height=0.5, color=FC), num_dashes=30).move_to(c2)
+        dl = MathTex(r"B_r^2", font_size=30, color=FC).next_to(disc, DOWN, buff=0.2)
+        bl = MathTex(r"B_r^3", font_size=30, color=FC).next_to(ball, DOWN, buff=0.2)
+        xT = ValueTracker(-0.95)
+        sl = always_redraw(lambda: Line(c1 + R * np.array([xT.get_value(), -np.sqrt(1 - xT.get_value() ** 2), 0]),
+                                        c1 + R * np.array([xT.get_value(), np.sqrt(1 - xT.get_value() ** 2), 0]),
+                                        color=HI, stroke_width=6))
+
+        def bslice():
+            h = 2 * R * np.sqrt(max(1 - xT.get_value() ** 2, 1e-4))
+            return Ellipse(width=0.28 * h + 0.03, height=h, color=HI, fill_opacity=0.5,
+                           stroke_width=2).move_to(c2 + RIGHT * R * xT.get_value())
+
+        bs = always_redraw(bslice)
+        hd = Tex(r"Cavalieri (\emph{Prinzip von Cavalieri}):\ \ $\lambda^d=\lambda^1\otimes\dots\otimes\lambda^1$",
+                 font_size=36, color=HI).to_edge(UP, buff=0.35)
+        cc = VGroup(
+            MathTex(r"\lambda^d(A)=\int\lambda^{d-1}(A_x)\,\lambda(\mathrm dx)", font_size=36, color=HI),
+            MathTex(r"\lambda^2(B_r)=\int_{-r}^{r}2\sqrt{r^2-x^2}\,\mathrm dx=\pi r^2", font_size=34),
+            MathTex(r"\lambda^3(B_r)=\int_{-r}^{r}\pi\,(r^2-x^2)\,\mathrm dx=\tfrac43\pi r^3", font_size=34),
+            Tex(r"sheet 4: $\lambda^d(B^d_r)$ by induction on $d$", font_size=30, color=GREY_B),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([3.7, -0.6, 0])
+        with self.say("The Lebesgue measure on R d is the product of one-dimensional ones, and that gives "
+                      "Cavalieri's principle, Prinzip von Cavalieri: a volume is the integral of the areas of its "
+                      "slices. Slice a disc: the slice at x has length two root of r squared minus x squared, and "
+                      "integrating gives pi r squared. Slice a ball: discs of area pi times r squared minus x "
+                      "squared give four thirds pi r cubed. Sheet four runs this as an induction for the ball in d "
+                      "dimensions."):
+            self.play(FadeIn(hd), Create(disc), Create(ball), Create(equ), FadeIn(dl), FadeIn(bl), run_time=1.5)
+            self.play(Write(cc[0]), run_time=1.5)
+            self.wait(self.t_left(0.2))
+            self.add(sl, bs)
+            self.play(xT.animate.set_value(0.95), Write(cc[1]), run_time=self.t_left(0.4))
+            self.play(xT.animate.set_value(-0.95), Write(cc[2]), run_time=self.t_left(0.6))
+            self.play(xT.animate.set_value(0.2), FadeIn(cc[3]), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- Tonelli and Fubini
+        ax = ax_plain([0, 4, 1], [0, 4, 1], 4.4, 4.4).move_to([-4.3, -0.9, 0])
+        a1 = Line(ax.c2p(1, 0), ax.c2p(2.8, 0), color=FC, stroke_width=9)
+        a2 = Line(ax.c2p(0, 1.4), ax.c2p(0, 3.2), color=UPC, stroke_width=9)
+        rect = Polygon(ax.c2p(1, 1.4), ax.c2p(2.8, 1.4), ax.c2p(2.8, 3.2), ax.c2p(1, 3.2), color=HI,
+                       fill_opacity=0.35)
+        a1l = MathTex("A_1", font_size=30, color=FC).next_to(a1, DOWN, buff=0.15)
+        a2l = MathTex("A_2", font_size=30, color=UPC).next_to(a2, LEFT, buff=0.15)
+        rf = MathTex(r"(\mu_1\otimes\mu_2)(A_1\times A_2)=\mu_1(A_1)\,\mu_2(A_2)", font_size=34).to_edge(UP, buff=0.35)
+        ton = VGroup(
+            Tex(r"\textbf{Tonelli:} $f\ge0$ measurable, $\mu_1,\mu_2$ $\sigma$-finite:", font_size=32),
+            MathTex(r"\int f\,\mathrm d(\mu_1\otimes\mu_2)=\int\!\Big(\int f\,\mathrm d\mu_2\Big)\mathrm d\mu_1"
+                    r"=\int\!\Big(\int f\,\mathrm d\mu_1\Big)\mathrm d\mu_2", font_size=30),
+            Tex(r"(values in $[0,\infty]$, no integrability needed)", font_size=28, color=GREY_B),
+            Tex(r"\textbf{Fubini:} the same for $f$ of either sign, if $\int|f|\,\mathrm d(\mu_1\otimes\mu_2)<\infty$",
+                font_size=32),
+            Tex(r"$\Rightarrow$ check $\int|f|<\infty$ with Tonelli first", font_size=32, color=HI),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        if ton.width > 8.2:
+            ton.scale_to_fit_width(8.2)
+        ton.move_to([2.45, -0.6, 0])
+        with self.say("The product measure is fixed by the rectangle formula: the measure of A one times A two is "
+                      "the product of the measures. Tonelli: for a non-negative measurable f on a product of sigma "
+                      "finite spaces, the double integral equals both iterated integrals, finite or not. Fubini: "
+                      "for f of either sign the same holds, if f is integrable. So check that first, with Tonelli "
+                      "applied to the absolute value."):
+            self.play(Write(rf), Create(ax), run_time=1.5)
+            self.play(Create(a1), Create(a2), FadeIn(a1l), FadeIn(a2l), run_time=1)
+            self.play(FadeIn(rect), run_time=self.t_left(0.15))
+            self.play(FadeIn(ton[0]), FadeIn(ton[1]), run_time=self.t_left(0.3))
+            self.play(FadeIn(ton[2]), run_time=self.t_left(0.2))
+            self.play(FadeIn(ton[3]), run_time=self.t_left(0.4))
+            self.play(FadeIn(ton[4]), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- worked example: sin(y)/y over the triangle 0 < x < y < pi
+        ax = ax_plain([0, 3.5, 1], [0, 3.5, 1], 4.6, 4.6).move_to([-4.0, -0.9, 0])
+        labs = VGroup(MathTex("x", font_size=30).next_to(ax.x_axis, RIGHT, buff=0.1),
+                      MathTex("y", font_size=30).next_to(ax.y_axis, UP, buff=0.1),
+                      MathTex(r"\pi", font_size=28).next_to(ax.c2p(PI, 0), DOWN, buff=0.1),
+                      MathTex(r"\pi", font_size=28).next_to(ax.c2p(0, PI), LEFT, buff=0.1))
+        tri = Polygon(ax.c2p(0, 0), ax.c2p(PI, PI), ax.c2p(0, PI), stroke_color=FC, fill_color=FC, fill_opacity=0.25)
+        dlab = MathTex("D", font_size=32, color=FC).move_to(ax.c2p(0.9, 2.3))
+        yT = ValueTracker(0.1)
+        hsl = always_redraw(lambda: Line(ax.c2p(0, yT.get_value()), ax.c2p(yT.get_value(), yT.get_value()),
+                                         color=HI, stroke_width=7))
+        hll = always_redraw(lambda: MathTex(r"\text{length } y", font_size=28, color=HI).next_to(
+            ax.c2p(yT.get_value(), yT.get_value()), RIGHT, buff=0.15))
+        q = MathTex(r"\int_D\frac{\sin y}{y}\,\lambda^2(\mathrm d(x,y)),\quad D=\{0<x<y<\pi\}", font_size=36).to_edge(UP, buff=0.35)
+        bad = MathTex(r"\int_0^\pi\!\Big(\int_x^\pi\frac{\sin y}{y}\,\mathrm dy\Big)\mathrm dx:\ \text{no elementary antiderivative}",
+                      font_size=30, color=GREY_B)
+        bad.scale_to_fit_width(min(bad.width, 7.6)).move_to([2.7, 1.9, 0])
+        good = VGroup(
+            Tex(r"$f\ge0$ on $D$: Tonelli, any order", font_size=30, color=LOW),
+            MathTex(r"=\int_0^\pi\Big(\int_0^y\mathrm dx\Big)\frac{\sin y}{y}\,\mathrm dy", font_size=34),
+            MathTex(r"=\int_0^\pi y\,\frac{\sin y}{y}\,\mathrm dy=\int_0^\pi\sin y\,\mathrm dy=2", font_size=34, color=HI),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([2.6, -0.8, 0])
+        with self.say("Sheet four: sine y over y on the triangle where x runs from zero to y, and y from zero to "
+                      "pi. The integrand is not negative there, so Tonelli lets us pick the order. Integrating "
+                      "over y first needs an antiderivative of sine y over y, which has no elementary form. "
+                      "Integrate over x first: at height y the slice has length y, which cancels the denominator, "
+                      "and what remains is the integral of sine y from zero to pi: two."):
+            self.play(Write(q), Create(ax), FadeIn(labs), run_time=1.5)
+            self.play(FadeIn(tri), FadeIn(dlab), run_time=1)
+            self.play(FadeIn(bad), run_time=self.t_left(0.3))
+            self.play(FadeIn(good[0]), run_time=self.t_left(0.15))
+            self.add(hsl, hll)
+            self.play(yT.animate.set_value(3.0), Write(good[1]), run_time=self.t_left(0.5), rate_func=linear)
+            self.play(Write(good[2]), yT.animate.set_value(1.6), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- counterexample
+        N = 28
+        ax = ax_plain([0, 1, 1], [0, 1, 1], 4.6, 4.6).move_to([-3.9, -0.5, 0])
+        cells = VGroup()
+        for i in range(N):
+            for j in range(N):
+                x, y = (i + 0.5) / N, (j + 0.5) / N
+                v = (x * x - y * y) / (x * x + y * y) ** 2
+                c = interpolate_color(BLACK, RED_C if v > 0 else BLUE_C, min(1, abs(v) / 6) ** 0.5)
+                cells.add(Square(side_length=4.6 / N, stroke_width=0, fill_color=c, fill_opacity=1)
+                          .move_to(ax.c2p(x, y)))
+        cl = VGroup(MathTex("x", font_size=28).next_to(ax.c2p(1, 0), DOWN, buff=0.1),
+                    MathTex("y", font_size=28).next_to(ax.c2p(0, 1), LEFT, buff=0.1))
+        fx = MathTex(r"f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}\ \ \text{on}\ (0,1)^2", font_size=40).move_to([2.6, 2.4, 0])
+        r1 = MathTex(r"\int_0^1\!\!\int_0^1 f\,\mathrm dy\,\mathrm dx=\int_0^1\frac{\mathrm dx}{1+x^2}=+\frac\pi4",
+                     font_size=36, color=RED_C).move_to([2.6, 0.9, 0])
+        r2 = MathTex(r"\int_0^1\!\!\int_0^1 f\,\mathrm dx\,\mathrm dy=-\frac\pi4", font_size=36, color=BLUE_C).move_to([2.6, -0.5, 0])
+        r3 = MathTex(r"\int\!\!\int|f|=\infty\ \Rightarrow\ \text{Fubini makes no promise}", font_size=34,
+                     color=HI).move_to([2.6, -2.0, 0])
+        with self.say("Skip the check, and this happens. Take x squared minus y squared, over x squared plus y "
+                      "squared, squared, on the unit square. Integrating over y first gives pi over four, over x "
+                      "first minus pi over four. The absolute value has infinite integral near the corner, so "
+                      "Fubini makes no promise."):
+            self.play(FadeIn(cells, lag_ratio=0.002), FadeIn(cl), Write(fx), run_time=2.5)
+            self.play(Write(r1), run_time=self.t_left(0.4))
+            self.play(Write(r2), run_time=self.t_left(0.5))
+            self.play(FadeIn(r3), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- change of variables: polar coordinates
+        lp = NumberPlane(x_range=[0, 2, 0.5], y_range=[0, 2 * PI, PI / 4], x_length=2.8, y_length=4.4,
+                         background_line_style={"stroke_color": FC, "stroke_width": 2, "stroke_opacity": 0.8},
+                         axis_config={"stroke_opacity": 0})
+        lp.move_to([-5.0, -0.8, 0])
+        rl = MathTex("r", font_size=30).next_to(lp, DOWN, buff=0.1)
+        tl = MathTex(r"\varphi", font_size=30).next_to(lp, LEFT, buff=0.1)
+        grid = VGroup()
+        for r in np.linspace(0.25, 2, 8):
+            grid.add(ParametricFunction(lambda t, r=r: [r * np.cos(t), r * np.sin(t), 0], t_range=[0, 2 * PI],
+                                        color=FC, stroke_width=2))
+        for t in np.linspace(0, 2 * PI, 17)[:-1]:
+            grid.add(Line([0, 0, 0], [2 * np.cos(t), 2 * np.sin(t), 0], color=FC, stroke_width=2))
+        grid.move_to([-0.2, -0.8, 0])
+        cut = Line([-0.2, -0.8, 0], [1.8, -0.8, 0], color=RED, stroke_width=5)
+        arr = Arrow([-3.3, -0.8, 0], [-2.4, -0.8, 0], buff=0, color=GREY_B)
+        phl = MathTex(r"\phi", font_size=32).next_to(arr, UP, buff=0.1)
+        cell = Polygon(*[[-0.2 + r * np.cos(t), -0.8 + r * np.sin(t), 0] for r, t in
+                         [(1.25, PI / 8), (1.5, PI / 8), (1.5, PI / 4), (1.25, PI / 4)]],
+                       color=HI, fill_opacity=0.6, stroke_width=0)
+        cel = MathTex(r"r\,\mathrm dr\,\mathrm d\varphi", font_size=30, color=HI).move_to([1.15, 0.35, 0])
+        tf = MathTex(r"\int_V f\,\mathrm d\lambda^d=\int_U f(\phi(y))\,|\det\mathrm d\phi_y|\,\lambda^d(\mathrm dy)",
+                     font_size=36).to_edge(UP, buff=0.3)
+        tfl = Tex(r"$\phi:U\to V$ a $C^1$-diffeomorphism of open sets, new $\to$ old variables (\emph{Transformationssatz})",
+                  font_size=28, color=GREY_B).next_to(tf, DOWN, buff=0.2)
+        ga = VGroup(MathTex(r"\int_{\mathbb R^2}e^{-x^2-y^2}\,\mathrm d\lambda^2", font_size=32),
+                    MathTex(r"=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}\,r\,\mathrm dr\,\mathrm d\varphi=\pi", font_size=32),
+                    Tex(r"ray $\{\varphi=0\}$: null set, remove it", font_size=28, color=RED)
+                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+        ga.scale_to_fit_width(min(ga.width, 4.6)).move_to([4.45, -1.7, 0])
+        with self.say("Finally the change of variables formula, Transformationssatz. For a C one diffeomorphism "
+                      "phi between open sets, the integral of f over the image equals the integral of f of phi "
+                      "times the absolute Jacobian determinant. The factor belongs to the map from the new "
+                      "variables to the old ones: in polar coordinates it is r, a small cell has area r d r d phi, "
+                      "and the Gaussian over the plane gives pi. The ray where polar coordinates fail is a null "
+                      "set, so we simply remove it."):
+            self.play(Write(tf), FadeIn(tfl), run_time=2)
+            self.play(Create(lp), FadeIn(rl), FadeIn(tl), run_time=1)
+            self.play(GrowArrow(arr), FadeIn(phl), TransformFromCopy(lp, grid), run_time=2.5)
+            self.play(FadeIn(cell), FadeIn(cel), run_time=1)
+            self.play(Write(ga[0]), Write(ga[1]), run_time=self.t_left(0.5))
+            self.play(Create(cut), FadeIn(ga[2]), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        self.outro([
+            (r"Cavalieri: $\lambda^d(A)=\int\lambda^{d-1}(A_x)\,\mathrm dx$", "Cavalieri: a volume is the integral of its slice areas."),
+            (r"Tonelli for $f\ge0$; Fubini only after $\int|f|<\infty$ (by Tonelli)",
+             "Tonelli for non-negative functions; Fubini only after checking integrability with Tonelli."),
+            (r"choose the order that makes the inner integral easy",
+             "Choose the order of integration that makes the inner integral easy."),
+            (r"$\int_Vf=\int_U f\circ\phi\,|\det\mathrm d\phi|$; polar: $r\,\mathrm dr\,\mathrm d\varphi$",
+             "Change variables with the absolute Jacobian of the map from new to old variables."),
+        ])
+
+
+# =========================================================================== c05
+class M3Ch05Lp(ChapterVideo):
+    COURSE = "m3"
+    CHAPTER = "c05"
+    TITLE = "Lebesgue spaces"
+
+    def construct(self):
+        self.intro("Lebesgue-Räume ($L^p$-Räume)",
+                   "Integrability comes in grades. The L p spaces measure how integrable a function is, and L "
+                   "two adds geometry: inner products, orthonormal bases and projections.")
+
+        # ---- definition, classes
+        d1 = MathTex(r"\|f\|_p=\Big(\int|f|^p\,\mathrm d\mu\Big)^{1/p}\ \ (1\le p<\infty),\qquad"
+                     r"\|f\|_\infty=\inf\big\{\lambda:\ \mu(\{|f|>\lambda\})=0\big\}", font_size=36).to_edge(UP, buff=0.4)
+        d2 = MathTex(r"L^p=\mathcal L^p/\!\sim,\qquad f\sim g\iff f=g\ \ \text{a.e.}", font_size=38).next_to(d1, DOWN, buff=0.4)
+        ax = ax_plain([0, 6, 1], [0, 2.4, 1], 8, 2.8).shift(DOWN * 1.9 + LEFT * 1.8)
+        f = lambda x: 1.2 + 0.7 * np.sin(1.1 * x)
+        gr = ax.plot(f, x_range=[0, 6, 0.01], color=FC, stroke_width=4)
+        holes = VGroup(*[Circle(radius=0.07, color=FC, stroke_width=3).move_to(ax.c2p(x, f(x))) for x in (1.3, 3.1, 4.6)])
+        moved = VGroup(*[Dot(ax.c2p(x, y), color=UPC) for x, y in ((1.3, 0.3), (3.1, 2.2), (4.6, 2.1))])
+        same = Tex(r"same element of $L^p$:\\ $\|\cdot\|_p$ is now a norm", font_size=30, color=UPC).next_to(ax, RIGHT, buff=0.1).shift(UP * 0.6)
+        with self.say("For p from one to infinity, the p norm of f is the integral of the absolute value of f to "
+                      "the p, to the power one over p; for p equal to infinity it is the essential supremum, the "
+                      "smallest bound that holds almost everywhere. Functions that agree almost everywhere are "
+                      "identified, and on these classes, L p, the p norm is a true norm."):
+            self.play(Write(d1), run_time=3)
+            self.play(Create(ax), Create(gr), run_time=1.2)
+            self.play(Write(d2), run_time=1.5)
+            self.play(FadeIn(holes), FadeIn(moved), run_time=1)
+            self.play(FadeIn(same), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- power-law test and the sheet example
+        ax = ax_plain([0, 5, 1], [0, 3.2, 1], 5.6, 3.4).move_to([-3.6, 0.2, 0])
+        aT = ValueTracker(0.5)
+        gr = always_redraw(lambda: ax.plot(lambda x: x ** -aT.get_value(), x_range=[3.2 ** (-1 / aT.get_value()), 5, 0.005],
+                                           color=FC, stroke_width=4))
+        gl = always_redraw(lambda: MathTex(rf"|x|^{{-\alpha}},\ \alpha={aT.get_value():.2f}", font_size=32,
+                                           color=FC).move_to(ax.c2p(3.2, 2.4)))
+        z0 = Tex(r"near $0$:\\ $\alpha p<1$", font_size=28, color=LOW).next_to(ax.c2p(0.7, 0), DOWN, buff=0.3)
+        zi = Tex(r"at $\infty$: $\alpha p>1$", font_size=28, color=UPC).next_to(ax.c2p(4.2, 0), DOWN, buff=0.3)
+        pl = NumberLine(x_range=[1, 6, 1], length=4.8, include_numbers=True, font_size=26).move_to([3.3, 0.9, 0])
+        pinf = MathTex(r"p\to\infty", font_size=26).next_to(pl, RIGHT, buff=0.15)
+        b0 = always_redraw(lambda: Line(pl.n2p(1), pl.n2p(min(6, 1 / aT.get_value())), color=LOW, stroke_width=10).shift(UP * 0.45))
+        bi = always_redraw(lambda: Line(pl.n2p(min(6, 1 / aT.get_value())), pl.n2p(6), color=UPC, stroke_width=10).shift(UP * 0.85))
+        lb = MathTex(r"p<1/\alpha", font_size=28, color=LOW).move_to([2.3, 2.45, 0])
+        li = MathTex(r"p>1/\alpha", font_size=28, color=UPC).move_to([5.4, 2.45, 0])
+        rule = Tex(r"large $p$ punishes singularities, small $p$ punishes slow decay", font_size=32,
+                   color=HI).to_edge(UP, buff=0.4)
+        with self.say("Which p? Power laws decide. The absolute value of x to the minus alpha is p integrable near "
+                      "zero exactly when alpha p is below one, and at infinity exactly when alpha p is above one. "
+                      "Large p punishes singularities, small p punishes slow decay."):
+            self.play(Create(ax), FadeIn(rule), run_time=1.2)
+            self.add(gr, gl)
+            self.play(FadeIn(z0), FadeIn(zi), Create(pl), FadeIn(pinf), run_time=1.5)
+            self.add(b0, bi)
+            self.play(FadeIn(lb), FadeIn(li), run_time=1)
+            self.play(aT.animate.set_value(0.3), run_time=self.t_left(0.9))
+        ex = VGroup(
+            MathTex(r"e^{-x^2}:\ \ p\in[1,\infty]", font_size=32),
+            MathTex(r"\tfrac1{1+x^2}\le\min(1,x^{-2}):\ \ p\in[1,\infty]", font_size=32),
+            MathTex(r"\tfrac{\sin x}{x}:\ |f|\le\min(1,|x|^{-1})\ \Rightarrow\ p\in(1,\infty]", font_size=32, color=HI),
+            Tex(r"$p=1$: humps $\ge\frac{2}{(k+1)\pi}$, harmonic series", font_size=28, color=GREY_B),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+        ex.scale_to_fit_width(min(ex.width, 6.4)).move_to([3.65, -1.7, 0])
+        with self.say("Sheet six. The Gaussian and one over one plus x squared are bounded and decay fast enough "
+                      "for every p. Sine x over x is bounded and its tail is at most one over x, so it lies in L p "
+                      "for every p above one, infinity included. For p equal to one, its humps add up like the "
+                      "harmonic series."):
+            self.play(FadeIn(ex[0]), aT.animate.set_value(0.6), run_time=self.t_left(0.25))
+            self.play(FadeIn(ex[1]), run_time=self.t_left(0.3))
+            self.play(FadeIn(ex[2]), aT.animate.set_value(1.0), run_time=self.t_left(0.5))
+            self.play(FadeIn(ex[3]), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- Hoelder, Minkowski, inclusion, Riesz-Fischer
+        h = MathTex(r"\|fg\|_1\le\|f\|_p\,\|g\|_q,\quad \frac1p+\frac1q=1", font_size=40)
+        hl = Tex(r"Hölder ($p=q=2$: Cauchy--Schwarz)", font_size=28, color=GREY_B)
+        m = MathTex(r"\|f+g\|_p\le\|f\|_p+\|g\|_p", font_size=40)
+        ml = Tex("Minkowski", font_size=28, color=GREY_B)
+        inc = MathTex(r"\mu(\Omega)<\infty,\ p\le q:\ \ \|f\|_p\le\mu(\Omega)^{\frac1p-\frac1q}\|f\|_q", font_size=36)
+        incl = Tex(r"so $L^q\subseteq L^p$; on $\mathbb R$ no inclusion either way", font_size=28, color=GREY_B)
+        rf = MathTex(r"L^p\ \text{complete},\ 1\le p\le\infty", font_size=38, color=HI)
+        rfl = Tex(r"Riesz--Fischer: a Banach space (\emph{Banachraum})", font_size=28, color=GREY_B)
+        col = VGroup(VGroup(h, hl).arrange(DOWN, buff=0.12), VGroup(m, ml).arrange(DOWN, buff=0.12),
+                     VGroup(inc, incl).arrange(DOWN, buff=0.12), VGroup(rf, rfl).arrange(DOWN, buff=0.12)
+                     ).arrange(DOWN, buff=0.45)
+        col.scale_to_fit_width(min(col.width, 7.0)).move_to([3.2, 0, 0])
+        ax = ax_plain([1, 3.2, 1], [0, 6.0, 2], 5.0, 4.6).move_to([-4.0, -0.4, 0])
+        pls = VGroup(*[MathTex(str(k), font_size=26).next_to(ax.c2p(k, 0), DOWN, buff=0.12) for k in (1, 2, 3)])
+        pxl = MathTex("p", font_size=30).next_to(ax.x_axis, RIGHT, buff=0.1)
+        asy = DashedLine(ax.c2p(3, 0), ax.c2p(3, 6), color=RED)
+        pT = ValueTracker(1.0)
+        nrm = always_redraw(lambda: ax.plot(lambda p: (3 / (3 - p)) ** (1 / p), x_range=[1, pT.get_value(), 0.005],
+                                            color=FC, stroke_width=4))
+        nd = always_redraw(lambda: Dot(ax.c2p(pT.get_value(), (3 / (3 - pT.get_value())) ** (1 / pT.get_value())),
+                                       color=HI, radius=0.06))
+        nl = always_redraw(lambda: MathTex(rf"\|x^{{-1/3}}\|_{{L^p[0,1]}}={(3 / (3 - pT.get_value())) ** (1 / pT.get_value()):.2f}",
+                                           font_size=30, color=FC).next_to(ax, UP, buff=0.2))
+        with self.say("Two inequalities do most of the work. Hölder: the one norm of f g is at most the p norm of f "
+                      "times the q norm of g, for conjugate exponents; with p and q equal to two it is "
+                      "Cauchy-Schwarz. Minkowski is the triangle inequality. On a space of finite measure, Hölder "
+                      "gives the inclusion: L q lies inside L p when p is below q. On zero to one, the p norm of x "
+                      "to the minus one third grows with p and blows up at three. And Riesz-Fischer: every L p is "
+                      "complete."):
+            self.play(Write(h), FadeIn(hl), run_time=2.5)
+            self.play(Write(m), FadeIn(ml), run_time=self.t_left(0.2))
+            self.play(Write(inc), FadeIn(incl), run_time=self.t_left(0.3))
+            self.play(Create(ax), FadeIn(pls), FadeIn(pxl), Create(asy), run_time=1)
+            self.add(nrm, nd, nl)
+            self.play(pT.animate.set_value(2.93), run_time=self.t_left(0.75), rate_func=rate_functions.ease_in_sine)
+            self.play(Write(rf), FadeIn(rfl), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- L^p convergence vs a.e. convergence
+        nT = ValueTracker(1)
+        a1 = ax_plain([0, 1, 1], [0, 4.4, 1], 5.2, 3.6).move_to([-3.5, -0.1, 0])
+        pk = always_redraw(lambda: box(a1, 0, 1 / nT.get_value(), np.sqrt(nT.get_value()), UPC, op=0.55, sw=2))
+        l1 = MathTex(r"\sqrt n\,1_{(0,1/n)}:\ \ \to0\ \text{everywhere},\ \ \|f_n\|_2=1", font_size=30, color=UPC).next_to(a1, UP, buff=0.2)
+        a2 = ax_plain([0, 1, 1], [0, 1.6, 1], 5.2, 3.6).move_to([3.5, -0.1, 0])
+        mT = ValueTracker(2)
+
+        def tw():
+            mm = int(mT.get_value())
+            k = int(np.floor(np.log2(mm)))
+            j = mm - 2 ** k
+            return box(a2, j / 2 ** k, (j + 1) / 2 ** k, 1, LOW, op=0.55, sw=2)
+
+        tb = always_redraw(tw)
+        x0 = 0.37
+        probe = DashedLine(a2.c2p(x0, 0), a2.c2p(x0, 1.45), color=HI)
+        pv = always_redraw(lambda: MathTex(
+            rf"h_n(x_0)={1 if tw().get_left()[0] <= a2.c2p(x0, 0)[0] <= tw().get_right()[0] else 0}",
+            font_size=30, color=HI).move_to(a2.c2p(0.66, 1.35)))
+        l2 = MathTex(r"\text{sliding blocks: }\|h_n\|_p\to0,\ \text{no point converges}", font_size=30,
+                     color=LOW).next_to(a2, UP, buff=0.2)
+        link = Tex(r"$L^p$-convergence $\Rightarrow$ a subsequence converges a.e.;\ \ "
+                   r"a.e.\ + majorant $\Rightarrow$ $L^p$", font_size=32).to_edge(DOWN, buff=0.35)
+        with self.say("Convergence in L p and pointwise convergence differ. The peak root n on zero to one over n "
+                      "tends to zero at every point but keeps two norm one, so it converges to nothing in L two. "
+                      "The sliding dyadic blocks have norms tending to zero, yet converge at no point. The link: "
+                      "an L p convergent sequence has an almost everywhere convergent subsequence."):
+            self.play(Create(a1), Create(a2), FadeIn(l1), FadeIn(l2), Create(probe), run_time=1.5)
+            self.add(pk, tb, pv)
+            self.play(nT.animate.set_value(16), mT.animate.set_value(31.99), run_time=self.t_left(0.7), rate_func=linear)
+            self.play(FadeIn(link), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- L^2: inner product, bases, Gram-Schmidt -> Legendre
+        ip = MathTex(r"\langle f,g\rangle_2=\int\overline f\,g\,\mathrm d\mu", font_size=40).move_to([-3.4, 3.2, 0])
+        ipl = Tex(r"antilinear in the first slot", font_size=26, color=GREY_B).next_to(ip, DOWN, buff=0.12)
+        pa = MathTex(r"f=\sum_k\langle f_k,f\rangle f_k\iff\|f\|_2^2=\sum_k|\langle f_k,f\rangle|^2", font_size=34,
+                     color=HI).move_to([3.3, 3.2, 0])
+        pal = Tex(r"complete orthonormal basis $\iff$ Parseval", font_size=26, color=GREY_B).next_to(pa, DOWN, buff=0.12)
+        ax = ax_plain([-1, 1, 0.5], [-2.1, 2.1, 1], 6.0, 4.6).move_to([-3.0, -1.4, 0])
+        xl = VGroup(MathTex("-1", font_size=24).next_to(ax.c2p(-1, 0), DL, buff=0.05),
+                    MathTex("1", font_size=24).next_to(ax.c2p(1, 0), DR, buff=0.05))
+        Ps = [lambda x: 1 + 0 * x, lambda x: x, lambda x: (3 * x * x - 1) / 2, lambda x: (5 * x ** 3 - 3 * x) / 2]
+        cols = [FC, LOW, UPC, PINK]
+        mons = [ax.plot(lambda x, n=n: x ** n, x_range=[-1, 1, 0.01], color=cols[n], stroke_width=3) for n in range(4)]
+        qs = [ax.plot(lambda x, n=n: np.sqrt((2 * n + 1) / 2) * Ps[n](x), x_range=[-1, 1, 0.01], color=cols[n],
+                      stroke_width=4) for n in range(4)]
+        mlab = MathTex(r"1,\ x,\ x^2,\ x^3", font_size=32).move_to([3.3, 0.9, 0])
+        gs = MathTex(r"v_n=m_n-\sum_{j<n}\langle q_j,m_n\rangle q_j,\quad q_n=\frac{v_n}{\|v_n\|_2}", font_size=32).move_to([3.3, 0.0, 0])
+        qlab = VGroup(
+            MathTex(r"q_n=\sqrt{\tfrac{2n+1}{2}}\,P_n", font_size=32, color=HI),
+            MathTex(r"P_2=\tfrac{3x^2-1}2,\ \ P_3=\tfrac{5x^3-3x}2", font_size=30),
+            Tex(r"Legendre polynomials, complete in $L^2([-1,1])$", font_size=28, color=GREY_B),
+        ).arrange(DOWN, buff=0.22).move_to([3.3, -1.9, 0])
+        with self.say("For p equal to two there is an inner product, the integral of f bar times g, antilinear in "
+                      "the first slot: L two is a Hilbert space. An orthonormal basis is complete when every f is "
+                      "the sum of its coefficients times the basis vectors, equivalently when Parseval's identity "
+                      "holds. Sheet seven runs Gram-Schmidt on one, x, x squared, x cubed over minus one to one: "
+                      "out come the normalised Legendre polynomials."):
+            self.play(Write(ip), FadeIn(ipl), run_time=1.5)
+            self.play(Write(pa), FadeIn(pal), run_time=self.t_left(0.3))
+            self.play(Create(ax), FadeIn(xl), *[Create(c) for c in mons], FadeIn(mlab), run_time=1.5)
+            self.play(Write(gs), run_time=1.5)
+            dt = self.t_left(0.7) / 4
+            for n in range(4):
+                self.play(Transform(mons[n], qs[n]), run_time=dt)
+            self.play(FadeIn(qlab), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        self.outro([
+            (r"$|x|^{-\alpha}\in L^p$: near $0$ iff $\alpha p<1$, at $\infty$ iff $\alpha p>1$",
+             "Power laws decide: a singularity needs alpha p below one, a tail needs alpha p above one."),
+            (r"Hölder; finite measure: $L^q\subseteq L^p$ for $p\le q$",
+             "Hölder gives the inclusions on spaces of finite measure."),
+            (r"$L^p$-convergence $\ne$ a.e.\ convergence; a subsequence links them",
+             "Convergence in L p and almost everywhere differ; a subsequence links them."),
+            (r"$L^2$: Hilbert space, Parseval, Gram--Schmidt $\to$ Legendre",
+             "L two is a Hilbert space: bases, Parseval, and Gram-Schmidt."),
         ])

@@ -821,8 +821,14 @@ class E6C10Superconductivity(Chapter):
         ln = always_redraw(lambda: ax.plot(lambda x: x * T.get_value(), x_range=[0, min(3, 1.25 / T.get_value()), 0.01],
                                            color=BLUE_C, stroke_width=3))
         lnl = MathTex(r"m=x\,\frac{T}{T_c}", font_size=30, color=BLUE_C).next_to(ax.c2p(0.55, 1.05), LEFT, buff=0.1)
-        sol = always_redraw(lambda: Dot(ax.c2p(m_s(T.get_value()) / T.get_value() if T.get_value() < 1 else 0,
-                                               m_s(T.get_value())), radius=0.1, color=WHITE))
+        def sol_dot():
+            tv = T.get_value()
+            ms = m_s(tv)
+            x = ms / tv if tv < 1 else 0
+            d = Dot(ax.c2p(min(x, 3), ms), radius=0.1, color=WHITE)
+            return d.set_opacity(0) if x > 3 else d
+
+        sol = always_redraw(sol_dot)
         bx = Axes(x_range=[0, 1.3, 0.5], y_range=[0, 1.1, 0.5], x_length=4.2, y_length=2.6,
                   axis_config={"include_ticks": False}).move_to([4.3, -1.75, 0])
         bxl = MathTex(r"T/T_c", font_size=26).next_to(bx.x_axis.get_end(), DOWN, buff=0.1)
@@ -883,8 +889,8 @@ class E6C11Summary(Chapter):
             r"\chi=\frac{C}{T},\ \ \chi=\frac{C}{T-\Theta}",
         ]
         cells = VGroup(*[MathTex(s, font_size=28) for s in items])
-        grid = VGroup(VGroup(*cells[:6]).arrange(DOWN, buff=0.42, aligned_edge=LEFT),
-                      VGroup(*cells[6:]).arrange(DOWN, buff=0.42, aligned_edge=LEFT))
+        grid = VGroup(VGroup(*cells[:6]).arrange(DOWN, buff=0.72, aligned_edge=LEFT),
+                      VGroup(*cells[6:]).arrange(DOWN, buff=0.72, aligned_edge=LEFT))
         grid.arrange(RIGHT, buff=0.7, aligned_edge=UP)
         grid.scale_to_fit_width(13.2)
         if grid.height > 6.3:
