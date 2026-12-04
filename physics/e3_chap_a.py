@@ -612,7 +612,7 @@ class E3Ch03Fourier(ChapterVideo):
         # ---- GVD broadening, worked example
         ax2 = Axes(x_range=[-6, 18], y_range=[-1.1, 1.1], x_length=13, y_length=2.2,
                    axis_config={"stroke_opacity": 0.35, "include_ticks": False},
-                   y_axis_config={"stroke_opacity": 0}).shift(UP * 0.35)
+                   y_axis_config={"stroke_opacity": 0, "include_tip": False}).shift(UP * 0.35)
 
         def chirped(xc, wd, a, c, kk=7.0):
             pts = np.linspace(xc - 3.2 * wd, xc + 3.2 * wd, 500)
@@ -636,7 +636,7 @@ class E3Ch03Fourier(ChapterVideo):
             MathTex(r"10\ \text{fs FWHM}:\ \ \tau_0=\frac{10\ \text{fs}}{2\sqrt{\ln2}}=6.0\ \text{fs}", font_size=34),
             MathTex(r"1\ \text{cm BK7},\ k''=44.7\ \text{fs}^2/\text{mm}:\ \ \frac{xk''}{\tau_0^2}=12.4", font_size=34),
             MathTex(r"\Rightarrow\ \tau=74.7\ \text{fs},\ \ \text{FWHM}=124\ \text{fs}", font_size=34, color=YELLOW),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([0, -2.45, 0])
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([0, -2.3, 0])
         with self.say("The next term, k double prime, the group velocity dispersion, sorts the colours: in glass "
                       "red runs ahead and blue lags behind, and the pulse is chirped and longer. A Gaussian pulse "
                       "grows as tau zero times the square root of one plus x k double prime over tau zero squared, "

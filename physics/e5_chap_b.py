@@ -374,7 +374,7 @@ class E5Ch11WeakBosons(ChapterVideo):
                      MathTex(r"M_Z=91.2\ \text{GeV}/c^2", font_size=34, color=YELLOW)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.6, 0.6, 0])
         idl = Tex("ideal", font_size=24, color=GREY_B).next_to(axj.c2p(36, 0.95), LEFT, buff=0.1)
-        sml = Tex("width, motion", font_size=24, color=YELLOW).next_to(axj.c2p(46, 0.25), UP, buff=0.1)
+        sml = Tex(r"width,\\ motion", font_size=24, color=YELLOW).move_to(axj.c2p(46, 0.5))
         with self.say("The W decays to a lepton and a neutrino, which escapes: missing transverse momentum. The lepton's "
                       "transverse momentum is half the W mass times sine theta, and most decays pile up just below the "
                       "maximum, the Jacobian peak. Its edge gives the W mass, eighty point four GeV; the Z, seen as a "
