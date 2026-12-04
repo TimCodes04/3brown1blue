@@ -1,0 +1,46 @@
+[
+ {
+  "t": 0,
+  "title": "Bonding"
+ },
+ {
+  "t": 134,
+  "title": "Lattices and the reciprocal lattice"
+ },
+ {
+  "t": 258,
+  "title": "Diffraction and the structure factor"
+ },
+ {
+  "t": 388,
+  "title": "Lattice vibrations and phonons"
+ },
+ {
+  "t": 506,
+  "title": "Heat capacity"
+ },
+ {
+  "t": 631,
+  "title": "Free electrons"
+ },
+ {
+  "t": 735,
+  "title": "Bloch electrons and bands"
+ },
+ {
+  "t": 851,
+  "title": "Electrons in fields"
+ },
+ {
+  "t": 978,
+  "title": "Semiconductors"
+ },
+ {
+  "t": 1122,
+  "title": "Superconductivity and magnetism"
+ },
+ {
+  "t": 1254,
+  "title": "Summary"
+ }
+]

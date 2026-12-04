@@ -88,5 +88,15 @@
   "chapter": "c18",
   "title": "Nonlinear optics",
   "seconds": 193
+ },
+ {
+  "chapter": "c19",
+  "title": "Quantum phenomena of light",
+  "seconds": 189
+ },
+ {
+  "chapter": "c20",
+  "title": "Thermal radiation",
+  "seconds": 178
  }
 ]
