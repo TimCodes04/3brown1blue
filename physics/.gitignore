@@ -1,3 +1,5 @@
 media/
 audio_cache/
 __pycache__/
+e3_overview*.mp4
+*.wav
