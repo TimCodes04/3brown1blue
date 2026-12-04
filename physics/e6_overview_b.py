@@ -494,8 +494,8 @@ class E6C09Semiconductors(Chapter):
             return ax, VGroup(ax, vb, c, lab, kl, Tex(ann, font_size=28, color=GREY_B).next_to(ax, DOWN, buff=0.1))
 
         axA, gA = panel(-3.6, "GaAs", lambda k: 1.42 + 1.6 * k ** 2, r"direct, $E_g=1.42$ eV", (-0.86, 0.86))
-        axB, gB = panel(3.0, "Si", lambda k: np.minimum(1.12 + 2.2 * (k - 0.75) ** 2, 2.3 + 1.6 * k ** 2),
-                        r"indirect, $E_g=1.12$ eV", (-0.43, 1))
+        axB, gB = panel(3.0, "Si", lambda k: np.minimum(1.12 + 2.2 * (k - 0.75) ** 2, 2.0 + 1.6 * k ** 2),
+                        r"indirect, $E_g=1.12$ eV", (-0.45, 1))
         ph1 = Arrow(axA.c2p(0, 0), axA.c2p(0, 1.42), buff=0, color=YELLOW, stroke_width=5,
                     max_tip_length_to_length_ratio=0.15)
         p1l = Tex("photon", font_size=28, color=YELLOW).next_to(ph1, LEFT, buff=0.1)
@@ -504,7 +504,7 @@ class E6C09Semiconductors(Chapter):
         pn2 = Arrow(axB.c2p(0, 1.12), axB.c2p(0.75, 1.12), buff=0, color=GREEN_C, stroke_width=5,
                     max_tip_length_to_length_ratio=0.2)
         p2l = Tex("photon", font_size=28, color=YELLOW).next_to(ph2, LEFT, buff=0.1)
-        pnl = Tex("+ phonon", font_size=28, color=GREEN_C).next_to(pn2, UP, buff=0.1)
+        pnl = Tex("+ phonon", font_size=28, color=GREEN_C).next_to(pn2, DOWN, buff=0.12)
         ge = Tex(r"Ge: indirect, 0.66 eV", font_size=28, color=GREY_B).next_to(gB[5], DOWN, buff=0.1)
         with self.say("A semiconductor is an insulator with a small gap: silicon one point one two electronvolts, "
                       "germanium zero point six six, gallium arsenide one point four two. Gallium arsenide has a direct"
