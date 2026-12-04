@@ -23,5 +23,15 @@
   "chapter": "c04",
   "title": "Product measures, Fubini and change of variables",
   "seconds": 190
+ },
+ {
+  "chapter": "c05",
+  "title": "Lebesgue spaces",
+  "seconds": 199
+ },
+ {
+  "chapter": "c06",
+  "title": "Curve integrals",
+  "seconds": 178
  }
 ]

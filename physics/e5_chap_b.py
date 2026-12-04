@@ -1097,8 +1097,8 @@ class E5Ch15Baryons(ChapterVideo):
                           for i, s, n in octs],
                         MathTex(r"\Sigma^0,\Lambda", font_size=26, color=TEAL_C).next_to(OP(0, -1), UP, buff=0.12))
         oh = MathTex(r"\tfrac12^+\ \text{octet}", font_size=32, color=TEAL_C).move_to([ocx, -2.7, 0])
-        lam = Tex(r"$uds$: $(ud)$ with $S=I=1$: $\Sigma^0$; \ $S=I=0$: $\Lambda$ (77 MeV lighter)",
-                  font_size=24, color=GREY_A).move_to([3.9, -3.4, 0])
+        lam = Tex(r"$uds$ twice: $(ud)$ with $S=I=1$: $\Sigma^0$;\\ $S=I=0$: $\Lambda$, 77 MeV lighter",
+                  font_size=24, color=GREY_A).move_to([3.9, -3.45, 0])
         sl = VGroup(*[MathTex(f"S={-k}" if k else "S=0", font_size=24, color=GREY_B).move_to([0.6, y0 - k * uy, 0]) for k in range(4)])
         with self.say("Spin three halves is symmetric, so the flavour must be symmetric too: exactly ten states, the "
                       "decuplet. Each strange quark adds about a hundred fifty MeV, so the Omega minus, three strange "
