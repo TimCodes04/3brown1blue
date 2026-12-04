@@ -54,6 +54,25 @@ def fit(m, lo, hi):
     return m
 
 
+def live(prefix, getter, pos, color=WHITE, fs=32, d=2, sign=False):
+    """Static MathTex prefix plus a DecimalNumber that follows getter() (no LaTeX run per frame)."""
+    pre = MathTex(prefix, font_size=fs, color=color)
+    clean = lambda: (lambda v: 0.0 if abs(v) < 0.5 * 10 ** -d else v)(float(getter()))
+    num = DecimalNumber(clean(), num_decimal_places=d, font_size=fs, color=color, include_sign=sign)
+    g = VGroup(pre, num).arrange(RIGHT, buff=0.12).move_to(pos)
+    num.add_updater(lambda m: m.set_value(clean()).next_to(pre, RIGHT, buff=0.12))
+    return g
+
+
+def follow(mob, pos_fn, how=None):
+    """mob keeps a fixed shape and follows pos_fn() (move_to, or next_to with direction how)."""
+    if how is None:
+        mob.add_updater(lambda m: m.move_to(pos_fn()))
+    else:
+        mob.add_updater(lambda m: m.next_to(pos_fn(), how[0], buff=how[1]))
+    return mob
+
+
 def fmt(v, d=2):
     v = 0.0 if abs(v) < 0.5 * 10 ** -d else v
     return f"{v:.{d}f}"
@@ -67,9 +86,8 @@ class M3Ch06CurveIntegrals(ChapterVideo):
 
     def construct(self):
         self.intro("Kurvenintegrale",
-                   "In one dimension, the integral of a derivative only sees the end points. In the plane, many "
-                   "paths join two points. When does a curve integral depend only on its ends? The answer is "
-                   "the real half of complex analysis.")
+                   "In the plane, many paths join two points. When does a curve integral depend only on its end "
+                   "points? The answer is the real half of complex analysis.")
 
         # ---- definition, a path-dependent example
         C = np.array([-5.8, -3.0, 0])
@@ -98,10 +116,8 @@ class M3Ch06CurveIntegrals(ChapterVideo):
         r1 = MathTex(r"\gamma(t)=(\cos t,\sin t):\ \ \text{integrand}\ -1", font_size=32, color=HI)
         r2 = MathTex(r"\tilde\gamma(t)=(1-t,\,t):\ \ \text{integrand}\ -1", font_size=32, color=LOW)
         VGroup(r1, r2).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ex, DOWN, buff=0.3)
-        vA = always_redraw(lambda: MathTex(rf"\int_\gamma\omega={fmt(-sT.get_value() * PI / 2)}", font_size=36,
-                                           color=HI).move_to([1.6, -3.1, 0]))
-        vS = always_redraw(lambda: MathTex(rf"\int_{{\tilde\gamma}}\omega={fmt(-sT.get_value())}", font_size=36,
-                                           color=LOW).move_to([4.6, -3.1, 0]))
+        vA = live(r"\int_\gamma\omega=", lambda: -sT.get_value() * PI / 2, [1.6, -3.1, 0], HI, 36)
+        vS = live(r"\int_{\tilde\gamma}\omega=", lambda: -sT.get_value(), [4.6, -3.1, 0], LOW, 36)
         with self.say("A one form, Differentialform, is a sum of coefficient functions f i times d x i. To integrate "
                       "it along a path gamma, insert the path: x becomes gamma of t, and d x i becomes gamma i prime "
                       "of t, d t. The result does not depend on the parametrisation, and it flips sign when you run "
@@ -129,7 +145,7 @@ class M3Ch06CurveIntegrals(ChapterVideo):
             y0 = np.sqrt(max(0.0, c / 1.28 - 1))
             levels.add(ParametricFunction(lambda y, c=c: t2(c / (y * y + 1), y), t_range=[y0, 1.28],
                                           color=BLUE_D, stroke_width=2.5, stroke_opacity=0.8))
-        lvl = Tex(r"level lines of $F$", font_size=26, color=BLUE_C).next_to(t2(1.3, 1.3), DOWN, buff=0.1).shift(LEFT * 0.6)
+        lvl = Tex(r"level lines of $F$", font_size=26, color=BLUE_C).next_to(t2(1.0, 0), DOWN, buff=0.15)
         g1 = lambda t: (t * t, np.sin(PI * t / 2))
         p1 = ParametricFunction(lambda t: t2(*g1(t)), t_range=[0, 1], color=HI, stroke_width=5)
         p2 = Line(t2(0, 0), t2(1, 1), color=LOW, stroke_width=5)
@@ -150,11 +166,9 @@ class M3Ch06CurveIntegrals(ChapterVideo):
         e7 = MathTex(r"F=x_1x_2^2+x_1,\quad \int_\gamma\omega=F(1,1)-F(0,0)=2", font_size=34,
                      color=HI).next_to(e6, DOWN, buff=0.3)
         for m_ in (e1, e2, e3, e4, e5, e6, e7):
-            fit(m_, -0.4, 6.9)
-        w1 = always_redraw(lambda: MathTex(rf"F={fmt(F(*g1(qT.get_value())))}", font_size=32, color=HI
-                                           ).move_to([1.6, -3.3, 0]))
-        w2 = always_redraw(lambda: MathTex(rf"F={fmt(F(qT.get_value(), qT.get_value()))}", font_size=32, color=LOW
-                                           ).move_to([4.4, -3.3, 0]))
+            fit(m_, 0.0, 6.9)
+        w1 = live(r"F=", lambda: F(*g1(qT.get_value())), [1.6, -3.3, 0], HI, 32)
+        w2 = live(r"F=", lambda: F(qT.get_value(), qT.get_value()), [4.4, -3.3, 0], LOW, 32)
         with self.say("A form is exact, exakt, if it is the differential of a function F. Then the integral is F at "
                       "the end minus F at the start: independent of the path, and zero around every loop. Exact forms "
                       "are closed, geschlossen: d i f j equals d j f i, by Schwarz. That is the first test. Not closed "
@@ -184,7 +198,7 @@ class M3Ch06CurveIntegrals(ChapterVideo):
         xp = lambda: O + rT.get_value() * np.array([np.cos(PI / 2 + aT.get_value()), np.sin(PI / 2 + aT.get_value()), 0])
         ray = always_redraw(lambda: Line(O, xp(), color=HI, stroke_width=5))
         xd = always_redraw(lambda: Dot(xp(), color=HI, radius=0.1))
-        xl = always_redraw(lambda: MathTex("x", font_size=32, color=HI).next_to(xp(), RIGHT, buff=0.1))
+        xl = follow(MathTex("x", font_size=32, color=HI), xp, (RIGHT, 0.1))
         pc = MathTex(r"F(x)=\int_0^1\sum_i f_i\big(z+t(x-z)\big)\,(x_i-z_i)\,\mathrm dt", font_size=36
                      ).move_to([3.3, 2.4, 0])
         pcl = Tex(r"closed on star-shaped $S$ $\Rightarrow$ exact on $S$\\ (Poincaré lemma)", font_size=32,
@@ -212,8 +226,7 @@ class M3Ch06CurveIntegrals(ChapterVideo):
                                          color=HI, stroke_width=6))
         cd = always_redraw(lambda: Dot(O + 1.9 * np.array([np.cos(phT.get_value()), np.sin(phT.get_value()), 0]),
                                        color=HI))
-        val = always_redraw(lambda: MathTex(rf"\oint\omega={phT.get_value():.2f}", font_size=36, color=HI
-                                            ).move_to([3.3, 0.2, 0]))
+        val = live(r"\oint\omega=", phT.get_value, [3.3, 0.2, 0], HI, 36)
         w = MathTex(r"\omega=\frac{-x_2\,\mathrm dx_1+x_1\,\mathrm dx_2}{x_1^2+x_2^2}\ \ \text{on}\ \mathbb R^2\setminus\{0\}",
                     font_size=36).move_to([3.0, 2.7, 0])
         w2 = Tex(r"closed, but $\oint_{|x|=r}\omega=2\pi\ne0$: not exact", font_size=32).next_to(w, DOWN, buff=0.35)
@@ -337,7 +350,7 @@ class M3Ch07ComplexFunctions(ChapterVideo):
         run = always_redraw(lambda: ParametricFunction(
             lambda t: P0 + us * np.array([J(t, int(nT.get_value())).real, J(t, int(nT.get_value())).imag, 0]),
             t_range=[0, max(phT.get_value(), 0.01)], color=HI, stroke_width=5))
-        nl = always_redraw(lambda: MathTex(rf"n={int(nT.get_value())}", font_size=36, color=HI).next_to(O, UP, buff=2.2))
+        nl = live(r"n=", nT.get_value, O + UP * 2.4, HI, 36, d=0)
         wh = MathTex(r"\oint_{\partial B_r(z_0)}(z-z_0)^n\,\mathrm dz=\begin{cases}2\pi i,& n=-1\\ 0,& n\ne-1\end{cases}",
                      font_size=40).move_to([3.4, 2.75, 0])
         ci = MathTex(r"\int_\gamma f(z)\,\mathrm dz=\int_a^b f(\gamma(t))\,\gamma'(t)\,\mathrm dt", font_size=34,
@@ -404,8 +417,8 @@ class M3Ch07ComplexFunctions(ChapterVideo):
         xi = always_redraw(lambda: Dot(O + R * np.array([np.cos(tT.get_value()), np.sin(tT.get_value()), 0]), color=UPC))
         ln = always_redraw(lambda: DashedLine(zz, O + R * np.array([np.cos(tT.get_value()), np.sin(tT.get_value()), 0]),
                                               color=UPC))
-        xl = always_redraw(lambda: MathTex(r"\xi", font_size=32, color=UPC).move_to(
-            O + (R + 0.35) * np.array([np.cos(tT.get_value()), np.sin(tT.get_value()), 0])))
+        xl = follow(MathTex(r"\xi", font_size=32, color=UPC),
+                    lambda: O + (R + 0.35) * np.array([np.cos(tT.get_value()), np.sin(tT.get_value()), 0]))
         cf = MathTex(r"f(z)=\frac1{2\pi i}\oint_{\partial B_r(a)}\frac{f(\xi)}{\xi-z}\,\mathrm d\xi", font_size=38
                      ).move_to([3.4, 2.7, 0])
         cfl = Tex(r"$\overline B_r(a)\subset U$, $\ z\in B_r(a)$", font_size=28, color=GREY_B).next_to(cf, DOWN, buff=0.2)
@@ -428,7 +441,7 @@ class M3Ch07ComplexFunctions(ChapterVideo):
         self.clear_all()
 
         # ---- power series: radius = distance to the nearest singularity; identity theorem
-        axes, to = plane([-3.2, -0.4, 0], 1.6, (-2.3 + 0j, 2.6 + 0j), (-2.1, 2.1))
+        axes, to = plane([-3.7, -0.4, 0], 1.6, (-1.9 + 0j, 2.5 + 0j), (-2.1, 2.1))
         poles = VGroup(cross(to(1j)), cross(to(-1j)))
         pl = VGroup(MathTex("i", font_size=32).next_to(to(1j), LEFT, buff=0.15),
                     MathTex("-i", font_size=32).next_to(to(-1j), LEFT, buff=0.15))
@@ -446,7 +459,7 @@ class M3Ch07ComplexFunctions(ChapterVideo):
         idt = Tex(r"identity theorem: $f=g$ on a set with an\\ accumulation point in connected $U$\\ "
                   r"$\Rightarrow f=g$ on all of $U$", font_size=28, color=GREY_B).next_to(rad, DOWN, buff=0.4)
         for m_ in (ps, an, rad, idt):
-            fit(m_, 0.3, 6.9)
+            fit(m_, 0.7, 6.9)
         with self.say("So holomorphic functions are power series, with radius of convergence equal to the distance to "
                       "the nearest singularity. One over one plus z squared has poles at plus and minus i, so its series "
                       "around zero stops at radius one, even on the real line. Around one, the radius is root two. And "
@@ -652,9 +665,8 @@ class M3Ch09RealIntegrals(ChapterVideo):
 
     def construct(self):
         self.intro("Berechnung reeller Integrale mit dem Residuensatz",
-                   "Many real integrals that resist every substitution become a finite sum of residues. Continue "
-                   "the integrand into the complex plane, close the path, and prove that the added piece does not "
-                   "matter.")
+                   "Many real integrals that resist every substitution become a sum of residues: continue the "
+                   "integrand into the complex plane, close the path, and control the added piece.")
 
         # ---- type 1: full period, z = e^{i phi}
         u = 1.15
@@ -665,8 +677,7 @@ class M3Ch09RealIntegrals(ChapterVideo):
         poutl = MathTex("2", font_size=28, color=GREY_B).next_to(to(2), UP, buff=0.15)
         phT = ValueTracker(0.0)
         zd = always_redraw(lambda: Dot(to(np.exp(1j * phT.get_value())), color=HI, radius=0.1))
-        zdl = always_redraw(lambda: MathTex(r"e^{i\varphi}", font_size=28, color=HI).move_to(
-            to(1.45 * np.exp(1j * phT.get_value()))))
+        zdl = follow(MathTex(r"e^{i\varphi}", font_size=28, color=HI), lambda: to(1.45 * np.exp(1j * phT.get_value())))
         ax = ax_plain([0, TAU, PI], [0, 1.1, 0.5], 6.2, 2.4).move_to([3.2, -2.2, 0])
         g = lambda p: 1 / (5 - 4 * np.cos(p))
         gr = ax.plot(g, x_range=[0, TAU, 0.01], color=FC, stroke_width=4)
@@ -674,8 +685,7 @@ class M3Ch09RealIntegrals(ChapterVideo):
                     MathTex(r"2\pi", font_size=26).next_to(ax.c2p(TAU, 0), DOWN, buff=0.1),
                     MathTex(r"\varphi", font_size=28).next_to(ax.c2p(TAU, 0), RIGHT, buff=0.15))
         area = always_redraw(lambda: ax.get_area(gr, x_range=[0, max(phT.get_value(), 0.001)], color=FC, opacity=0.4))
-        al = always_redraw(lambda: MathTex(
-            rf"\int_0^\varphi={integrate_g(phT.get_value()):.3f}", font_size=30, color=FC).move_to(ax.c2p(4.9, 0.85)))
+        al = live(r"\int_0^\varphi=", lambda: integrate_g(phT.get_value()), ax.c2p(4.9, 0.85), FC, 30, d=3)
         s1 = MathTex(r"z=e^{i\varphi}:\ \ \cos\varphi=\tfrac12\big(z+\tfrac1z\big),\ \ \mathrm d\varphi=\frac{\mathrm dz}{iz}",
                      font_size=34).move_to([2.6, 3.2, 0])
         s2 = MathTex(r"\int_0^{2\pi}\frac{\mathrm d\varphi}{5-4\cos\varphi}=\oint_{|z|=1}\frac{i\,\mathrm dz}{(2z-1)(z-2)}",
@@ -712,14 +722,12 @@ class M3Ch09RealIntegrals(ChapterVideo):
                           Arc(radius=u * R, start_angle=0, angle=PI, arc_center=to(0), color=UPC, stroke_width=5))
 
         cont = always_redraw(contour)
-        Rl = always_redraw(lambda: MathTex("R", font_size=30, color=UPC).next_to(to(RT.get_value() * np.exp(0.75j)), UR,
-                                                                                    buff=0.06))
+        Rl = follow(MathTex("R", font_size=30, color=UPC), lambda: to(RT.get_value() * np.exp(0.75j)), (UR, 0.06))
         top = Tex(r"$\int_{\mathbb R}\frac{p}{q}\,\mathrm dx$: no real pole, $\deg q\ge\deg p+2$; close in the upper half-plane",
                   font_size=30, color=GREY_B).to_edge(UP, buff=0.3)
         ex = MathTex(r"\int_{-\infty}^{\infty}\frac{x^2}{(x^2+1)(x^2+4)}\,\mathrm dx", font_size=36).move_to([3.6, 2.2, 0])
-        bnd = always_redraw(lambda: MathTex(
-            rf"\Big|\int_{{\text{{arc}}}}\Big|\le\pi R\cdot\frac4{{R^2}}=\frac{{4\pi}}R={4 * PI / RT.get_value():.2f}",
-            font_size=34, color=UPC).move_to([3.6, 0.9, 0]))
+        bnd = live(r"\Big|\int_{\text{arc}}\Big|\le\pi R\cdot\frac4{R^2}=\frac{4\pi}R=", lambda: 4 * PI / RT.get_value(),
+                   [3.6, 0.9, 0], UPC, 34)
         bl = Tex(r"$|z^2+a^2|\ge R^2-a^2$ on $|z|=R$", font_size=28, color=GREY_B).move_to([3.6, -0.05, 0])
         res = MathTex(r"\operatorname{Res}_i=\frac i6,\qquad\operatorname{Res}_{2i}=-\frac i3", font_size=34
                       ).move_to([3.6, -1.1, 0])
@@ -763,8 +771,7 @@ class M3Ch09RealIntegrals(ChapterVideo):
                                         arc_center=to(0), color=UPC, stroke_width=5))
         line = Line(to(-3.5), to(3.5), color=HI, stroke_width=5)
         crs = VGroup(cross(to(1j)), cross(to(-1j)))
-        wl = always_redraw(lambda: MathTex(rf"\omega={wT.get_value():+.2f}", font_size=34, color=LOW
-                                           ).move_to(to(-2.6 + 3.3j)))
+        wl = live(r"\omega=", wT.get_value, to(-2.6 + 3.3j), LOW, 34, sign=True)
         decl = Tex(r"shaded: $|e^{i\omega z}|$ small", font_size=26, color=LOW).move_to(to(2.2 - 3.4j))
         f1 = MathTex(r"|e^{i\omega z}|=e^{-\omega y}", font_size=40).move_to([3.4, 3.0, 0])
         f2 = Tex(r"$\omega>0$: close in $\mathbb H^+$; \ $\omega<0$: close in $\mathbb H^-$", font_size=30
@@ -806,7 +813,7 @@ class M3Ch09RealIntegrals(ChapterVideo):
 
         cont = always_redraw(ind)
         p0 = Dot(to(0), color=POLE, radius=0.08)
-        rl = always_redraw(lambda: MathTex(rf"r={rT.get_value():.2f}", font_size=30, color=LOW).move_to(to(-1.6 + 1.0j)))
+        rl = live(r"r=", rT.get_value, to(-1.6 + 1.0j), LOW, 30)
         d1 = MathTex(r"\mathcal P\!\!\int_{\mathbb R}\frac{f(x)}x\,\mathrm dx=\lim_{r\downarrow0}\int_{|x|>r}"
                      r"\frac{f(x)}x\,\mathrm dx", font_size=34).move_to([3.4, 3.0, 0])
         d2 = MathTex(r"\int_{\text{small arc}}\frac{f(z)}z\,\mathrm dz\ \to\ -i\pi f(0)", font_size=34, color=LOW
@@ -853,9 +860,8 @@ class M3Ch10Fourier(ChapterVideo):
 
     def construct(self):
         self.intro("Fourier-Techniken",
-                   "Fourier coefficients are coordinates: the functions e to the i k x form a complete orthonormal "
-                   "basis of L two. Derivatives become multiplications, so series can be summed and differential "
-                   "equations split into one equation per mode.")
+                   "Fourier coefficients are coordinates in L two. Derivatives become multiplications, so series "
+                   "can be summed and differential equations split into one equation per mode.")
 
         # ---- basis, coefficients, partial sums of an indicator
         ax = ax_plain([0, TAU, PI], [-0.35, 1.35, 1], 7.6, 3.6).move_to([-2.6, -1.4, 0])
@@ -872,8 +878,7 @@ class M3Ch10Fourier(ChapterVideo):
 
         ps = always_redraw(lambda: ax.plot(lambda x: PN(x, int(NT.get_value())), x_range=[0, TAU, 0.01], color=HI,
                                            stroke_width=3))
-        nl = always_redraw(lambda: MathTex(rf"P_N f,\ N={int(NT.get_value())}", font_size=32, color=HI
-                                           ).move_to(ax.c2p(4.9, 1.2)))
+        nl = live(r"P_N f,\ N=", lambda: int(NT.get_value()), ax.c2p(4.9, 1.2), HI, 32, d=0)
         fl = MathTex(r"f=1_{[0,\pi]}", font_size=32, color=FC).move_to(ax.c2p(1.5, 1.28))
         d = VGroup(
             MathTex(r"e_k(x)=\frac{e^{ikx}}{\sqrt{2\pi}},\ \ k\in\mathbb Z", font_size=34),
@@ -908,8 +913,7 @@ class M3Ch10Fourier(ChapterVideo):
         gN = always_redraw(lambda: ax.plot(
             lambda x: PI ** 2 / 3 + sum(4 * np.cos(k * x) / k ** 2 for k in range(1, int(MT.get_value()) + 1)),
             x_range=[0, TAU, 0.02], color=HI, stroke_width=3))
-        gNl = always_redraw(lambda: MathTex(rf"N={int(MT.get_value())}", font_size=30, color=HI
-                                            ).move_to(ax.c2p(PI, 9.0)))
+        gNl = live(r"N=", lambda: int(MT.get_value()), ax.c2p(PI, 9.0), HI, 30, d=0)
         gl = MathTex(r"(x-\pi)^2", font_size=32, color=FC).move_to(ax.c2p(1.2, 9.6))
         s1 = MathTex(r"(x-\pi)^2=\frac{\pi^2}3+4\sum_{k\ge1}\frac{\cos kx}{k^2}", font_size=36).move_to([3.4, 2.6, 0])
         s1b = Tex(r"$\sum_k|c_k|<\infty$: uniform convergence, valid at every $x$", font_size=28,
@@ -983,7 +987,7 @@ class M3Ch10Fourier(ChapterVideo):
         dc = always_redraw(dens)
         mx = always_redraw(lambda: Dot(O + (R0 + 1.2) * np.array([np.cos(3 * tT.get_value()), np.sin(3 * tT.get_value()), 0]),
                                        color=HI, radius=0.09))
-        tl = always_redraw(lambda: MathTex(rf"t={tT.get_value():.2f}", font_size=32).move_to(O + np.array([0, 0, 0])))
+        tl = live(r"t=", tT.get_value, O, WHITE, 32)
         dl = MathTex(r"|\psi(t,x)|^2=\frac{1+\cos(x-3t)}{2\pi}", font_size=30, color=FC).move_to(O + np.array([0, -3.15, 0]))
         q = VGroup(
             MathTex(r"-\Delta e_k=k^2e_k", font_size=36),
@@ -1022,7 +1026,7 @@ class M3Ch10Fourier(ChapterVideo):
         l1 = MathTex(r"e^{-ax^2/2}", font_size=34, color=FC).next_to(a1, UP, buff=0.05)
         l2 = MathTex(r"\tfrac{1}{\sqrt a}\,e^{-k^2/(2a)}", font_size=34, color=UPC).next_to(a2, UP, buff=0.05)
         arr = MathTex(r"\xrightarrow{\ \mathcal F\ }", font_size=44).move_to([0, -1.2, 0])
-        al = always_redraw(lambda: MathTex(rf"a={aT.get_value():.2f}", font_size=30).move_to([0, -2.4, 0]))
+        al = live(r"a=", aT.get_value, [0, -2.4, 0], WHITE, 30)
         with self.say("On the whole line, the sum becomes an integral: the Fourier transform, f hat of k, is one over two "
                       "pi to the d over two, times the integral of e to the minus i k x, times f. It is continuous and "
                       "vanishes at infinity, and by Plancherel it extends to a unitary map of L two. A Gaussian goes to "
@@ -1122,8 +1126,7 @@ class M3Ch11Distributions(ChapterVideo):
                              ax.c2p(n + 0.42, np.exp(-lam) * lam ** n / factorial(n)), color=HI, stroke_width=5)
                         for n in range(11)])
         bbars = always_redraw(bars)
-        ml = always_redraw(lambda: MathTex(rf"\text{{Bin}}(m,\,3/m),\ m={int(round(np.exp(mT.get_value())))}",
-                                           font_size=32, color=FC).move_to([4.6, -0.6, 0]))
+        ml = live(r"\text{Bin}(m,\,3/m),\ m=", lambda: int(round(np.exp(mT.get_value()))), [4.6, -0.6, 0], FC, 32, d=0)
         pll = MathTex(r"\text{Poi}(3)", font_size=32, color=HI).move_to([4.6, -1.3, 0])
         num = MathTex(r"m=1000,\ p=0.003:\ \ 0.22415\ \text{vs}\ 0.22404", font_size=28, color=GREY_B
                       ).move_to([4.4, -2.3, 0])

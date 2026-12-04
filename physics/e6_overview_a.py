@@ -495,8 +495,8 @@ class E6C03Diffraction(Chapter):
             MathTex(r"\text{fcc: } h,k,l\ \text{all even or all odd}", font_size=32),
             MathTex(r"\text{diamond: also not }h+k+l=4n+2", font_size=32),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([3.4, -0.9, 0])
-        rules.scale_to_fit_width(min(rules.width, 6.6))
-        rules.move_to([3.6, -0.9, 0])
+        rules.scale_to_fit_width(min(rules.width, 6.0))
+        rules.move_to([3.95, -0.9, 0])
         orig = Dot(Oc, radius=0.1, color=WHITE)
         with self.say("The lattice decides where reflections can appear, the basis how strong they are. Sum the form "
                       "factors f of the atoms in the cell, each with its phase: the structure factor, S h k l. Each "
@@ -520,7 +520,7 @@ class E6C03Diffraction(Chapter):
                       Transform(tag, Tex("fcc", font_size=34).move_to(tag)), run_time=self.t_left(0.35))
             self.play(FadeIn(rules[2]), *kill(lambda h, k: h % 2 == 0 and k % 2 == 0 and (h + k) % 4 == 2),
                       Transform(tag, Tex("diamond", font_size=34).move_to(tag)), run_time=self.t_left())
-        note = Tex(r"extinctions $=$ you indexed with a non-primitive cell", font_size=34, color=YELLOW).to_edge(DOWN, buff=0.35)
+        note = Tex(r"extinctions $=$ you indexed\\with a non-primitive cell", font_size=34, color=YELLOW).move_to([3.95, -2.7, 0])
         with self.say("Extinctions mean you indexed with a non-primitive cell. The survivors form the true reciprocal "
                       "lattice: fcc for a bcc crystal, and bcc for an fcc one."):
             self.play(Write(note), run_time=2)
@@ -889,7 +889,7 @@ class E6C05HeatCapacity(Chapter):
         r2 = Tex(r"$e^{\Theta/2T}$: umklapp\\ freezes out", font_size=28).next_to(ax.c2p(us[imax] + 0.2, vals[imax]), UR,
                                                                                 buff=0.1)
         r3 = Tex(r"$1/T$", font_size=28).next_to(ax.c2p(0.3, lam(0.3)), UP, buff=0.2)
-        sk = Tex("(model curve)", font_size=24, color=GREY_B).next_to(ax0, DOWN, buff=0.1).align_to(ax0, RIGHT)
+        sk = Tex("(model curve)", font_size=24, color=GREY_B).next_to(ax0, DOWN, buff=0.12)
         side = VGroup(
             MathTex(r"\Lambda=\tfrac13\,C\,v\,l,\qquad \frac1l=\sum_i\frac1{l_i}", font_size=36),
             MathTex(r"\mathbf q_1+\mathbf q_2=\mathbf q_3+\mathbf G", font_size=36, color=YELLOW),

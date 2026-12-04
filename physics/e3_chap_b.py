@@ -1134,13 +1134,19 @@ class E3Ch09GeometricOptics(ChapterVideo):
         Fl = VGroup(MathTex("F", font_size=28).next_to(F1, DOWN, buff=0.1), MathTex("F'", font_size=28).next_to(F2, DOWN, buff=0.1))
 
         # deflection rule: a parallel bundle meets in the focal plane
-        aa = 0.12
-        bundle = VGroup()
-        for xh in (-1.6, -0.8, 0.0, 0.8, 1.6):
-            hit = np.array([LX, AY + xh])
-            foc = np.array([LX + fs, AY + fs * aa])
-            d = (foc - hit) / np.linalg.norm(foc - hit)
-            bundle.add(poly([hit - np.array([LX + 6.8, aa * (LX + 6.8)]), hit, foc + 1.6 * d], color=YELLOW, width=2.5))
+        def bundle_fn(aa):
+            g = VGroup()
+            for xh in (-1.6, -0.8, 0.0, 0.8, 1.6):
+                hit = np.array([LX, AY + xh])
+                foc = np.array([LX + fs, AY + fs * aa])
+                d = (foc - hit) / np.linalg.norm(foc - hit)
+                g.add(poly([hit - np.array([LX + 6.8, aa * (LX + 6.8)]), hit, foc + 1.6 * d], color=YELLOW, width=2.5))
+            return g
+
+        tilt = ValueTracker(0.12)
+        bundle = bundle_fn(0.12)
+        live_b = always_redraw(lambda: bundle_fn(tilt.get_value()))
+        fdot_t = always_redraw(lambda: Dot([LX + fs, AY + fs * tilt.get_value(), 0], color=RED_C, radius=0.08))
         fpl = DashedLine([LX + fs, AY - 2.3, 0], [LX + fs, AY + 2.3, 0], color=GREY_B)
         fpll = Tex("focal plane", font_size=24, color=GREY_B).next_to([LX + fs, AY + 2.3, 0], UP, buff=0.08)
         rule = MathTex(r"\Delta\alpha=\alpha_a-\alpha_b=\frac{x}{f}", font_size=40).move_to([-4.3, 3.3, 0])
@@ -1151,9 +1157,12 @@ class E3Ch09GeometricOptics(ChapterVideo):
                       "one over f equals n minus one, times one over R one minus one over R two."):
             self.play(Create(axis), GrowFromCenter(lens), FadeIn(F1), FadeIn(F2), FadeIn(Fl), Write(rule), run_time=1.5)
             self.play(LaggedStart(*[Create(m) for m in bundle], lag_ratio=0.15), Create(fpl), FadeIn(fpll), run_time=2.5)
-            self.wait(self.t_left(0.3))
+            self.remove(bundle)
+            self.add(live_b, fdot_t)
+            self.play(tilt.animate.set_value(-0.15), run_time=self.t_left(0.25))
+            self.play(tilt.animate.set_value(0.05), run_time=self.t_left(0.3))
             self.play(Write(lm), FadeIn(lml), run_time=min(2.5, self.t_left()))
-        self.play(FadeOut(bundle), FadeOut(fpl), FadeOut(fpll), FadeOut(rule), FadeOut(lm), FadeOut(lml), run_time=0.6)
+        self.play(FadeOut(live_b), FadeOut(fdot_t), FadeOut(fpl), FadeOut(fpll), FadeOut(rule), FadeOut(lm), FadeOut(lml), run_time=0.6)
 
         g = ValueTracker(30.0)
         X = lambda cm: LX - cm * s
@@ -1426,7 +1435,7 @@ class E3Ch10Aberrations(ChapterVideo):
         rl = MathTex(r"F_\mathrm{red}", font_size=28, color=wl_color(643.8)).move_to([xF(643.8), AY - 1.55, 0])
         exag = Tex("focal shift exaggerated", font_size=22, color=GREY_B).move_to([-5.6, -1.75, 0])
 
-        ax = Axes(x_range=[440, 700, 40], y_range=[-16, 12, 4], x_length=5.0, y_length=3.6,
+        ax = Axes(x_range=[440, 700, 40], y_range=[-16, 12, 4], x_length=5.0, y_length=3.6, tips=False,
                   axis_config={"include_ticks": True, "tick_size": 0.05}).move_to([3.7, -0.9, 0])
         xt = VGroup(*[MathTex(str(v), font_size=22).next_to(ax.c2p(v, -16), DOWN, buff=0.12) for v in (480, 560, 640)])
         xlab = MathTex(r"\lambda\ (\mathrm{nm})", font_size=24).next_to(ax.c2p(700, -16), DOWN, buff=0.12).shift(LEFT * 0.2)
@@ -1469,7 +1478,7 @@ class E3Ch10Aberrations(ChapterVideo):
             self.play(FadeIn(bk7), run_time=min(1.0, self.t_left()))
 
         a_eq = MathTex(r"\nu_{e,1}f_1=-\nu_{e,2}f_2,\qquad \frac1f=\frac1{f_1}+\frac1{f_2}", font_size=36).move_to([-3.3, 3.3, 0])
-        a_num = MathTex(r"f=200\ \text{mm:}\ \ f_1=+87\ \text{mm (BK7)},\ \ f_2=-154\ \text{mm (F2)}", font_size=28).move_to([3.5, 3.3, 0])
+        a_num = Tex(r"$f=200$ mm: $f_1=+87$ mm (BK7),\\ $f_2=-154$ mm (F2)", font_size=30).move_to([3.9, 3.25, 0])
         a_txt = Tex(r"same focus at 480 and 643.8 nm,\\residual 0.1 mm instead of 3.1 mm", font_size=28, color=YELLOW).move_to([3.7, 2.1, 0])
         a_bot = Tex("achromat (Achromat): converging crown + diverging flint", font_size=28).move_to([-3.3, -2.6, 0])
         blue2, red2 = rayset(480.0, wl_color(480.0)), rayset(643.8, wl_color(643.8), inc=False)
@@ -1537,7 +1546,8 @@ class E3Ch10Aberrations(ChapterVideo):
 
         mk = marks(True)
         pf = Tex("paraxial focus", font_size=24, color=GREY_B).move_to([X0 + s * par[True] + 1.2, AY - 0.55, 0])
-        head = Tex(r"spherical aberration (sph\"arische Aberration): $n=1.5$, $R=50$ mm, $f=100$ mm", font_size=30).move_to([0, 3.35, 0])
+        head = VGroup(Tex(r"spherical aberration (sph\"arische Aberration)", font_size=32).move_to([-2.2, 3.35, 0]),
+                      MathTex(r"n=1.5,\ R=50\ \text{mm},\ f=100\ \text{mm}", font_size=30).move_to([4.3, 3.35, 0]))
         o1 = Tex("flat side towards the beam: only one face refracts", font_size=30, color=BLUE_B).move_to([-1.0, 2.6, 0])
         o2 = Tex("curved side towards the beam: both faces refract", font_size=30, color=BLUE_B).move_to([-1.0, 2.6, 0])
         law = MathTex(r"f-z_s\approx\frac{n^2}{2(n-1)^2}\,\frac{h^2}{f}=4.5\,\frac{h^2}{f}", font_size=34).move_to([-3.3, -2.15, 0])
@@ -1586,7 +1596,7 @@ class E3Ch10Aberrations(ChapterVideo):
             rays.add(poly([st, hit, end], color=YELLOW, width=3 if o else 2))
         td, sd = Dot([*T, 0], color=ORANGE, radius=0.08), Dot([*S, 0], color=PURPLE_B, radius=0.08)
         tl = MathTex(r"f\cos\varphi", font_size=28, color=ORANGE).move_to([*(T + 0.55 * nperp + 0.25 * d), 0])
-        sl = MathTex(r"f/\cos\varphi", font_size=28, color=PURPLE_B).move_to([*(S - 0.6 * nperp + 0.2 * d), 0])
+        sl = MathTex(r"f/\cos\varphi", font_size=28, color=PURPLE_B).move_to([*(S - 0.75 * nperp + 0.45 * d), 0])
         ang = Arc(radius=1.0, start_angle=PI, angle=-phi, arc_center=[*Lc, 0], color=WHITE)
         angl = MathTex(r"\varphi", font_size=28).move_to([*(Lc + 1.3 * np.array([-np.cos(phi / 2), np.sin(phi / 2)])), 0])
         exag = Tex("angle exaggerated", font_size=22, color=GREY_B).move_to([-5.4, -2.1, 0])
@@ -1597,13 +1607,13 @@ class E3Ch10Aberrations(ChapterVideo):
         cross = VGroup(DashedLine(PC + LEFT * 2.2, PC + RIGHT * 2.2, color=GREY_D, stroke_width=1.5),
                        DashedLine(PC + DOWN * 2.0, PC + UP * 2.0, color=GREY_D, stroke_width=1.5))
         cl = VGroup(Tex("in the tilt plane", font_size=22, color=ORANGE).next_to(PC + UP * 2.0, UP, buff=0.05),
-                    Tex(r"perpendicular", font_size=22, color=PURPLE_B).next_to(PC + RIGHT * 2.2, DOWN, buff=0.08).shift(LEFT * 0.6))
+                    Tex(r"perpendicular", font_size=22, color=PURPLE_B).next_to(PC + RIGHT * 2.2, DOWN, buff=0.08).shift(LEFT * 0.15))
         ptitle = Tex("beam cross-section at the marker", font_size=26, color=GREY_B).move_to([3.9, 2.75, 0])
 
         def section():
             sv_ = sv.get_value()
-            wt = 3.0 * abs(1 - sv_ / ft) * 0.6
-            ws = 3.0 * abs(1 - sv_ / fs_) * 0.6
+            wt = 3.0 * abs(1 - sv_ / ft)
+            ws = 3.0 * abs(1 - sv_ / fs_)
             return Ellipse(width=max(2 * ws, 0.03), height=max(2 * wt, 0.03), color=YELLOW, stroke_width=4).move_to(PC)
 
         sec = always_redraw(section)

@@ -152,12 +152,23 @@ class E6C06FreeElectrons(Chapter):
             MathTex(r"\frac{C}{T}=\gamma+\beta\,T^2", font_size=40, color=YELLOW),
             Tex(r"$\gamma$: electrons, $D(E_F)$\\ $\beta$: phonons, $\Theta$", font_size=34),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.55).move_to([3.6, 0.3, 0])
+        # only a shell of width ~k_B T around E_F can take up energy
+        fax = Axes(x_range=[0, 2, 1], y_range=[0, 1.25, 1], x_length=5.6, y_length=3.2,
+                   axis_config={"include_ticks": False}).move_to([-3.4, -0.6, 0])
+        fcv = fax.plot(lambda e: 1 / (np.exp((e - 1) / 0.05) + 1), x_range=[0, 2, 0.005], color=YELLOW, stroke_width=4)
+        fll = MathTex("f(E)", font_size=30, color=YELLOW).next_to(fax.y_axis.get_end(), RIGHT, buff=0.12)
+        fel = MathTex("E_F", font_size=30).next_to(fax.c2p(1, 0), DOWN, buff=0.15)
+        strip = Rectangle(width=fax.c2p(1.15, 0)[0] - fax.c2p(0.85, 0)[0], height=fax.c2p(0, 1.1)[1] - fax.c2p(0, 0)[1],
+                          stroke_width=0, fill_color=RED_C, fill_opacity=0.35).move_to(fax.c2p(1, 0.55))
+        sl = MathTex(r"\sim k_BT", font_size=30, color=RED_C).next_to(strip, UP, buff=0.1)
         with self.say("This is why electrons barely add to the heat capacity. Each of the few excited electrons takes "
                       "about k B T, so C el equals pi squared over three, D of E F, k B squared T: linear in T. Plot C "
                       "over T against T squared. The intercept gamma measures the density of states at the Fermi "
                       "energy, the slope the Debye temperature."):
-            self.play(Write(rt[0]), run_time=2.5)
+            self.play(Write(rt[0]), Create(fax), FadeIn(fll), FadeIn(fel), Create(fcv), run_time=2.5)
+            self.play(FadeIn(strip), FadeIn(sl), run_time=1)
             self.wait(self.t_left(0.3))
+            self.play(FadeOut(VGroup(fax, fll, fel, fcv, strip, sl)), run_time=0.5)
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(rt[1]), run_time=1.5)
             self.play(LaggedStart(*[FadeIn(p, scale=0.5) for p in pts], lag_ratio=0.1), run_time=1.5)
             self.play(Create(line), run_time=1)
@@ -612,14 +623,23 @@ class E6C09Semiconductors(Chapter):
             Tex(r"Si: model 30 meV, P measured 45 meV", font_size=30, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.4, 1.9, 0])
         sk = Tex(r"(n-Si, $n_D=10^{22}\,\mathrm m^{-3}$, model)", font_size=24, color=GREY_B).next_to(ax, DOWN, buff=0.1)
+        # hydrogen-like donor: P+ core in the Si lattice, electron on a large orbit
+        c0 = np.array([-3.2, -0.9, 0])
+        si = VGroup(*[Dot(c0 + 0.75 * np.array([i, j, 0]), radius=0.07, color=GREY_B)
+                      for i in range(-3, 4) for j in range(-3, 4) if (i, j) != (0, 0)])
+        pp = VGroup(Circle(radius=0.22, color=RED_C, fill_opacity=0.85, stroke_width=2).move_to(c0),
+                    MathTex(r"\text{P}^+", font_size=24).move_to(c0))
+        orb = DashedVMobject(Circle(radius=1.75, color=BLUE_C, stroke_width=2).move_to(c0), num_dashes=40)
+        el = Dot(c0 + RIGHT * 1.75, radius=0.11, color=BLUE_C)
         with self.say("A phosphorus atom in silicon has one electron too many, bound like in hydrogen, but with the "
                       "effective mass and screened by epsilon r: E d equals thirteen point six electronvolts times m "
                       "star over m, over epsilon r squared, tens of millielectronvolts. Plot ln n against one over T: "
                       "freeze-out onto the donors at low temperature, n equal to the donor density in the middle, and "
                       "intrinsic carriers at high temperature, with slope E g over two."):
-            self.play(Write(rt[0]), run_time=2)
-            self.play(FadeIn(rt[1]), run_time=1)
-            self.wait(self.t_left(0.35))
+            self.play(Write(rt[0]), FadeIn(si), FadeIn(pp), run_time=2)
+            self.play(FadeIn(rt[1]), Create(orb), FadeIn(el), run_time=1)
+            self.play(Rotate(el, angle=2 * PI, about_point=c0), run_time=self.t_left(0.35), rate_func=linear)
+            self.play(FadeOut(VGroup(si, pp, orb, el)), run_time=0.5)
             self.play(Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(sk), run_time=1)
             self.play(Create(curve), run_time=self.t_left(0.5))
             self.play(FadeIn(r3), Create(nd), FadeIn(ndl), run_time=self.t_left(0.5))
