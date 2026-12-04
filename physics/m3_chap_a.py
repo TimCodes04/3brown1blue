@@ -443,3 +443,176 @@ class M3Ch01Measures(ChapterVideo):
             (r"countable sets are null; so is the Cantor set",
              "Countable sets are null sets, and so is the uncountable Cantor set."),
         ])
+
+
+# =========================================================================== c02
+def fL(x):
+    return 1.7 + 1.1 * np.sin(1.1 * x - 0.4) + 0.4 * np.sin(2.7 * x)
+
+
+class M3Ch02Lebesgue(ChapterVideo):
+    COURSE = "m3"
+    CHAPTER = "c02"
+    TITLE = "The Lebesgue integral"
+
+    def construct(self):
+        self.intro("Das Lebesgue-Integral",
+                   "Now we integrate against any measure: measurable functions, simple functions climbing up "
+                   "to f, and an integral that ignores null sets.")
+
+        # ---- measurable functions
+        ax = ax_plain([0, 6.2, 1], [0, 3.4, 1], 8, 4.0).shift(DOWN * 1.2 + LEFT * 2.6)
+        xs = np.linspace(0, 6, 1501)
+        vals = fL(xs)
+        graph = ax.plot(fL, x_range=[0, 6, 0.01], color=FC, stroke_width=4)
+        aT = ValueTracker(2.2)
+        hl = always_redraw(lambda: DashedLine(ax.c2p(0, aT.get_value()), ax.c2p(6.2, aT.get_value()), color=GREY_B))
+        al = always_redraw(lambda: MathTex("a", font_size=32).next_to(ax.c2p(0, aT.get_value()), LEFT, buff=0.1))
+        st = always_redraw(lambda: VGroup(*[Line(ax.c2p(p, 0), ax.c2p(q, 0), color=HI, stroke_width=9)
+                                            for p, q in runs(vals > aT.get_value(), xs)]))
+        sl = MathTex(r"\{f>a\}", font_size=34, color=HI).next_to(ax.x_axis, DOWN, buff=0.25)
+        d1 = MathTex(r"f^{-1}(A')\in\mathcal A\ \ \text{for all } A'\in\mathcal A'", font_size=36)
+        d2 = MathTex(r"\iff\ \{f>a\}\in\mathcal A\ \ \text{for all } a\in\mathbb R", font_size=36)
+        ok = Tex(r"continuous, monotone, $1_A$ ($A\in\mathcal A$),\\ $f+g,\ fg,\ \sup_n f_n,\ \lim_n f_n$",
+                 font_size=30, color=GREY_B)
+        right = VGroup(d1, d2, ok).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_corner(UR, buff=0.35)
+        mh = Tex(r"measurable (\emph{messbar})", font_size=38, color=HI).to_corner(UL, buff=0.4)
+        with self.say("A map is measurable, messbar, if the preimage of every measurable set is measurable, and "
+                      "it is enough to check a generator. For a real function: the set where f is greater than a "
+                      "must be measurable, for every real a. Continuous and monotone functions, indicators of "
+                      "measurable sets, and sums, products, suprema and pointwise limits of measurable functions "
+                      "all pass."):
+            self.play(FadeIn(mh), Create(ax), Create(graph), Write(d1), run_time=2)
+            self.add(hl, al, st)
+            self.play(FadeIn(sl), Write(d2), run_time=1.5)
+            self.play(aT.animate.set_value(0.9), run_time=self.t_left(0.4))
+            self.play(aT.animate.set_value(2.7), FadeIn(ok), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- simple functions increase to f
+        ax = ax_plain([0, 6.2, 1], [0, 3.4, 1], 8.0, 4.6).shift(DOWN * 0.9 + LEFT * 2.6)
+        graph = ax.plot(fL, x_range=[0, 6, 0.01], color=FC, stroke_width=4)
+        fl = MathTex("f", color=FC, font_size=36).next_to(ax.c2p(6, fL(6)), RIGHT, buff=0.15)
+
+        def tn(n):
+            v = np.where(vals >= n, n, np.floor(vals * 2 ** n) / 2 ** n)
+            pts = [ax.c2p(xs[0], 0)]
+            for i in range(len(xs) - 1):
+                pts += [ax.c2p(xs[i], v[i]), ax.c2p(xs[i + 1], v[i])]
+            pts.append(ax.c2p(xs[-1], 0))
+            integ = float(np.sum(v[:-1] * np.diff(xs)))
+            return VMobject().set_points_as_corners(pts + [pts[0]]).set_stroke(LOW, 2).set_fill(LOW, 0.5), integ
+
+        exact = float(np.sum(vals[:-1] * np.diff(xs)))
+        t1, i1 = tn(1)
+        tl = MathTex(r"t_1", font_size=36, color=LOW).move_to([4.4, -1.1, 0])
+        il = MathTex(rf"\int t_1\,\mathrm d\lambda={i1:.3f}", font_size=34, color=LOW).move_to([4.4, -1.9, 0])
+        ex = MathTex(rf"\int f\,\mathrm d\lambda={exact:.3f}", font_size=34, color=FC).move_to([4.4, -2.7, 0])
+        s1 = MathTex(r"t=\sum_{j=1}^n\alpha_j1_{A_j},\quad \int t\,\mathrm d\mu=\sum_{j=1}^n\alpha_j\,\mu(A_j)",
+                     font_size=34).to_corner(UR, buff=0.35)
+        s2 = MathTex(r"\int f\,\mathrm d\mu=\sup\Big\{\int t\,\mathrm d\mu\ :\ t\le f\ \text{simple}\Big\}",
+                     font_size=34).next_to(s1, DOWN, buff=0.3).align_to(s1, RIGHT)
+        s3 = MathTex(r"t_n=\min\Big(n,\ \tfrac{\lfloor 2^n f\rfloor}{2^n}\Big)\nearrow f", font_size=34,
+                     color=LOW).next_to(s2, DOWN, buff=0.3).align_to(s1, RIGHT)
+        with self.say("A simple function, einfache Funktion, takes finitely many values alpha j on measurable sets "
+                      "A j, and its integral is the sum of alpha j times mu of A j. For a measurable f that is at "
+                      "least zero, the integral is the supremum over simple functions below f. In practice, round "
+                      "f down to the grid of step one over two to the n, capped at n. These staircases increase to "
+                      "f, and their integrals increase to the integral of f."):
+            self.play(Create(ax), Create(graph), FadeIn(fl), Write(s1), run_time=2)
+            self.play(FadeIn(t1), FadeIn(tl), FadeIn(il), run_time=1.2)
+            self.play(Write(s2), FadeIn(ex), run_time=2)
+            self.play(FadeIn(s3), run_time=1)
+            dt = self.t_left(0.9) / 4
+            for n in (2, 3, 4, 6):
+                t, i = tn(n)
+                self.play(Transform(t1, t), Transform(tl, MathTex(rf"t_{n}", font_size=36, color=LOW).move_to(tl)),
+                          Transform(il, MathTex(rf"\int t_{n}\,\mathrm d\lambda={i:.3f}", font_size=34,
+                                                color=LOW).move_to(il)), run_time=dt)
+        self.clear_all()
+
+        # ---- f = f+ - f-, integrability, almost everywhere
+        ax = ax_plain([0, 6.4, 1], [-1.6, 1.8, 1], 9, 2.9).shift(DOWN * 0.55)
+        g = lambda x: 1.3 * np.sin(1.2 * x) + 0.3
+        gp = ax.plot(g, x_range=[0, 6.3, 0.01], color=WHITE, stroke_width=3)
+        pos = ax.get_area(ax.plot(lambda x: max(g(x), 0), x_range=[0, 6.3, 0.01]), x_range=[0, 6.3], color=GREEN, opacity=0.5)
+        neg = ax.get_area(ax.plot(lambda x: min(g(x), 0), x_range=[0, 6.3, 0.01]), x_range=[0, 6.3], color=RED, opacity=0.5)
+        e1 = MathTex(r"f=", r"f_+", r"-", r"f_-", r",\qquad",
+                     r"\int f\,\mathrm d\mu=\int f_+\,\mathrm d\mu-\int f_-\,\mathrm d\mu",
+                     font_size=38).to_edge(UP, buff=0.3)
+        e1[1].set_color(GREEN)
+        e1[3].set_color(RED)
+        e2 = MathTex(r"f\ \text{integrable}\iff\int|f|\,\mathrm d\mu<\infty\iff|f|\le g,\ \ g\ \text{integrable}",
+                     font_size=36).next_to(e1, DOWN, buff=0.25)
+        n1 = MathTex(r"\mu(N)=0:\ \text{changing } f \text{ on } N \text{ changes nothing};\qquad"
+                     r"\int|f|\,\mathrm d\mu=0\iff f=0\ \text{a.e.}", font_size=32).move_to([0, -2.65, 0])
+        n2 = MathTex(r"\int 1_{\mathbb Q}\,\mathrm d\lambda=\lambda(\mathbb Q)=0,\qquad"
+                     r"f\in\mathcal R([a,b])\Rightarrow\int f\,\mathrm d\lambda=\int_a^bf\,\mathrm dx", font_size=32,
+                     color=HI).move_to([0, -3.4, 0])
+        with self.say("A function of either sign splits into its positive part minus its negative part. f is "
+                      "integrable when the integral of its absolute value is finite, equivalently when it has an "
+                      "integrable majorant. Null sets are invisible: changing f on a null set changes nothing, and "
+                      "the integral of the absolute value vanishes exactly when f is zero almost everywhere, fast "
+                      "überall. So the Dirichlet function has integral zero, and Riemann integrable functions keep "
+                      "their value."):
+            self.play(Create(ax), Create(gp), run_time=1.2)
+            self.play(FadeIn(pos), FadeIn(neg), Write(e1), run_time=2)
+            self.play(Write(e2), run_time=self.t_left(0.35))
+            self.play(Write(n1), run_time=self.t_left(0.5))
+            self.play(Write(n2), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        # ---- worked example: sin(x)/x, improper Riemann but not Lebesgue
+        X = 6 * PI
+        at = ax_plain([0, X + 0.3, PI], [0, 1.05, 0.5], 8.2, 2.3).move_to([-2.35, 1.15, 0])
+        ab = ax_plain([0, X + 0.3, PI], [0, 2.0, 0.5], 8.2, 2.1).move_to([-2.35, -2.25, 0])
+        ttl = MathTex(r"f(x)=\frac{\sin x}{x}\ \ \text{on}\ [0,\infty),\ f(0)=1", font_size=36).to_edge(UP, buff=0.2).shift(LEFT * 2.3)
+        ab_l = MathTex(r"\int_0^a f\,\mathrm dx", font_size=28, color=FC).next_to(ab.c2p(0, 2.0), RIGHT, buff=0.15)
+        at_l = MathTex(r"|f|", font_size=30, color=FC).next_to(at.c2p(0, 1.0), RIGHT, buff=0.15).shift(RIGHT * 0.3)
+        pis = VGroup(*[MathTex(s, font_size=24).next_to(at.c2p(k * PI, 0), DOWN, buff=0.1)
+                       for k, s in ((1, r"\pi"), (2, r"2\pi"), (3, r"3\pi"), (6, r"6\pi"))])
+        absf = at.plot(lambda x: abs(np.sinc(x / PI)), x_range=[0, X, 0.01], color=FC, stroke_width=3)
+        lowb = VGroup(*[at.get_area(at.plot(lambda x, k=k: abs(np.sin(x)) / ((k + 1) * PI),
+                                            x_range=[k * PI, (k + 1) * PI, 0.01]),
+                                    x_range=[k * PI, (k + 1) * PI], color=[LOW, UPC][k % 2], opacity=0.6)
+                        for k in range(6)])
+        aT = ValueTracker(0.05)
+        si = always_redraw(lambda: ab.plot(lambda x: sici(x)[0], x_range=[0, aT.get_value(), 0.02], color=FC,
+                                           stroke_width=3.5))
+        sid = always_redraw(lambda: Dot(ab.c2p(aT.get_value(), sici(aT.get_value())[0]), color=HI, radius=0.06))
+        half = DashedLine(ab.c2p(0, PI / 2), ab.c2p(X + 0.3, PI / 2), color=HI)
+        halfl = MathTex(r"\tfrac\pi2", font_size=30, color=HI).next_to(ab.c2p(0, PI / 2), LEFT, buff=0.1)
+        r1 = MathTex(r"\lim_{a\to\infty}\int_0^a f\,\mathrm dx=\frac\pi2", font_size=32, color=FC).move_to([4.6, -1.7, 0])
+        r1b = Tex(r"improperly Riemann integrable\\ (signs cancel)", font_size=28, color=GREY_B).next_to(r1, DOWN, buff=0.15)
+        r2 = MathTex(r"\int_{k\pi}^{(k+1)\pi}|f|\,\mathrm dx\ \ge\ \frac{2}{(k+1)\pi}", font_size=32).move_to([4.6, 2.2, 0])
+        r3 = MathTex(r"\int|f|\,\mathrm d\lambda\ \ge\ \frac2\pi\sum_{k\ge0}\frac1{k+1}=\infty", font_size=32).move_to([4.6, 1.1, 0])
+        r4 = Tex(r"$\Rightarrow$ not Lebesgue integrable", font_size=32, color=HI).move_to([4.6, 0.25, 0])
+        r5 = Tex(r"recipe: $0\le t_N\le|f|$, $\int t_N\,\mathrm d\lambda\to\infty$", font_size=28,
+                 color=LOW).move_to([4.6, -0.55, 0])
+        with self.say("Sheet two, task seven: sine x over x on zero to infinity. Its improper Riemann integral "
+                      "exists: the integral from zero to a tends to pi over two, because the humps alternate in "
+                      "sign and cancel. But Lebesgue needs the absolute value. On the hump from k pi to k plus one "
+                      "pi, x is at most k plus one times pi, and the absolute sine has area two there. So the "
+                      "integral of the absolute value is at least two over pi times the harmonic series: infinite. "
+                      "Not Lebesgue integrable. That is the exam recipe: bound the absolute value from below by "
+                      "simple functions whose integrals are unbounded."):
+            self.play(Write(ttl), Create(ab), FadeIn(ab_l), Create(half), FadeIn(halfl), run_time=1.5)
+            self.add(si, sid)
+            self.play(aT.animate.set_value(X), FadeIn(r1), FadeIn(r1b), run_time=self.t_left(0.3), rate_func=linear)
+            self.play(Create(at), FadeIn(pis), Create(absf), FadeIn(at_l), run_time=1.5)
+            self.play(LaggedStart(*[FadeIn(b) for b in lowb], lag_ratio=0.4), Write(r2), run_time=self.t_left(0.45))
+            self.play(Write(r3), run_time=self.t_left(0.6))
+            self.play(FadeIn(r4), run_time=self.t_left(0.35))
+            self.play(FadeIn(r5), run_time=self.t_left(0.8))
+        self.clear_all()
+
+        self.outro([
+            (r"measurable: $\{f>a\}\in\mathcal A$ for all $a\in\mathbb R$",
+             "Measurable means measurable preimages; for a real function, check the sets where f exceeds a."),
+            (r"$\int f\,\mathrm d\mu=\sup\{\int t\,\mathrm d\mu:\ t\le f\text{ simple}\}=\lim\int t_n\,\mathrm d\mu$",
+             "The integral of a non-negative f is the supremum over simple functions below it."),
+            (r"integrable $\iff\int|f|\,\mathrm d\mu<\infty$; null sets never matter",
+             "f is integrable exactly when the integral of its absolute value is finite, and null sets never matter."),
+            (r"convergence by cancellation (improper Riemann) $\ne$ Lebesgue",
+             "An improper integral that converges only by cancellation is not a Lebesgue integral."),
+        ])
