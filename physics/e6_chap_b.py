@@ -951,7 +951,8 @@ class E6Ch11Superconductivity(ChapterVideo):
             self.add(fd, fl)
             self.play(Write(rt[0]), run_time=2)
             self.play(nflux.animate.set_value(3), run_time=self.t_left(), rate_func=linear)
-        with self.say("Pairs also tunnel through thin barriers, the Josephson effects behind the SQUID. And if lambda "
+        with self.say("Pairs also tunnel through thin barriers: the Josephson effects, behind the SQUID. A voltage makes "
+                      "the junction oscillate at four hundred eighty-three point six megahertz per microvolt. And if lambda "
                       "exceeds the coherence length by more than a factor one over root two, flux enters as a lattice "
                       "of vortices, each carrying one flux quantum: a type two superconductor."):
             self.play(FadeIn(rt[1]), run_time=self.t_left(0.3))
@@ -1266,7 +1267,8 @@ class E6Ch13DielectricOptical(ChapterVideo):
         kr = steps(r"solid Kr: $n=2.23\times10^{28}\ \mathrm{m^{-3}}$,",
                    r"$\alpha=4\pi\cdot2.5\ \text{\AA}^3$, so $n\alpha/3=0.233$",
                    r"$\varepsilon=1.91$, $\ n'=\sqrt\varepsilon=1.38$",
-                   r"without local field: $\varepsilon=1.70$", fs=30, buff=0.25)
+                   r"without local field: $\varepsilon=1.70$",
+                   r"(tables give $\alpha/4\pi$ in \AA$^3$)", fs=30, buff=0.25)
         kr[0].set_color(GREY_A)
         kr[3].set_color(GREY_B)
         kr.move_to([3.5, -1.5, 0])
@@ -1278,10 +1280,12 @@ class E6Ch13DielectricOptical(ChapterVideo):
             self.play(Write(rt[0]), run_time=self.t_left(0.5))
             self.play(Write(rt[1]), run_time=self.t_left())
         with self.say("For solid krypton it predicts epsilon equals one point nine one, a refractive index of one point "
-                      "three eight. Without the local field, you would get only one point seven."):
+                      "three eight. Without the local field, you would get only one point seven. And tabulated "
+                      "polarisability volumes must be multiplied by four pi first: the classic mistake."):
             self.play(FadeIn(kr[0]), FadeIn(kr[1]), run_time=self.t_left(0.35))
             self.play(FadeIn(kr[2]), run_time=self.t_left(0.5))
-            self.play(FadeIn(kr[3]), run_time=self.t_left())
+            self.play(FadeIn(kr[3]), run_time=self.t_left(0.5))
+            self.play(FadeIn(kr[4]), run_time=self.t_left())
         self.clear_all()
 
         # ---- ionic crystal: reststrahlen band and LST (ZnSe numbers)
@@ -1370,8 +1374,8 @@ class E6Ch13DielectricOptical(ChapterVideo):
             self.play(FadeIn(rt[1]), Et.animate.set_value(8.0), run_time=self.t_left(0.75), rate_func=linear)
             self.play(Create(wpl), FadeIn(wpt), FadeIn(refl), FadeIn(trans), run_time=self.t_left())
         with self.say("For potassium, omega p comes out at four point four electronvolts, two hundred eighty-two "
-                      "nanometres, in the ultraviolet; measured is three point seven two. Doped semiconductors have "
-                      "their plasma edge in the infrared."):
+                      "nanometres, in the ultraviolet; measured is three point seven two. Doped semiconductors, with far "
+                      "fewer carriers, have their plasma edge in the infrared, and its position measures the effective mass."):
             self.play(FadeIn(rt[2]), FadeIn(rt[3]), run_time=self.t_left(0.45))
             self.play(FadeIn(rt[4]), run_time=self.t_left(0.5))
             self.play(FadeIn(rt[5]), run_time=self.t_left())

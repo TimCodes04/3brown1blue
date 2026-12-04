@@ -950,7 +950,7 @@ class M3Ch10Fourier(ChapterVideo):
         cJ = lambda k: np.sqrt(2) / np.sqrt(1 + k * k)
         barsK = VGroup(*[box(ab, k + 0.03, k + 0.43, cK(k), LOW, op=0.75) for k in range(1, 13)])
         barsJ = VGroup(*[box(ab, k - 0.43, k - 0.03, cJ(k), UPC, op=0.75) for k in range(1, 13)])
-        abl = Tex(r"$|c_k|$, scaled to $1$ at $k=1$", font_size=26, color=GREY_B).next_to(ab, RIGHT, buff=0.15).shift(UP * 0.6)
+        abl = Tex(r"$|c_k|$, scaled to $1$ at $k=1$", font_size=26, color=GREY_B).move_to(ab.c2p(8.5, 0.9))
         kl = MathTex("k", font_size=28).next_to(ab.x_axis, RIGHT, buff=0.1).shift(DOWN * 0.25)
         r1 = MathTex(r"c_k(f')=ik\,c_k(f)\quad(f\in C^1_{\mathrm{per}})", font_size=36).move_to([3.6, -0.9, 0])
         r2 = Tex(r"kink: $|c_k|\sim1/k^2$, \ jump: $|c_k|\sim1/k$, $\ \sum_k|c_k|=\infty$", font_size=30,
@@ -1026,7 +1026,7 @@ class M3Ch10Fourier(ChapterVideo):
         l1 = MathTex(r"e^{-ax^2/2}", font_size=34, color=FC).next_to(a1, UP, buff=0.05)
         l2 = MathTex(r"\tfrac{1}{\sqrt a}\,e^{-k^2/(2a)}", font_size=34, color=UPC).next_to(a2, UP, buff=0.05)
         arr = MathTex(r"\xrightarrow{\ \mathcal F\ }", font_size=44).move_to([0, -1.2, 0])
-        al = live(r"a=", aT.get_value, [0, -2.4, 0], WHITE, 30)
+        al = live(r"a=", aT.get_value, [0, -1.85, 0], WHITE, 28)
         with self.say("On the whole line, the sum becomes an integral: the Fourier transform, f hat of k, is one over two "
                       "pi to the d over two, times the integral of e to the minus i k x, times f. It is continuous and "
                       "vanishes at infinity, and by Plancherel it extends to a unitary map of L two. A Gaussian goes to "

@@ -534,8 +534,9 @@ class E5Ch03Stability(ChapterVideo):
             else:
                 for s, c in ((-1, GREEN_C), (1, PURPLE_B)):
                     base = lambda z: -0.782 * z - b_semf(A, z, pairing=False) - m0
-                    curves.add(ax.plot(lambda z, s=s: base(z) + s * DP / A ** 0.5, x_range=[zs[0] - 0.3, zs[-1] + 0.3, 0.02],
-                                       color=c, stroke_width=2))
+                    fz = lambda z, s=s: base(z) + s * DP / A ** 0.5
+                    zz = [z for z in np.arange(zs[0] - 0.3, zs[-1] + 0.3, 0.02) if fz(z) <= 10.8]
+                    curves.add(ax.plot(fz, x_range=[zz[0], zz[-1], 0.02], color=c, stroke_width=2))
             dots = VGroup(*[Dot(ax.c2p(z, ms[z] - m0), radius=0.09,
                                 color=YELLOW if (ms[z] < ms.get(z - 1, 1e9) and ms[z] < ms.get(z + 1, 1e9)) else WHITE)
                             for z in zs])
@@ -752,6 +753,7 @@ class E5Ch03Stability(ChapterVideo):
         crit = VGroup(MathTex(r"\Delta E<0\ \text{ for }\ \frac{Z^2}{A}\ge\frac{2a_s}{a_c}\approx48", font_size=34, color=YELLOW),
                       MathTex(r"{}^{238}\text{U}:\ \frac{Z^2}{A}=35.6", font_size=34)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         crit.move_to([4.6, 1.7, 0])
+        crit.shift(LEFT * max(0, crit.get_right()[0] - 6.6))
         ul = Tex(r"$^{238}$U", font_size=30, color=GREY_B).next_to(cen + UP * R0, UP, buff=0.2)
         with self.say("Very heavy nuclei can also split. Stretch the drop at constant volume: its surface energy rises, "
                       "its Coulomb energy falls. The sphere becomes unstable when Z squared over A exceeds two a s over "
@@ -833,6 +835,9 @@ class E5Ch04Scattering(ChapterVideo):
         r1 = VGroup(Tex(r"proton, $E_\text{kin}=$", font_size=32), enum, Tex("MeV", font_size=32)).arrange(RIGHT, buff=0.12)
         r2 = VGroup(MathTex(r"\bar\lambda=", font_size=34, color=TEAL_C), lnum, Tex("fm", font_size=32, color=TEAL_C)).arrange(RIGHT, buff=0.12)
         ro = VGroup(r1, r2).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([-3.6, -3.05, 0])
+        for rr_ in (r1, r2):
+            rr_[1].add_updater(lambda d, rr_=rr_: d.next_to(rr_[0], RIGHT, buff=0.12))
+            rr_[2].add_updater(lambda m, rr_=rr_: m.next_to(rr_[1], RIGHT, buff=0.12))
         size = VGroup(DoubleArrow(cen + np.array([-1.25, -1.6, 0]), cen + np.array([1.25, -1.6, 0]), buff=0, tip_length=0.15,
                                   stroke_width=2.5, color=GREY_B),
                       Tex(r"$\approx4.5$ fm", font_size=28, color=GREY_B).next_to(cen + DOWN * 1.6, DOWN, buff=0.1))
@@ -957,16 +962,17 @@ class E5Ch04Scattering(ChapterVideo):
         vlab = VGroup(MathTex(r"\sqrt\alpha", font_size=30, color=GREY_A).next_to(V1, LEFT, buff=0.25),
                       MathTex(r"\sqrt\alpha", font_size=30, color=GREY_A).next_to(V2, LEFT, buff=0.25))
         prl = MathTex(r"\frac{1}{Q^2+M^2c^2}", font_size=34, color=YELLOW).next_to(ph_, RIGHT, buff=0.3)
-        axp = Axes(x_range=[-2, 6, 2], y_range=[-12, 2, 2], x_length=6.0, y_length=4.4,
-                   axis_config={"include_ticks": True, "font_size": 22},
-                   x_axis_config={"numbers_to_include": [-2, 0, 2, 4, 6]},
-                   y_axis_config={"numbers_to_include": [-12, -8, -4, 0]}).move_to([3.4, -1.1, 0])
-        pxl = MathTex(r"\log_{10}Q^2\,[\text{GeV}^2]", font_size=24).next_to(axp.x_axis, DOWN, buff=0.35).align_to(axp.x_axis, RIGHT)
+        axp = Axes(x_range=[0, 8, 2], y_range=[0, 10, 2], x_length=6.0, y_length=4.4,
+                   axis_config={"include_ticks": True}).move_to([3.5, -1.0, 0])
+        # plotted as u = log10 Q^2 + 2 and v = log10(propagator) + 8, labelled in the true values
+        nums = VGroup(*[MathTex(str(u - 2), font_size=22).next_to(axp.c2p(u, 0), DOWN, buff=0.12) for u in (0, 2, 4, 6, 8)],
+                      *[MathTex(str(v - 8), font_size=22).next_to(axp.c2p(0, v), LEFT, buff=0.12) for v in (0, 4, 8)])
+        pxl = MathTex(r"\log_{10}Q^2\,[\text{GeV}^2]", font_size=24).next_to(axp.x_axis, DOWN, buff=0.45).align_to(axp.x_axis, RIGHT)
         pyl = MathTex(r"\log_{10}\text{propagator}", font_size=24).next_to(axp.y_axis, UP, buff=0.1)
-        cg = axp.plot(lambda x: -x, x_range=[-2, 6, 0.02], color=YELLOW, stroke_width=4)
-        cw = axp.plot(lambda x: -np.log10(10 ** x + 80.4 ** 2), x_range=[-2, 6, 0.02], color=ORANGE, stroke_width=4)
-        cgl = MathTex(r"\gamma:\ 1/Q^2", font_size=28, color=YELLOW).next_to(axp.c2p(-1.2, 1.2), RIGHT, buff=0.1)
-        cwl = MathTex(r"W:\ 1/(Q^2+M_W^2)", font_size=28, color=ORANGE).next_to(axp.c2p(-1.9, -3.8), DOWN, buff=0.15).align_to(axp.c2p(-1.9, 0), LEFT)
+        cg = axp.plot(lambda u: 10 - u, x_range=[0, 8, 0.02], color=YELLOW, stroke_width=4)
+        cw = axp.plot(lambda u: 8 - np.log10(10 ** (u - 2) + 80.4 ** 2), x_range=[0, 8, 0.02], color=ORANGE, stroke_width=4)
+        cgl = MathTex(r"\gamma:\ 1/Q^2", font_size=28, color=YELLOW).next_to(axp.c2p(1.6, 9.6), RIGHT, buff=0.1)
+        cwl = MathTex(r"W:\ 1/(Q^2+M_W^2)", font_size=28, color=ORANGE).next_to(axp.c2p(0.3, 3.6), DOWN, buff=0.1).align_to(axp.c2p(0.3, 0), LEFT)
         with self.say("To compute a rate, use Fermi's golden rule: two pi over h bar, times the squared matrix element, "
                       "times the density of final states. Its inverse is the lifetime, and the width of the state is h "
                       "bar over tau."):
@@ -979,7 +985,7 @@ class E5Ch04Scattering(ChapterVideo):
             self.play(Create(e_in), Create(t_in), run_time=1)
             self.play(Create(ph_), Create(e_out), Create(t_out), FadeIn(vlab), run_time=1.5)
             self.play(FadeIn(prl), run_time=1)
-            self.play(Create(axp), FadeIn(pxl), FadeIn(pyl), run_time=1)
+            self.play(Create(axp), FadeIn(nums), FadeIn(pxl), FadeIn(pyl), run_time=1)
             self.play(Create(cg), FadeIn(cgl), run_time=self.t_left(0.45))
             self.play(Create(cw), FadeIn(cwl), run_time=self.t_left())
         self.clear_all()

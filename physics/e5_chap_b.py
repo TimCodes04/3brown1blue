@@ -815,7 +815,7 @@ class E5Ch13Quarkonia(ChapterVideo):
         ss = VGroup(MathTex(r"\langle\boldsymbol\sigma_q\cdot\boldsymbol\sigma_{\bar q}\rangle=2\big[S(S+1)-\tfrac32\big]", font_size=34),
                     MathTex(r"\Delta E_{ss}=4\cdot\frac{8\pi\hbar^3}{9c}\,\frac{\alpha_s}{m_qm_{\bar q}}\,|\psi(0)|^2", font_size=34),
                     Tex(r"only S states ($\psi(0)\neq0$); $\propto1/(m_qm_{\bar q})$", font_size=28, color=GREY_A)
-                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.8, 1.6, 0])
+                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.9, 2.3, 0])
         with self.say("The spins add a colour-magnetic term, the analogue of hyperfine splitting. Sigma dot sigma is plus "
                       "one for the triplet and minus three for the singlet, so the J psi sits a hundred thirteen MeV above "
                       "the eta c. The splitting goes like alpha s over the product of the quark masses, which will matter for light quarks."):
@@ -836,12 +836,12 @@ class E5Ch13Quarkonia(ChapterVideo):
                     Tex(r"3 gluons (colour, $C=-1$): $\propto\alpha_s^3$", font_size=26),
                     MathTex(r"\Gamma=93\ \text{keV}", font_size=34, color=YELLOW)).arrange(DOWN, buff=0.18).move_to([-4.0, 1.7, 0])
         B = np.array([2.6, -1.6, 0])
-        c2 = fline([1.0, -0.6, 0], [6.4, -0.6, 0], color=QRED)
-        cb2 = fline([6.4, -2.6, 0], [1.0, -2.6, 0], color=TEAL_A)
+        c2 = fline([1.0, -0.6, 0], [5.2, -0.6, 0], color=QRED)
+        cb2 = fline([5.2, -2.6, 0], [1.0, -2.6, 0], color=TEAL_A)
         g2 = curly([3.0, -0.6, 0], [3.6, -1.6, 0], color=GREEN_C)
-        uu = VGroup(fline([3.6, -1.6, 0], [6.4, -1.35, 0], color=QBLUE), fline([6.4, -1.85, 0], [3.6, -1.6, 0], color=QBLUE))
-        dl = VGroup(MathTex(r"D^0=c\bar u", font_size=28).next_to([6.4, -1.0, 0], RIGHT, buff=0.08),
-                    MathTex(r"\bar D^0=\bar cu", font_size=28).next_to([6.4, -2.2, 0], RIGHT, buff=0.08))
+        uu = VGroup(fline([3.6, -1.6, 0], [5.2, -1.35, 0], color=QBLUE), fline([5.2, -1.85, 0], [3.6, -1.6, 0], color=QBLUE))
+        dl = VGroup(MathTex(r"D^0=c\bar u", font_size=28).next_to([5.2, -1.0, 0], RIGHT, buff=0.08),
+                    MathTex(r"\bar D^0=\bar cu", font_size=28).next_to([5.2, -2.2, 0], RIGHT, buff=0.08))
         dl.shift(LEFT * 0.0)
         zr = VGroup(Tex(r"$\psi(3770)$: above threshold", font_size=28, color=GREY_B),
                     Tex(r"quark lines go through", font_size=26),

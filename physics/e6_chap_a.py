@@ -119,7 +119,7 @@ def quench_glass(n, box, seed=7, ratio=1.3):
     return np.mod(x.reshape(n, 2), box)
 
 
-def pair_g(p, box, rmax=2.6, width=0.07):
+def pair_g(p, box, rmax=2.45, width=0.07):
     n = len(p)
     d = p[:, None, :] - p[None, :, :]
     d -= box * np.round(d / box)
@@ -215,12 +215,12 @@ class E6Ch01Introduction(ChapterVideo):
         hdr2 = Tex(r"amorphous: short-range order (Nahordnung)", font_size=30).move_to([-3.8, 2.85, 0])
         rs, gc = pair_g(cr, box)
         _, gg = pair_g(gl, box)
-        ax = Axes(x_range=[0, 2.6, 1], y_range=[0, 5.5, 1], x_length=5.0, y_length=3.8,
+        ax = Axes(x_range=[0, 2.5, 1], y_range=[0, 5.5, 1], x_length=5.0, y_length=3.8,
                   axis_config={"include_ticks": True, "font_size": 24},
                   x_axis_config={"numbers_to_include": [1, 2]}).move_to([3.75, -0.7, 0])
         xl = MathTex(r"r/r_{nn}", font_size=28).next_to(ax.x_axis.get_end(), DOWN, buff=0.35)
         yl = MathTex(r"g(r)", font_size=30).next_to(ax.y_axis.get_end(), RIGHT, buff=0.15)
-        one = DashedLine(ax.c2p(0, 1), ax.c2p(2.6, 1), color=GREY_C, stroke_width=1.5)
+        one = DashedLine(ax.c2p(0, 1), ax.c2p(2.5, 1), color=GREY_C, stroke_width=1.5)
         cc = VMobject(color=YELLOW, stroke_width=3.5).set_points_as_corners([ax.c2p(r, min(g, 5.4))
                                                                             for r, g in zip(rs, gc)])
         cg = VMobject(color=YELLOW, stroke_width=3.5).set_points_as_corners([ax.c2p(r, min(g, 5.4))
@@ -248,7 +248,9 @@ class E6Ch01Introduction(ChapterVideo):
         ring = Circle(radius=0.22, color=WHITE, stroke_width=2.5).move_to(to3(cr[vac]))
         ring2 = Circle(radius=0.22, color=ORANGE, stroke_width=2.5).move_to(to3(cr[imp]))
         vl = Tex("vacancy", font_size=26).next_to(ring, UP, buff=0.05)
+        vl.add_background_rectangle(opacity=0.85, buff=0.05)
         il = Tex("impurity", font_size=26, color=ORANGE).next_to(ring2, DOWN, buff=0.05)
+        il.add_background_rectangle(opacity=0.85, buff=0.05)
         per = Tex(r"reciprocal lattice, Brillouin zones, bands:\\ all assume periodicity", font_size=28,
                   color=YELLOW).move_to([3.75, -3.4, 0])
         with self.say("Real crystals lie in between: they contain defects such as vacancies and impurities. "
@@ -286,12 +288,12 @@ class E6Ch01Introduction(ChapterVideo):
             r.move_to([(X(l0) + X(l1)) / 2, y, 0])
             lab = Tex(name, font_size=28, color=c).next_to(r, side, buff=0.15)
             bars.add(VGroup(r, lab))
-        sc = Tex(r"structure: $a\approx2$--$6$ \AA, X-rays $\lambda\approx1$ \AA", font_size=32).move_to([0, 3.4, 0])
-        kt = Tex(r"$T=E/k_B,\quad k_B=86.17\ \mu$eV/K", font_size=34).move_to([0, 3.4, 0])
+        sc = Tex(r"structure: $a\approx2$--$6$ \AA, X-rays $\lambda\approx1$ \AA", font_size=32).move_to([0, 3.55, 0])
+        kt = Tex(r"$T=E/k_B,\quad k_B=86.17\ \mu$eV/K", font_size=34).move_to([0, 3.55, 0])
         l25 = np.log10(0.025852)
         ktl = DashedLine([X(l25), yt, 0], [X(l25), 2.95, 0], color=YELLOW, stroke_width=2.5)
         ktt = MathTex(r"k_BT_{300\,\mathrm K}=25\ \mathrm{meV}", font_size=28, color=YELLOW).next_to(
-            ktl.get_end(), LEFT, buff=0.1).shift(DOWN * 0.05)
+            ktl.get_end(), RIGHT, buff=0.1).shift(DOWN * 0.05)
         with self.say("Keep the scales in mind. Lattice constants are a few angstroms, so X-rays of about one "
                       "angstrom resolve them. Energies span four decades: binding energies from a few hundredths to "
                       "seven electronvolts per atom, phonons up to tens of milli-electronvolts, band gaps from a "
@@ -304,7 +306,7 @@ class E6Ch01Introduction(ChapterVideo):
         ex = [(np.log10(0.040), "40 meV", r"464 K", TEAL_C), (np.log10(5.0), "5 eV", r"58\,000 K", RED_C)]
         exm = VGroup()
         for l, e_, T_, c in ex:
-            dl = DashedLine([X(l), 0.2 if c == RED_C else 1.62, 0], [X(l), yt, 0], color=c, stroke_width=3)
+            dl = DashedLine([X(l), ya, 0], [X(l), yt, 0], color=c, stroke_width=3)
             d1 = Dot([X(l), ya, 0], radius=0.09, color=c)
             d2 = Dot([X(l), yt, 0], radius=0.09, color=c)
             tl = Tex(T_, font_size=32, color=c).move_to([X(l), yt - 0.5, 0])
