@@ -461,10 +461,10 @@ class E6Ch09Transport(ChapterVideo):
         xl = MathTex(r"B\ (\text{T})", font_size=28).next_to(ax.x_axis.get_end(), DOWN, buff=0.35)
         yl = MathTex(r"R\ (\text{k}\Omega)", font_size=28).next_to(ax.y_axis.get_end(), RIGHT, buff=0.15)
         cl = DashedLine(ax.c2p(0, 0), ax.c2p(14.5, 14.5 / BK * RK), color=GREY_B, stroke_width=2)
-        Bt = ValueTracker(0.8)
-        rxy = always_redraw(lambda: ax.plot(lambda B: RK / p_eff(B), x_range=[0.8, max(Bt.get_value(), 0.85), 0.01],
+        Bt = ValueTracker(1.5)
+        rxy = always_redraw(lambda: ax.plot(lambda B: RK / p_eff(B), x_range=[1.5, max(Bt.get_value(), 1.55), 0.01],
                                             color=YELLOW, stroke_width=4))
-        rx = always_redraw(lambda: ax.plot(rxx, x_range=[0.8, max(Bt.get_value(), 0.85), 0.005],
+        rx = always_redraw(lambda: ax.plot(rxx, x_range=[1.5, max(Bt.get_value(), 1.55), 0.004],
                                            color=BLUE_C, stroke_width=3))
         labs = VGroup(*[MathTex(rf"\frac{{h}}{{{p if p > 1 else ''}e^2}}", font_size=26, color=YELLOW)
                         .next_to(ax.c2p(BK / p, RK / p), UP, buff=0.12) for p in (1, 2, 3)])

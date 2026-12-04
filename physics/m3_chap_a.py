@@ -837,7 +837,6 @@ class M3Ch04Fubini(ChapterVideo):
                       "dimensions."):
             self.play(FadeIn(hd), Create(disc), Create(ball), Create(equ), FadeIn(dl), FadeIn(bl), run_time=1.5)
             self.play(Write(cc[0]), run_time=1.5)
-            self.wait(self.t_left(0.2))
             self.add(sl, bs)
             self.play(xT.animate.set_value(0.95), Write(cc[1]), run_time=self.t_left(0.4))
             self.play(xT.animate.set_value(-0.95), Write(cc[2]), run_time=self.t_left(0.6))
@@ -964,7 +963,7 @@ class M3Ch04Fubini(ChapterVideo):
         cell = Polygon(*[[-0.2 + r * np.cos(t), -0.8 + r * np.sin(t), 0] for r, t in
                          [(1.25, PI / 8), (1.5, PI / 8), (1.5, PI / 4), (1.25, PI / 4)]],
                        color=HI, fill_opacity=0.6, stroke_width=0)
-        cel = MathTex(r"r\,\mathrm dr\,\mathrm d\varphi", font_size=30, color=HI).move_to([1.15, 0.35, 0])
+        cel = MathTex(r"r\,\mathrm dr\,\mathrm d\varphi", font_size=30, color=HI).move_to([2.3, 0.6, 0])
         tf = MathTex(r"\int_V f\,\mathrm d\lambda^d=\int_U f(\phi(y))\,|\det\mathrm d\phi_y|\,\lambda^d(\mathrm dy)",
                      font_size=36).to_edge(UP, buff=0.3)
         tfl = Tex(r"$\phi:U\to V$ a $C^1$-diffeomorphism of open sets, new $\to$ old variables (\emph{Transformationssatz})",

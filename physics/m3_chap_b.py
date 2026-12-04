@@ -678,14 +678,14 @@ class M3Ch09RealIntegrals(ChapterVideo):
         phT = ValueTracker(0.0)
         zd = always_redraw(lambda: Dot(to(np.exp(1j * phT.get_value())), color=HI, radius=0.1))
         zdl = follow(MathTex(r"e^{i\varphi}", font_size=28, color=HI), lambda: to(1.45 * np.exp(1j * phT.get_value())))
-        ax = ax_plain([0, TAU, PI], [0, 1.1, 0.5], 6.2, 2.4).move_to([3.2, -2.2, 0])
+        ax = ax_plain([0, TAU, PI], [0, 1.1, 0.5], 6.2, 2.4, tips=False).move_to([3.2, -2.2, 0])
         g = lambda p: 1 / (5 - 4 * np.cos(p))
         gr = ax.plot(g, x_range=[0, TAU, 0.01], color=FC, stroke_width=4)
         xl = VGroup(MathTex(r"\pi", font_size=26).next_to(ax.c2p(PI, 0), DOWN, buff=0.1),
                     MathTex(r"2\pi", font_size=26).next_to(ax.c2p(TAU, 0), DOWN, buff=0.1),
                     MathTex(r"\varphi", font_size=28).next_to(ax.c2p(TAU, 0), RIGHT, buff=0.15))
         area = always_redraw(lambda: ax.get_area(gr, x_range=[0, max(phT.get_value(), 0.001)], color=FC, opacity=0.4))
-        al = live(r"\int_0^\varphi=", lambda: integrate_g(phT.get_value()), ax.c2p(4.9, 0.85), FC, 30, d=3)
+        al = live(r"\int_0^\varphi=", lambda: integrate_g(phT.get_value()), ax.c2p(PI, 0.7), FC, 30, d=3)
         s1 = MathTex(r"z=e^{i\varphi}:\ \ \cos\varphi=\tfrac12\big(z+\tfrac1z\big),\ \ \mathrm d\varphi=\frac{\mathrm dz}{iz}",
                      font_size=34).move_to([2.6, 3.2, 0])
         s2 = MathTex(r"\int_0^{2\pi}\frac{\mathrm d\varphi}{5-4\cos\varphi}=\oint_{|z|=1}\frac{i\,\mathrm dz}{(2z-1)(z-2)}",
