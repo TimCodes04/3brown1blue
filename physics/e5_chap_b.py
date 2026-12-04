@@ -943,7 +943,7 @@ class E5Ch14LightMesons(ChapterVideo):
                      VGroup(Dot(radius=0.07), Tex("measured", font_size=24)).arrange(RIGHT, buff=0.12)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to(axm.c2p(1.2, 1000))
         br = BraceBetweenPoints(axm.c2p(1.25, data[0][1]), axm.c2p(1.25, data[1][1]), RIGHT)
-        brl = MathTex(r"4a=640", font_size=26).next_to(br, RIGHT, buff=0.08)
+        brl = VGroup(MathTex(r"4a", font_size=24), MathTex(r"=640", font_size=24)).arrange(DOWN, buff=0.08).next_to(br, RIGHT, buff=0.06)
         meq = VGroup(MathTex(r"M=m_q+m_{\bar q}+\Delta M_{ss}", font_size=36, color=YELLOW),
                      MathTex(r"\Delta M_{ss}\propto\frac{\alpha_s|\psi(0)|^2}{m_qm_{\bar q}}\,\langle\boldsymbol\sigma_q\cdot\boldsymbol\sigma_{\bar q}\rangle",
                              font_size=32),
@@ -1010,7 +1010,7 @@ class E5Ch14LightMesons(ChapterVideo):
         kS = axk.plot(lambda x: np.exp(-x / 0.54), x_range=[0, 10, 0.01], color=ORANGE, stroke_width=4)
         kL = axk.plot(lambda x: np.exp(-x / 308), x_range=[0, 10, 0.01], color=TEAL_C, stroke_width=4)
         kSl = MathTex(r"K_S:\ \beta\gamma c\tau=0.54\ \text{m}", font_size=26, color=ORANGE).next_to(axk.c2p(0.7, 0.45), RIGHT, buff=0.1)
-        kLl = MathTex(r"K_L:\ 308\ \text{m}", font_size=26, color=TEAL_C).next_to(axk.c2p(7, 0.97), DOWN, buff=0.15)
+        kLl = MathTex(r"K_L:\ 308\ \text{m}", font_size=26, color=TEAL_C).next_to(axk.c2p(7, 0.97), DOWN, buff=0.3)
         cp = VGroup(Tex(r"pure $K_L$ beam, yet", font_size=28),
                     MathTex(r"K_L\to2\pi:\ \approx3\cdot10^{-3}", font_size=32, color=YELLOW),
                     Tex(r"$CP$ violated\\ (Cronin, Fitch 1964)", font_size=28)).arrange(DOWN, buff=0.25).move_to([4.6, -1.2, 0])
