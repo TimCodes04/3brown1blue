@@ -33,5 +33,15 @@
   "chapter": "c06",
   "title": "Curve integrals",
   "seconds": 178
+ },
+ {
+  "chapter": "c07",
+  "title": "Introduction to complex function theory",
+  "seconds": 199
+ },
+ {
+  "chapter": "c08",
+  "title": "Isolated singularities and the residue theorem",
+  "seconds": 183
  }
 ]

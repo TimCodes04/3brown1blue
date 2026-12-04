@@ -1112,7 +1112,8 @@ class E5Ch15Baryons(ChapterVideo):
             self.play(FadeIn(dnames[-1], scale=1.5), Flash(DP(0, -3), color=ORANGE), run_time=self.t_left(0.3))
             self.play(Create(hexo), FadeIn(odots), LaggedStart(*[FadeIn(n) for n in onames], lag_ratio=0.15), FadeIn(oh),
                       run_time=self.t_left(0.5))
-            self.play(FadeIn(lam), Indicate(onames[-1], color=YELLOW), run_time=self.t_left())
+            self.play(FadeIn(lam), Indicate(onames[-1], color=YELLOW), run_time=min(2.0, self.t_left(0.5)))
+            self.wait(self.t_left())
         self.clear_all()
 
         # ---- lifetimes: octet weak, decuplet strong, Omega weak
@@ -1184,7 +1185,8 @@ class E5Ch15Baryons(ChapterVideo):
             self.play(Write(mm[2]), run_time=self.t_left(0.35))
             self.play(Write(mm[3]), run_time=self.t_left(0.45))
             self.play(Write(mm[4]), run_time=self.t_left(0.55))
-            self.play(FadeIn(lmm), run_time=self.t_left())
+            self.play(FadeIn(lmm), run_time=min(1.5, self.t_left(0.4)))
+            self.wait(self.t_left())
         self.clear_all()
 
         self.outro([

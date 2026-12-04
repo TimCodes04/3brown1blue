@@ -3,5 +3,10 @@
   "chapter": "c01",
   "title": "Introduction to solid state physics",
   "seconds": 190
+ },
+ {
+  "chapter": "c02",
+  "title": "Bonding in solids",
+  "seconds": 207
  }
 ]
