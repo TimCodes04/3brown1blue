@@ -1,0 +1,54 @@
+[
+ {
+  "t": 0,
+  "title": "One idea for the whole course: waves that superpose"
+ },
+ {
+  "t": 310,
+  "title": "Light as an electromagnetic wave: fields, intensity, pressure"
+ },
+ {
+  "t": 593,
+  "title": "Superposition, Fourier analysis, group velocity and dispersion"
+ },
+ {
+  "t": 1048,
+  "title": "Coherence: when light can interfere"
+ },
+ {
+  "t": 1306,
+  "title": "Light meets matter: Lorentz oscillator, absorption, metals"
+ },
+ {
+  "t": 1631,
+  "title": "Interfaces: Snell, Fresnel, Brewster, total internal reflection"
+ },
+ {
+  "t": 1933,
+  "title": "Waveguides, fibres and scattering"
+ },
+ {
+  "t": 2254,
+  "title": "Geometric optics, aberrations and instruments"
+ },
+ {
+  "t": 2587,
+  "title": "Diffraction: the far field is a Fourier transform"
+ },
+ {
+  "t": 2953,
+  "title": "Multi-beam interference: thin films, Fabry-P\u00e9rot, holography"
+ },
+ {
+  "t": 3288,
+  "title": "Gaussian beams and polarisation"
+ },
+ {
+  "t": 3616,
+  "title": "Nonlinear optics, photons, thermal radiation and the laser"
+ },
+ {
+  "t": 3988,
+  "title": "The exam in ten points"
+ }
+]
