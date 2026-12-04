@@ -63,5 +63,35 @@
   "chapter": "c13",
   "title": "Quarkonia",
   "seconds": 175
+ },
+ {
+  "chapter": "c14",
+  "title": "Mesons made of light quarks",
+  "seconds": 185
+ },
+ {
+  "chapter": "c15",
+  "title": "Baryons",
+  "seconds": 187
+ },
+ {
+  "chapter": "c16",
+  "title": "The nuclear force",
+  "seconds": 178
+ },
+ {
+  "chapter": "c17",
+  "title": "Structure of nuclei",
+  "seconds": 187
+ },
+ {
+  "chapter": "c19",
+  "title": "Nuclear thermodynamics: fusion, nuclear energy and the Sun",
+  "seconds": 189
+ },
+ {
+  "chapter": "c21",
+  "title": "Appendix: accelerators, detectors, angular-momentum coupling",
+  "seconds": 190
  }
 ]

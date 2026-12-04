@@ -73,5 +73,20 @@
   "chapter": "c15",
   "title": "Holography",
   "seconds": 172
+ },
+ {
+  "chapter": "c16",
+  "title": "Laser optics \u2013 Gaussian beams",
+  "seconds": 199
+ },
+ {
+  "chapter": "c17",
+  "title": "Polarisation and birefringence",
+  "seconds": 192
+ },
+ {
+  "chapter": "c18",
+  "title": "Nonlinear optics",
+  "seconds": 193
  }
 ]
