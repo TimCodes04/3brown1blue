@@ -1694,11 +1694,28 @@ class E5Ch08Quarks(ChapterVideo):
         gl = Tex(r"8 gluons carry colour + anticolour:\\ they couple to each other", font_size=28, color=GREY_A)
         gl.move_to([-3.4, -0.1, 0])
         asf = MathTex(r"\alpha_s(Q^2)=\frac{12\pi}{(33-2n_f)\,\ln(Q^2/\Lambda^2)}", font_size=36).move_to([3.4, 3.1, 0])
-        axa = Axes(x_range=[-0.5, 2.5, 1], y_range=[0, 0.8, 0.2], x_length=5.6, y_length=3.9,
-                   axis_config={"include_ticks": True, "font_size": 22},
-                   x_axis_config={"numbers_to_include": [0, 1, 2]},
-                   y_axis_config={"numbers_to_include": [0.2, 0.4, 0.6, 0.8], "decimal_number_config": {"num_decimal_places": 1}}
-                   ).move_to([3.6, -0.9, 0])
+        axa_ = Axes(x_range=[0, 3, 1], y_range=[0, 0.8, 0.2], x_length=5.6, y_length=3.9,
+                    axis_config={"include_ticks": True, "font_size": 22},
+                    x_axis_config={"numbers_to_include": [], "include_ticks": False},
+                    y_axis_config={"numbers_to_include": [0.2, 0.4, 0.6, 0.8], "decimal_number_config": {"num_decimal_places": 1}}
+                    ).move_to([3.6, -0.9, 0])
+        # x drawn as log10 Q^2 + 0.5 so the alpha_s axis sits at the left edge
+
+        class _AxA:
+            x_axis = axa_.x_axis
+            y_axis = axa_.y_axis
+
+            @staticmethod
+            def c2p(l, a):
+                return axa_.c2p(l + 0.5, a)
+
+            @staticmethod
+            def plot(f, x_range, **kw):
+                return axa_.plot(lambda u: f(u - 0.5), x_range=[x_range[0] + 0.5, x_range[1] + 0.5, x_range[2]], **kw)
+
+        axa = _AxA
+        xnum = VGroup(*[MathTex(str(l), font_size=22).next_to(axa.c2p(l, 0), DOWN, buff=0.15) for l in (0, 1, 2)],
+                      *[Line(axa.c2p(l, 0) + DOWN * 0.08, axa.c2p(l, 0) + UP * 0.08, stroke_width=2) for l in (0, 1, 2)])
         axl_ = MathTex(r"\log_{10}Q^2\,[(\text{GeV}/c)^2]", font_size=24).next_to(axa.x_axis, DOWN, buff=0.4).align_to(axa.x_axis, RIGHT)
         ayl = MathTex(r"\alpha_s", font_size=30).next_to(axa.y_axis, UP, buff=0.1)
 
@@ -1712,14 +1729,15 @@ class E5Ch08Quarks(ChapterVideo):
         for q2, nf, d, lab in ((1, 3, "0.2", "0.50"), (10, 4, "0.06", "0.30"), (100, 5, "0.02", "0.22")):
             p = axa.c2p(np.log10(q2), a_s(np.log10(q2), nf))
             pts.add(VGroup(Dot(p, color=WHITE, radius=0.07),
-                           MathTex(lab + r"\ (" + d + r"\ \text{fm})", font_size=24).next_to(p, UP if q2 == 100 else UR,
-                                                                                         buff=0.1)))
+                           MathTex(lab + r"\ (" + d + r"\ \text{fm})", font_size=24).next_to(p, DOWN if q2 == 100 else UR,
+                                                                                         buff=0.1).shift(LEFT * (0.4 if q2 == 100 else 0))))
         thr = VGroup()
         for q2, nf in ((1.69, 4), (18.5, 5)):
             lq = np.log10(q2)
             thr.add(DashedLine(axa.c2p(lq, 0), axa.c2p(lq, a_s(lq, nf - 1)), color=GREY_C, stroke_width=1.5),
                     MathTex(r"n_f=%d" % nf, font_size=20, color=GREY_B).next_to(axa.c2p(lq, 0.06), RIGHT, buff=0.06))
-        lam = Tex(r"$\Lambda=250$ MeV$/c$, $n_f=3,4,5$", font_size=24, color=GREY_B).next_to(axa.c2p(2.5, 0.8), DL, buff=0.1)
+        lam = Tex(r"$\Lambda=250$ MeV$/c$ fixed, $n_f=3,4,5$:\\ steps at the quark thresholds", font_size=22,
+                  color=GREY_B).next_to(axa.c2p(2.5, 0.8), DL, buff=0.1)
         af = Tex(r"asymptotic freedom", font_size=30, color=TEAL_C).move_to([-3.4, -1.3, 0])
         with self.say("Gluons carry colour and anticolour, and there are eight of them. Unlike photons they couple to "
                       "each other, and that anti-screens the colour charge: the strong coupling, alpha s, shrinks at "
@@ -1730,7 +1748,7 @@ class E5Ch08Quarks(ChapterVideo):
             self.play(LaggedStart(*[Create(v) for v in vs], lag_ratio=0.4), FadeIn(vl), run_time=2.5)
             self.play(FadeIn(gl), run_time=1)
             self.wait(self.t_left(0.15))
-            self.play(Write(asf), Create(axa), FadeIn(axl_), FadeIn(ayl), run_time=2.5)
+            self.play(Write(asf), Create(axa_), FadeIn(xnum), FadeIn(axl_), FadeIn(ayl), run_time=2.5)
             self.play(Create(segs), FadeIn(lam), FadeIn(thr), run_time=2)
             self.play(LaggedStart(*[FadeIn(p) for p in pts], lag_ratio=0.5), run_time=self.t_left(0.7))
             self.play(FadeIn(af), run_time=self.t_left())

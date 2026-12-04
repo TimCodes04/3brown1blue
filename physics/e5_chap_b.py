@@ -725,12 +725,12 @@ class E5Ch13Quarkonia(ChapterVideo):
         m1 = DashedLine(L_jpsi.get_left(), L_etac.get_right(), color=GREY_A, stroke_width=2.5).add_tip(tip_length=0.15)
         e1l = Tex("E1", font_size=22).next_to(e1a, UP, buff=0.02)
         m1l = Tex("M1", font_size=22, color=GREY_A).next_to(m1.get_center(), UP, buff=0.12)
-        qn = VGroup(MathTex(r"P=(-1)^{L+1},\qquad C=(-1)^{L+S}", font_size=36, color=YELLOW),
+        qn = VGroup(MathTex(r"P=(-1)^{L+1},\qquad C=(-1)^{L+S}", font_size=34, color=YELLOW),
                     Tex(r"$e^+e^-\to\gamma^*$ makes only $1^{--}$:\\ $J/\psi=1\,^3S_1$, \ $\psi'=2\,^3S_1$", font_size=28),
                     Tex(r"E1 photons: $\Delta L=1$, parity flips", font_size=28),
                     Tex(r"M1 photons: spin flip, $\Delta L=0$", font_size=28, color=GREY_A),
                     Tex(r"like positronium, energies $\times10^8$", font_size=28, color=GREY_B)
-                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.5, 0.6, 0])
+                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.2, 0.6, 0])
         with self.say("Charmonium (Charmonium), c c bar, is classified like positronium, n two S plus one L J. A fermion and "
                       "its antifermion have parity minus one to the L plus one, and C parity minus one to the L plus S. "
                       "Electron-positron annihilation goes through a virtual photon, so it makes only one minus minus states: "
@@ -1210,7 +1210,7 @@ class E5Ch16NuclearForce(ChapterVideo):
         # ---- character of the force: schematic potential (one-pion attraction + short-range repulsion)
         Aa, Bc = 190.0, 2643.0
         Vnn = lambda r: (-Aa * np.exp(-r / 1.41) + Bc * np.exp(-r / 0.25)) / r
-        axv = tick_axes([0, 3, 0.5], [-80, 160, 40], 6.4, 4.8, xn=[1, 2, 3], yn=[-40, 40, 80, 120]).move_to([-3.2, -0.5, 0])
+        axv = tick_axes([0, 3, 0.5], [-80, 160, 40], 6.4, 4.8, xn=[1, 2], yn=[-40, 40, 80, 120]).move_to([-3.2, -0.5, 0])
         vx = MathTex(r"r\ (\text{fm})", font_size=26).next_to(axv.c2p(3, 0), DOWN, buff=0.35)
         vy = MathTex(r"V\ (\text{MeV})", font_size=26).next_to(axv.y_axis, UP, buff=0.1)
         vc = axv.plot(Vnn, x_range=[0.623, 3, 0.005], color=YELLOW, stroke_width=4)

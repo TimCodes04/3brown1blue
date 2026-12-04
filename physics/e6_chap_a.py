@@ -1000,7 +1000,7 @@ class E6Ch04StructureDetermination(ChapterVideo):
             MathTex(r"\text{fcc: } h,k,l\ \text{all even or all odd}", font_size=32),
             MathTex(r"\text{diamond: also not }h+k+l=4n+2", font_size=32),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45)
-        rules.scale_to_fit_width(min(rules.width, 6.0))
+        rules.scale_to_fit_width(min(rules.width, 5.7))
         rules.move_to([3.95, -0.9, 0])
         orig = Dot(Oc, radius=0.1, color=WHITE)
         with self.say("The lattice decides where reflections can appear, the basis how strong they are. The "
