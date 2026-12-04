@@ -327,7 +327,7 @@ class E6C02Lattices(Chapter):
         kt = Tex("reciprocal space", font_size=32, color=GREY_B).move_to(Ok + UP * 3.1)
         bnb = [Ok + i * b1 + j * b2 for i in (-1, 0, 1) for j in (-1, 0, 1) if (i, j) != (0, 0)]
         bz = Polygon(*ws_cell(Ok, bnb), color=YELLOW, fill_opacity=0.2, stroke_width=3)
-        bzl = Tex(r"1st Brillouin zone", font_size=28, color=YELLOW).next_to(bz, DOWN, buff=0.12)
+        bzl = Tex(r"1st Brillouin zone", font_size=28, color=YELLOW).next_to(recip, DOWN, buff=0.15)
         beq = MathTex(r"\mathbf b_1=2\pi\,\frac{\mathbf a_2\times\mathbf a_3}{V_Z},\qquad "
                       r"\mathbf a_i\cdot\mathbf b_j=2\pi\,\delta_{ij}", font_size=38).to_edge(UP, buff=0.25)
         with self.say("Anything periodic in a crystal is a Fourier series whose wave vectors form the reciprocal "

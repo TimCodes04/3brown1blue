@@ -1208,17 +1208,21 @@ class M3Ch11Distributions(ChapterVideo):
         m1 = MathTex(r"f_1(x_1)=\int_{\mathbb R}f(x_1,x_2)\,\mathrm dx_2", font_size=38).move_to([3.3, 2.8, 0])
         m1l = Tex(r"marginal density (\emph{Randdichte}), by Tonelli", font_size=28, color=GREY_B).next_to(m1, DOWN, buff=0.2)
         m2 = MathTex(r"f_1(x_1)=\frac2\pi\sqrt{1-x_1^2}\quad(|x_1|<1)", font_size=36, color=HI).next_to(m1l, DOWN, buff=0.35)
-        for m_ in (m1, m1l, m2):
+        m3 = Tex(r"energy sphere in $\mathbb R^{3N}$, $N\to\infty$: marginal $\to$ Gaussian (Maxwell)", font_size=26,
+                 color=GREY_B).next_to(m2, DOWN, buff=0.3)
+        for m_ in (m1, m1l, m2, m3):
             fit(m_, -0.6, 6.9)
         with self.say("For a joint density of two variables, integrate out the second one, and you get the marginal "
                       "density, Randdichte, of the first; Tonelli justifies it. A point chosen uniformly in the unit "
                       "disc: the first coordinate has density two over pi, times the root of one minus x squared. Not "
-                      "uniform, because the disc is widest in the middle."):
+                      "uniform, because the disc is widest in the middle. The same slicing, applied to the energy sphere in "
+                      "many dimensions, gives Maxwell's normal distribution of one velocity component."):
             self.play(FadeIn(disc), FadeIn(dl), Write(m1), FadeIn(m1l), run_time=2.5)
             self.play(Create(ax), FadeIn(axl), run_time=1)
             self.add(sl, tr, tdot)
             self.play(xT.animate.set_value(0.98), Write(m2), run_time=self.t_left(0.75), rate_func=linear)
-            self.play(Create(uni), FadeIn(unil), run_time=self.t_left(0.8, 0.8))
+            self.play(Create(uni), FadeIn(unil), run_time=self.t_left(0.4))
+            self.play(FadeIn(m3), run_time=self.t_left(0.8, 0.8))
         self.clear_all()
 
         self.outro([
