@@ -1295,7 +1295,7 @@ class E5Ch06Nucleons(ChapterVideo):
         axg = Axes(x_range=[0, 2, 0.5], y_range=[0, 1.05, 0.5], x_length=5.8, y_length=3.8,
                    axis_config={"include_ticks": True, "font_size": 22},
                    x_axis_config={"numbers_to_include": [0.5, 1, 1.5, 2]},
-                   y_axis_config={"numbers_to_include": [0.5, 1]}).move_to([-3.9, -1.4, 0])
+                   y_axis_config={"numbers_to_include": [0.5, 1]}).move_to([-3.6, -1.4, 0])
         gxl = MathTex(r"Q^2\ [(\text{GeV}/c)^2]", font_size=26).next_to(axg.x_axis, RIGHT, buff=0.15)
         gyl = MathTex(r"G_E^p=\frac{G_M^p}{2.79}=\frac{G_M^n}{-1.91}", font_size=28).next_to(axg.y_axis, UP, buff=0.1).shift(RIGHT * 1.2)
         gc = axg.plot(lambda q: (1 + q / 0.71) ** -2, x_range=[0, 2, 0.01], color=YELLOW, stroke_width=4)
@@ -1403,7 +1403,7 @@ class E5Ch07DIS(ChapterVideo):
                    x_axis_config={"numbers_to_include": [3.2, 3.6, 4.0, 4.4],
                                   "decimal_number_config": {"num_decimal_places": 1}},
                    y_axis_config={"include_ticks": False}).move_to([-1.6, -1.4, 0])
-        sxl = MathTex(r"E'\ (\text{GeV})", font_size=26).next_to(axs.x_axis, DOWN, buff=0.4).align_to(axs.x_axis, RIGHT)
+        sxl = MathTex(r"E'\ (\text{GeV})", font_size=26).next_to(axs.x_axis, RIGHT, buff=0.15)
         syl = MathTex(r"\frac{\mathrm d^2\sigma}{\mathrm d\Omega\,\mathrm dE'}", font_size=26).next_to(axs.y_axis, UP, buff=0.1)
         sp = axs.plot(spec, x_range=[3.1, 4.7, 0.002], color=YELLOW, stroke_width=3.5)
         pk = VGroup(Tex("elastic", font_size=26).next_to(axs.c2p(4.52, 1.0), RIGHT, buff=0.1),
@@ -1493,7 +1493,7 @@ class E5Ch07DIS(ChapterVideo):
             rows.add(VGroup(pts, ln, lb))
         ffall = DashedVMobject(axf.plot(lambda q: 0.45 * (1 + q / 0.71) ** -2, x_range=[0, 4, 0.01], color=RED_C), num_dashes=40)
         ffl = Tex(r"if the proton were\\ only extended", font_size=24, color=RED_C).move_to(axf.c2p(1.6, 0.47))
-        schem = Tex("(schematic)", font_size=22, color=GREY_C).next_to(axf.c2p(0, 0.5), RIGHT, buff=0.15)
+        schem = Tex("(schematic)", font_size=22, color=GREY_C).next_to(axf.c2p(0, 0), DOWN, buff=0.15).align_to(axf.c2p(0, 0), LEFT)
         sc = MathTex(r"F_2(x,Q^2)\to F_2(x)", font_size=38, color=YELLOW).move_to([3.6, 3.1, 0])
         PC = np.array([3.4, 0.9, 0])
         fast = Ellipse(width=0.6, height=2.4, color=PROT, fill_opacity=0.15).move_to(PC)
@@ -1712,7 +1712,13 @@ class E5Ch08Quarks(ChapterVideo):
         for q2, nf, d, lab in ((1, 3, "0.2", "0.50"), (10, 4, "0.06", "0.30"), (100, 5, "0.02", "0.22")):
             p = axa.c2p(np.log10(q2), a_s(np.log10(q2), nf))
             pts.add(VGroup(Dot(p, color=WHITE, radius=0.07),
-                           MathTex(lab + r"\ (" + d + r"\ \text{fm})", font_size=24).next_to(p, UP, buff=0.12)))
+                           MathTex(lab + r"\ (" + d + r"\ \text{fm})", font_size=24).next_to(p, UP if q2 == 100 else UR,
+                                                                                         buff=0.1)))
+        thr = VGroup()
+        for q2, nf in ((1.69, 4), (18.5, 5)):
+            lq = np.log10(q2)
+            thr.add(DashedLine(axa.c2p(lq, 0), axa.c2p(lq, a_s(lq, nf - 1)), color=GREY_C, stroke_width=1.5),
+                    MathTex(r"n_f=%d" % nf, font_size=20, color=GREY_B).next_to(axa.c2p(lq, 0.06), RIGHT, buff=0.06))
         lam = Tex(r"$\Lambda=250$ MeV$/c$, $n_f=3,4,5$", font_size=24, color=GREY_B).next_to(axa.c2p(2.5, 0.8), DL, buff=0.1)
         af = Tex(r"asymptotic freedom", font_size=30, color=TEAL_C).move_to([-3.4, -1.3, 0])
         with self.say("Gluons carry colour and anticolour, and there are eight of them. Unlike photons they couple to "
@@ -1725,7 +1731,7 @@ class E5Ch08Quarks(ChapterVideo):
             self.play(FadeIn(gl), run_time=1)
             self.wait(self.t_left(0.15))
             self.play(Write(asf), Create(axa), FadeIn(axl_), FadeIn(ayl), run_time=2.5)
-            self.play(Create(segs), FadeIn(lam), run_time=2)
+            self.play(Create(segs), FadeIn(lam), FadeIn(thr), run_time=2)
             self.play(LaggedStart(*[FadeIn(p) for p in pts], lag_ratio=0.5), run_time=self.t_left(0.7))
             self.play(FadeIn(af), run_time=self.t_left())
         self.clear_all()
@@ -1896,7 +1902,7 @@ class E5Ch09EECollisions(ChapterVideo):
                        r"\mathcal L=\frac{1/(3600\ \text{s})}{2\cdot6.2\cdot10^{-36}\ \text{cm}^2\cdot0.25}=9.0\cdot10^{31}\ \text{cm}^{-2}\text{s}^{-1}"],
                       fs=32, buff=0.45)
         ch[3].set_color(YELLOW)
-        ch.scale_to_fit_width(min(ch.width, 8.0)).move_to([2.9, 0.4, 0])
+        ch.scale_to_fit_width(min(ch.width, 7.4)).move_to([3.0, 0.4, 0])
         with self.say("A sheet-type question: which luminosity gives one muon per hour in a one square metre counter, two "
                       "metres from the beam at ninety degrees, at root s of twenty-nine GeV? At ninety degrees the "
                       "bracket is one, so d sigma by d Omega is six point two times ten to the minus thirty-six square "
@@ -1916,11 +1922,26 @@ class E5Ch09EECollisions(ChapterVideo):
         self.clear_all()
 
         # ---- resonances, Breit-Wigner, Zweig rule
-        axr = Axes(x_range=[-0.3, 2.1, 0.5], y_range=[-2, 4.5, 1], x_length=8.4, y_length=4.6,
-                   axis_config={"include_ticks": False}).move_to([-2.2, -1.2, 0])
+        axr_ = Axes(x_range=[0, 2.4, 0.5], y_range=[0, 6.5, 1], x_length=8.4, y_length=4.6,
+                    axis_config={"include_ticks": False}).move_to([-2.2, -1.2, 0])
+        # drawn in shifted coordinates (log10 sqrt(s) + 0.3, log sigma + 2) so both axes sit at the bottom left
+
+        class _AxR:
+            y_axis = axr_.y_axis
+            x_axis = axr_.x_axis
+
+            @staticmethod
+            def c2p(lE, y):
+                return axr_.c2p(lE + 0.3, y + 2)
+
+            @staticmethod
+            def plot(f, x_range, **kw):
+                return axr_.plot(lambda u: f(u - 0.3) + 2, x_range=[x_range[0] + 0.3, x_range[1] + 0.3, x_range[2]], **kw)
+
+        axr = _AxR
         tk = VGroup(*[MathTex(s, font_size=22, color=GREY_B).next_to(axr.c2p(v, -2), DOWN, buff=0.12)
                       for v, s in ((0, "1"), (1, "10"), (2, "100"))])
-        rxl = MathTex(r"\sqrt s\ (\text{GeV})", font_size=26).next_to(axr.c2p(2.1, -2), DOWN, buff=0.45).shift(LEFT * 0.4)
+        rxl = MathTex(r"\sqrt s\ (\text{GeV})", font_size=26).next_to(axr_.x_axis, RIGHT, buff=0.15)
         ryl = MathTex(r"\log\sigma(e^+e^-\to\text{hadrons})", font_size=26).next_to(axr.y_axis, UP, buff=0.1).shift(RIGHT * 1.2)
 
         def Rof(E):
@@ -1964,7 +1985,7 @@ class E5Ch09EECollisions(ChapterVideo):
                       "psi, made of charm and anticharm, is only ninety-three keV wide: it lies below the threshold for "
                       "two charmed mesons, so it must annihilate its quarks, which the Zweig rule suppresses. The Z boson "
                       "closes the list at ninety-one GeV."):
-            self.play(Create(axr), FadeIn(tk), FadeIn(rxl), FadeIn(ryl), FadeIn(sch), run_time=1.5)
+            self.play(Create(axr_), FadeIn(tk), FadeIn(rxl), FadeIn(ryl), FadeIn(sch), run_time=1.5)
             self.play(Create(sp), run_time=3)
             self.play(LaggedStart(*[FadeIn(p) for p in plabs], lag_ratio=0.2), run_time=1.5)
             self.play(Write(bwf), run_time=self.t_left(0.25))
@@ -1988,8 +2009,8 @@ class E5Ch09EECollisions(ChapterVideo):
             [ax.c2p(1, 2 / 3), ax.c2p(3.7, 2 / 3), ax.c2p(3.7, 10 / 9), ax.c2p(10.5, 10 / 9), ax.c2p(10.5, 11 / 9),
              ax.c2p(14, 11 / 9)]).set_stroke(GREY_B, 2.5), num_dashes=40)
         vals = VGroup(MathTex(r"2", font_size=28, color=YELLOW).next_to(ax.c2p(2.3, 2), UP, buff=0.1),
-                      MathTex(r"\tfrac{10}{3}", font_size=28, color=YELLOW).next_to(ax.c2p(7, 10 / 3), DOWN, buff=0.15),
-                      MathTex(r"\tfrac{11}{3}", font_size=28, color=YELLOW).next_to(ax.c2p(12.3, 11 / 3), DOWN, buff=0.15))
+                      MathTex(r"\tfrac{10}{3}", font_size=28, color=YELLOW).next_to(ax.c2p(7, 10 / 3), UP, buff=0.12),
+                      MathTex(r"\tfrac{11}{3}", font_size=28, color=YELLOW).next_to(ax.c2p(12.3, 11 / 3), UP, buff=0.12))
         ncl = Tex("without colour", font_size=24, color=GREY_B).next_to(ax.c2p(7.0, 10 / 9), UP, buff=0.12)
         req = MathTex(r"R=\frac{\sigma(e^+e^-\to\text{hadrons})}{\sigma(e^+e^-\to\mu^+\mu^-)}=3\sum_q z_q^2",
                       font_size=36).to_edge(UP, buff=0.35).shift(LEFT * 2.6)

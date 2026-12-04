@@ -3,5 +3,15 @@
   "chapter": "c01",
   "title": "Waves",
   "seconds": 203
+ },
+ {
+  "chapter": "c02",
+  "title": "Electromagnetic waves",
+  "seconds": 195
+ },
+ {
+  "chapter": "c03",
+  "title": "Superposition of waves \u2013 Fourier analysis",
+  "seconds": 200
  }
 ]

@@ -922,7 +922,7 @@ class E6Ch04StructureDetermination(ChapterVideo):
                 p = O + rot(v, th)
                 if not (win[0] < p[0] < win[1] and win[2] < p[1] < win[3]):
                     continue
-                on = abs(np.linalg.norm(p - C) - kmag) < 0.07 and np.linalg.norm(v) > 1e-6
+                on = abs(np.linalg.norm(p - C) - kmag) < 0.025 and np.linalg.norm(v) > 1e-6
                 grp.add(Dot(p, radius=0.13 if on else 0.05, color=YELLOW if on else TEAL_C))
             return grp
 
@@ -931,7 +931,7 @@ class E6Ch04StructureDetermination(ChapterVideo):
             grp = VGroup()
             for v in base:
                 p = O + rot(v, th)
-                if np.linalg.norm(v) > 1e-6 and abs(np.linalg.norm(p - C) - kmag) < 0.07 and \
+                if np.linalg.norm(v) > 1e-6 and abs(np.linalg.norm(p - C) - kmag) < 0.025 and \
                         win[0] < p[0] < win[1] and win[2] < p[1] < win[3]:
                     grp.add(Arrow(C, p, buff=0, color=YELLOW, stroke_width=3, max_tip_length_to_length_ratio=0.06))
                     grp.add(Arrow(O, p, buff=0, color=RED_C, stroke_width=3, max_tip_length_to_length_ratio=0.1))
@@ -1403,7 +1403,7 @@ class E6Ch07Anharmonic(ChapterVideo):
             self.play(*[Create(p[2]) for p in panels], Create(r0lines), run_time=1.5)
             self.add(*lv)
             self.play(FadeIn(heat), run_time=self.t_left(0.2))
-            self.play(E.animate.set_value(-0.3), Create(traces[0]), Create(traces[1]), run_time=self.t_left(0.8),
+            self.play(E.animate.set_value(-0.3), Create(traces[0]), Create(traces[1]), run_time=self.t_left(0.65),
                       rate_func=linear)
             self.play(FadeIn(mlab), run_time=self.t_left())
         self.clear_all()
@@ -1440,9 +1440,10 @@ class E6Ch07Anharmonic(ChapterVideo):
             self.play(FadeIn(t3), FadeIn(cst), run_time=self.t_left())
         with self.say("For copper, with gamma equals two, it gives one point six times ten to the minus five per "
                       "kelvin at room temperature, as measured."):
-            self.play(FadeIn(cu[0]), FadeIn(cu[1]), run_time=self.t_left(0.4))
-            self.play(FadeIn(cu[2]), run_time=self.t_left(0.6))
+            self.play(FadeIn(cu[0]), FadeIn(cu[1]), run_time=1.5)
+            self.play(FadeIn(cu[2]), run_time=1.5)
             self.play(FadeIn(cu[3]), run_time=self.t_left())
+        self.wait(2.0)
         self.clear_all()
 
         # ---- three-phonon processes: normal and umklapp
@@ -1481,7 +1482,7 @@ class E6Ch07Anharmonic(ChapterVideo):
                     max_tip_length_to_length_ratio=0.12)
         uG = Arrow([Xq(2 * qa1), yq - 0.6, 0], [Xq(2 * qa1 - 2), yq - 0.6, 0], buff=0, color=RED_C, stroke_width=4,
                    max_tip_length_to_length_ratio=0.07)
-        uGl = MathTex(r"\mathbf G=-\frac{2\pi}{a}", font_size=28, color=RED_C).next_to(uG, DOWN, buff=0.08)
+        uGl = MathTex(r"\mathbf G=-\frac{2\pi}{a}", font_size=28, color=RED_C).next_to(uG.get_end(), LEFT, buff=0.15)
         p1 = Dot(ax.c2p(qa1, wT(qa1)), radius=0.1, color=GREEN_C)
         p3 = Dot(ax.c2p(2 * qa1, wL(2 * qa1)), radius=0.1, color=BLUE_C)
         p3r = Dot(ax.c2p(2 * qa1 - 2, wL(2 * qa1 - 2)), radius=0.12, color=YELLOW)
@@ -1530,7 +1531,7 @@ class E6Ch07Anharmonic(ChapterVideo):
         yl = MathTex(r"\log\Lambda", font_size=28).next_to(ax0.y_axis.get_end(), RIGHT, buff=0.15)
         curve = VMobject(color=YELLOW, stroke_width=4).set_points_smoothly([c2p(u, v) for u, v in zip(us, vals)])
         imax = int(np.argmax(vals))
-        r1 = Tex(r"$T^3$: surfaces", font_size=28).next_to(c2p(-1.75, lam(-1.75)), RIGHT, buff=0.25)
+        r1 = Tex(r"$T^3$: surfaces", font_size=28).next_to(c2p(-1.6, lam(-1.6)), DR, buff=0.12)
         r2 = Tex(r"$e^{\Theta/2T}$: umklapp\\ freezes out", font_size=28).next_to(c2p(us[imax] + 0.2, vals[imax]), UR,
                                                                                 buff=0.1)
         r3 = Tex(r"$1/T$", font_size=28).next_to(c2p(0.3, lam(0.3)), UP, buff=0.2)

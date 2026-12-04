@@ -1354,7 +1354,7 @@ class E5Ch17NuclearStructure(ChapterVideo):
 
         # ---- Fermi gas: two potential wells
         Ey = lambda E: 1.6 + 0.1 * E
-        nxl, nxr, pxl, pxr = -6.2, -3.6, -2.4, 0.2
+        nxl, nxr, pxl, pxr = -5.9, -3.3, -2.1, 0.5
 
         def well(xl, xr, bottom, col):
             return VMobject(color=col, stroke_width=4).set_points_as_corners(
@@ -1370,7 +1370,7 @@ class E5Ch17NuclearStructure(ChapterVideo):
         plev = VGroup(*[Line([pxl + 0.15, Ey(E), 0], [pxr - 0.15, Ey(E), 0], color=RED_B, stroke_width=2.5)
                         for E in np.arange(-30.5, -8, 3.0)])
         fermi = DashedLine([nxl - 0.4, Ey(-8), 0], [pxr + 0.4, Ey(-8), 0], color=YELLOW, stroke_width=2)
-        fl = Tex(r"Fermi level", font_size=24, color=YELLOW).next_to([pxr + 0.4, Ey(-8), 0], RIGHT, buff=0.08)
+        fl = Tex(r"Fermi level", font_size=22, color=YELLOW).move_to([(nxr + pxl) / 2, Ey(-8) - 0.22, 0])
         wl = VGroup(Tex("neutrons", font_size=28, color=GREY_B).move_to([(nxl + nxr) / 2, Ey(-44), 0]),
                     Tex("protons", font_size=28, color=PROT).move_to([(pxl + pxr) / 2, Ey(-44), 0]))
         brE = BraceBetweenPoints([nxl - 0.1, Ey(-40), 0], [nxl - 0.1, Ey(-8), 0], LEFT)
@@ -1419,8 +1419,8 @@ class E5Ch17NuclearStructure(ChapterVideo):
             magic.add(MathTex(str(m_), font_size=32, color=YELLOW).move_to([xR + 2.2, gap_y, 0]))
         rules = VGroup(MathTex(r"2,\ 8,\ 20,\ 28,\ 50,\ 82,\ 126", font_size=34, color=YELLOW),
                        Tex(r"level $n\ell_j$: $2j+1$ nucleons, $P=(-1)^\ell$", font_size=28),
-                       Tex(r"even--even: $0^+$; odd $A$: $J=j$ of the last nucleon", font_size=28),
-                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.2, 2.6, 0])
+                       Tex(r"even--even: $0^+$; odd $A$: $J=j$ of the last nucleon", font_size=26),
+                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.0, 2.6, 0])
         ex = VGroup(MathTex(r"^{17}\text{O}:\ n\text{ in }1d_{5/2}\ \Rightarrow\ \tfrac52^+", font_size=32),
                     MathTex(r"^{15}\text{N}:\ p\text{ hole in }1p_{1/2}\ \Rightarrow\ \tfrac12^-", font_size=32),
                     MathTex(r"^{41}\text{Ca}:\ n\text{ in }1f_{7/2}\ \Rightarrow\ \tfrac72^-", font_size=32),
@@ -1457,7 +1457,7 @@ class E5Ch17NuclearStructure(ChapterVideo):
             p = np.sqrt(max(E ** 2 - me ** 2, 0))
             return p * E * max(E0 - E, 0) ** 2
         smax = max(spec(t) for t in np.linspace(0, Q, 400))
-        ax = tick_axes([0, 20, 5], [0, 1.1, 0.5], 6.4, 3.4, xn=[5, 10, 15, 20]).move_to([-3.2, -1.5, 0])
+        ax = tick_axes([0, 20, 5], [0, 1.1, 0.5], 6.4, 3.4, xn=[5, 10, 15, 20]).move_to([-3.2, -1.15, 0])
         xl = MathTex(r"T_e\ (\text{keV})", font_size=26).next_to(ax.x_axis, DOWN, buff=0.45).align_to(ax.x_axis, RIGHT)
         yl = MathTex(r"\mathrm dN/\mathrm dE_e", font_size=26).next_to(ax.y_axis, UP, buff=0.1)
         sp = ax.plot(lambda t: spec(t / 1000) / smax, x_range=[0, 18.63, 0.02], color=YELLOW, stroke_width=4)
@@ -1576,7 +1576,7 @@ class E5Ch19NuclearEnergy(ChapterVideo):
         ry = MathTex(r"n/n_0", font_size=26).next_to(axr.y_axis, UP, buff=0.1)
         prompt = axr.plot(lambda t: t / np.log(10), x_range=[0, 10, 0.02], color=RED_C, stroke_width=4)
         delayed = axr.plot(lambda t: t / 85 / np.log(10), x_range=[0, 10, 0.02], color=TEAL_C, stroke_width=4)
-        pl = Tex(r"prompt only: $\tau=10^{-3}$ s", font_size=26, color=RED_C).next_to(axr.c2p(4.5, 2.9), LEFT, buff=0.1)
+        pl = Tex(r"prompt only: $\tau=10^{-3}$ s", font_size=26, color=RED_C).next_to(axr.c2p(6.2, 2.9), LEFT, buff=0.1)
         dl = Tex(r"with delayed $n$: $\tau_\text{eff}\approx0.1$ s", font_size=26, color=TEAL_C).next_to(axr.c2p(9.5, 0.12), UP, buff=0.15
                                                                                                        ).shift(LEFT * 1.0)
         kk = Tex(r"$k=1.001$", font_size=26, color=GREY_A).move_to(axr.c2p(1.6, 4.6))
@@ -1765,11 +1765,11 @@ class E5Ch21Appendix(ChapterVideo):
         cur = ax.plot(lambda u: np.log10(bb(10 ** (u - 0.5))), x_range=[0, 3.5, 0.01], color=YELLOW, stroke_width=4)
         bgm = 3.3
         mn = Dot(P(np.log10(bgm), np.log10(bb(bgm))), color=WHITE, radius=0.07)
-        mnl = Tex(r"minimum $\beta\gamma\approx3$--$4$", font_size=24).next_to(mn, UP, buff=0.35)
+        mnl = Tex(r"minimum $\beta\gamma\approx3$--$4$", font_size=24).next_to(mn, DOWN, buff=0.2)
         b2l = MathTex(r"\propto1/\beta^2", font_size=28, color=GREY_A).next_to(P(-0.25, np.log10(bb(10 ** -0.25))), RIGHT, buff=0.2)
         bg3 = 3000 / M
         mu3 = Dot(P(np.log10(np.sqrt((3000 / M) ** 2 - 1)), np.log10(bb(np.sqrt(bg3 ** 2 - 1)))), color=TEAL_C, radius=0.09)
-        mu3l = MathTex(r"\mu,\ 3\ \text{GeV}", font_size=24, color=TEAL_C).next_to(mu3, DOWN, buff=0.15)
+        mu3l = MathTex(r"\mu,\ 3\ \text{GeV}", font_size=24, color=TEAL_C).next_to(mu3, DR, buff=0.1)
         ex = VGroup(Tex(r"$\mu$, $E=3$ GeV, 5 cm iron:", font_size=28, color=TEAL_C),
                     MathTex(r"\gamma=28.4,\ \ W_\text{max}=646\ \text{MeV}", font_size=28),
                     MathTex(r"[\dots]=13.85\ \ (\delta\text{ neglected})", font_size=28),

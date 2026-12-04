@@ -618,8 +618,8 @@ class E6Ch10Semiconductors(ChapterVideo):
         with self.say("Doping. A phosphorus atom in germanium brings one electron too many, bound like in hydrogen, but "
                       "with the effective mass and screened by epsilon r. E d equals thirteen point six electronvolts "
                       "times m star over m, over epsilon r squared. For germanium, epsilon r sixteen point six and m "
-                      "star zero point one five m give seven point four millielectronvolts, on an orbit six nanometres "
-                      "across. The book quotes about nine; take seven to nine."):
+                      "star zero point one five m give seven point four millielectronvolts, with an orbit radius of six nanometres. "
+                      "The book quotes about nine; take seven to nine."):
             self.play(FadeIn(latt), FadeIn(gel), FadeIn(pp), Write(rt[0]), run_time=2)
             self.play(Create(orb), FadeIn(eld), FadeIn(rt[1]), run_time=1.5)
             self.play(Rotate(eld, angle=PI, about_point=c0), FadeIn(rt[2]), GrowFromCenter(ar), FadeIn(arl),
@@ -842,8 +842,10 @@ class E6Ch11Superconductivity(ChapterVideo):
         rt = VGroup(
             MathTex(r"\frac{\mathrm d\mathbf j_s}{\mathrm dt}=\frac{n_se_s^2}{m_s}\mathbf E", font_size=32),
             MathTex(r"\nabla\times\mathbf j_s=-\frac{n_se_s^2}{m_s}\mathbf B", font_size=32),
-            MathTex(r"B(x)=B_0\,e^{-x/\lambda_L},\quad\lambda_L=\sqrt{\frac{m_s}{\mu_0n_se_s^2}}", font_size=32, color=YELLOW),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.15, 1.6, 0])
+            VGroup(MathTex(r"B(x)=B_0\,e^{-x/\lambda_L}", font_size=34, color=YELLOW),
+                   MathTex(r"\lambda_L=\sqrt{\frac{m_s}{\mu_0n_se_s^2}}", font_size=34, color=YELLOW)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.2),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.3, 1.3, 0])
         pb = steps(r"Pb, all $n=1.32\times10^{29}\ \mathrm{m^{-3}}$ paired:",
                    r"$\lambda_L=\sqrt{m/\mu_0ne^2}=14.6$ nm",
                    r"measured: 39 nm (non-local effects)", fs=28, buff=0.22)
@@ -993,7 +995,7 @@ class E6Ch12Magnetism(ChapterVideo):
         pauli = ax.plot(lambda t: 0.45, x_range=[0, 6], color=GREEN_C, stroke_width=4)
         cur = ax.plot(lambda t: 1.2 / t, x_range=[0.3, 6, 0.01], color=YELLOW, stroke_width=4)
         ld = Tex("diamagnet: closed shells", font_size=26, color=BLUE_C).next_to(ax.c2p(3.0, -0.55), DOWN, buff=0.1)
-        lp = Tex("Pauli: conduction electrons", font_size=26, color=GREEN_C).next_to(ax.c2p(3.4, 0.45), DOWN, buff=0.1)
+        lp = Tex("Pauli: conduction e$^-$", font_size=24, color=GREEN_C).next_to(ax.c2p(1.5, 0.45), DOWN, buff=0.1)
         lc = Tex(r"Curie: $C/T$", font_size=28, color=YELLOW).next_to(ax.c2p(0.75, 1.6), RIGHT, buff=0.15)
         rt = VGroup(
             MathTex(r"\chi=\frac{\mu_0M}{B}", font_size=38),
@@ -1040,10 +1042,10 @@ class E6Ch12Magnetism(ChapterVideo):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([-2.6, -1.0, 0]).align_to(boxes, LEFT)
         term = MathTex(r"^6\mathrm{H}_{15/2}", font_size=50, color=YELLOW).move_to([4.2, 2.2, 0])
         gp = VGroup(
-            MathTex(r"g=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}=\frac43", font_size=30),
+            MathTex(r"g=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}=\frac43", font_size=28),
             MathTex(r"p=g\sqrt{J(J+1)}=10.6", font_size=36, color=YELLOW),
             Tex(r"3d ions: crystal field quenches $L$,\\ $p\approx2\sqrt{S(S+1)}$", font_size=28, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([4.0, -0.3, 0])
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([3.7, -0.3, 0])
         with self.say("Which moment does an ion carry? Hund's rules (Hundsche Regeln). Take dysprosium three plus, four "
                       "f nine. First, maximise S: seven electrons spin up, one per orbital, then two spin down, so S "
                       "equals five halves."):
@@ -1072,7 +1074,7 @@ class E6Ch12Magnetism(ChapterVideo):
 
         ax = Axes(x_range=[0, 5, 1], y_range=[0, 1.15, 0.5], x_length=6.8, y_length=4.4,
                   axis_config={"include_ticks": True, "font_size": 24},
-                  x_axis_config={"numbers_to_include": [1, 2, 3, 4, 5]},
+                  x_axis_config={"numbers_to_include": [1, 2, 3, 4]},
                   y_axis_config={"numbers_to_include": [0.5, 1]}).move_to([-3.0, -0.6, 0])
         xl = MathTex(r"x=\frac{g\mu_BJB}{k_BT}", font_size=28).next_to(ax.x_axis.get_end(), DOWN, buff=0.35)
         yl = MathTex(r"M/M_s", font_size=28).next_to(ax.y_axis.get_end(), RIGHT, buff=0.12)
@@ -1187,9 +1189,9 @@ class E6Ch13DielectricOptical(ChapterVideo):
                    "and how well it reflects.")
 
         # ---- dielectric function of a damped oscillator
-        w0, wp2, gam = 1.0, 1.5, 0.15
+        w0, wp2, gam = 1.0, 1.5, 0.25
         eps = lambda w: 1 + wp2 / (w0 ** 2 - w ** 2 - 1j * gam * w)
-        ax = plain_axes([0, 2.2, 0.5], [-4.5, 6.5, 2], 7.0, 5.0).move_to([-2.9, -0.5, 0])
+        ax = plain_axes([0, 2.2, 0.5], [-3, 7, 2], 7.0, 5.0).move_to([-2.9, -0.5, 0])
         xl = MathTex(r"\omega", font_size=30).next_to(ax.x_axis.get_end(), DOWN, buff=0.12)
         zero = DashedLine(ax.c2p(0, 1), ax.c2p(2.2, 1), color=GREY_D, stroke_width=1.5)
         one = MathTex("1", font_size=24, color=GREY_B).next_to(ax.c2p(0, 1), LEFT, buff=0.1)
@@ -1198,9 +1200,9 @@ class E6Ch13DielectricOptical(ChapterVideo):
                                             color=YELLOW, stroke_width=4))
         im_ = always_redraw(lambda: ax.plot(lambda w: eps(w).imag, x_range=[0.0, wt.get_value(), 0.005],
                                             color=RED_C, stroke_width=4))
-        lre = MathTex(r"\varepsilon'", font_size=32, color=YELLOW).move_to(ax.c2p(0.62, 4.0))
-        lim = MathTex(r"\varepsilon''", font_size=32, color=RED_C).move_to(ax.c2p(1.25, 5.6))
-        w0l = MathTex(r"\omega_0", font_size=28).next_to(ax.c2p(1, -4.5), DOWN, buff=0.12)
+        lre = MathTex(r"\varepsilon'", font_size=32, color=YELLOW).move_to(ax.c2p(0.33, 3.7))
+        lim = MathTex(r"\varepsilon''", font_size=32, color=RED_C).move_to(ax.c2p(1.3, 5.6))
+        w0l = MathTex(r"\omega_0", font_size=28).next_to(ax.c2p(1, -3), DOWN, buff=0.12)
         absl = Tex("absorption", font_size=26, color=RED_C).move_to(ax.c2p(1.68, 2.4))
         rt = VGroup(
             MathTex(r"\varepsilon(\omega)=\varepsilon'+i\varepsilon''=(n'+i\kappa)^2", font_size=34),
@@ -1238,7 +1240,7 @@ class E6Ch13DielectricOptical(ChapterVideo):
             self.play(FadeIn(mech), FadeIn(rng), run_time=self.t_left())
         self.play(FadeOut(VGroup(sax, sxl, syl, st, mech, rng)), run_time=0.6)
         with self.say("Bound electrons are damped oscillators. Epsilon double prime peaks at the resonance, where light "
-                      "is absorbed, and epsilon prime swings through it, even below one just above it."):
+                      "is absorbed, and epsilon prime swings through it."):
             self.play(Create(ax), FadeIn(xl), Create(zero), FadeIn(one), FadeIn(rt[2]), run_time=1.5)
             self.add(re_, im_)
             self.play(wt.animate.set_value(2.2), run_time=self.t_left(0.7), rate_func=linear)
@@ -1294,9 +1296,9 @@ class E6Ch13DielectricOptical(ChapterVideo):
         epi = lambda x: ei + (es - ei) / (1 - x ** 2 - 1j * g2 * x)      # x = omega / omega_t
         Rf = lambda x: abs((np.sqrt(epi(x)) - 1) / (np.sqrt(epi(x)) + 1)) ** 2
         xlo = np.sqrt(es / ei)
-        ax1 = plain_axes([0.6, 1.6, 0.2], [-20, 30, 10], 6.4, 2.9).move_to([-3.2, 1.45, 0])
+        ax1 = plain_axes([0.6, 1.6, 0.2], [-36, 50, 10], 6.4, 2.9).move_to([-3.2, 1.45, 0])
         ax2 = plain_axes([0.6, 1.6, 0.2], [0, 1.05, 0.5], 6.4, 2.3).move_to([-3.2, -2.05, 0])
-        e1 = ax1.plot(lambda x: float(np.clip(epi(x).real, -20, 30)), x_range=[0.6, 1.6, 0.002], color=YELLOW,
+        e1 = ax1.plot(lambda x: float(epi(x).real), x_range=[0.6, 1.6, 0.002], color=YELLOW,
                       stroke_width=3.5)
         z1 = DashedLine(ax1.c2p(0.6, 0), ax1.c2p(1.6, 0), color=GREY_C, stroke_width=1.5)
         Rc = ax2.plot(Rf, x_range=[0.6, 1.6, 0.002], color=BLUE_C, stroke_width=3.5)
@@ -1332,9 +1334,9 @@ class E6Ch13DielectricOptical(ChapterVideo):
             self.play(Create(Rc), FadeIn(wll), run_time=self.t_left(0.6))
             self.play(FadeIn(band), FadeIn(rtext), run_time=self.t_left())
         with self.say("Setting epsilon of omega l to zero gives the Lyddane-Sachs-Teller relation: omega l squared over "
-                      "omega t squared equals epsilon static over epsilon infinity. For zinc selenide, omega t is three "
-                      "point nine times ten to the thirteen per second, so omega l is four point six three, and the "
-                      "band lies between forty-one and forty-eight micrometres."):
+                      "omega t squared equals epsilon static over epsilon infinity. For zinc selenide this puts omega l "
+                      "at four point six three times ten to the thirteen per second, and the band between forty-one "
+                      "and forty-eight micrometres."):
             self.play(Write(rt[1]), run_time=self.t_left(0.3))
             self.play(FadeIn(zn[0]), FadeIn(zn[1]), run_time=self.t_left(0.3))
             self.play(FadeIn(zn[2]), run_time=self.t_left(0.5))
@@ -1348,7 +1350,7 @@ class E6Ch13DielectricOptical(ChapterVideo):
         Rm = lambda E: abs((np.sqrt(epm(E)) - 1) / (np.sqrt(epm(E)) + 1)) ** 2
         ax = Axes(x_range=[0, 8, 2], y_range=[0, 1.05, 0.5], x_length=7.0, y_length=4.2,
                   axis_config={"include_ticks": True, "font_size": 24},
-                  x_axis_config={"numbers_to_include": [2, 4, 6, 8]},
+                  x_axis_config={"numbers_to_include": [2, 4, 6]},
                   y_axis_config={"numbers_to_include": [0.5, 1]}).move_to([-2.9, -0.7, 0])
         xl = MathTex(r"\hbar\omega\ (\text{eV})", font_size=28).next_to(ax.x_axis.get_end(), DOWN, buff=0.4)
         yl = MathTex("R", font_size=30).next_to(ax.y_axis.get_end(), RIGHT, buff=0.12)
@@ -1375,8 +1377,8 @@ class E6Ch13DielectricOptical(ChapterVideo):
             self.play(FadeIn(rt[1]), Et.animate.set_value(8.0), run_time=self.t_left(0.75), rate_func=linear)
             self.play(Create(wpl), FadeIn(wpt), FadeIn(refl), FadeIn(trans), run_time=self.t_left())
         with self.say("For potassium, omega p comes out at four point four electronvolts, two hundred eighty-two "
-                      "nanometres, in the ultraviolet; measured is three point seven two. Doped semiconductors, with far "
-                      "fewer carriers, have their plasma edge in the infrared, and its position measures the effective mass."):
+                      "nanometres, in the ultraviolet; measured is three point seven two. Doped semiconductors have their "
+                      "plasma edge in the infrared, where it measures the effective mass."):
             self.play(FadeIn(rt[2]), FadeIn(rt[3]), run_time=self.t_left(0.45))
             self.play(FadeIn(rt[4]), run_time=self.t_left(0.5))
             self.play(FadeIn(rt[5]), run_time=self.t_left())
