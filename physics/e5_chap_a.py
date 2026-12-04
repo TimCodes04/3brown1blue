@@ -1258,7 +1258,7 @@ class E5Ch06Nucleons(ChapterVideo):
                    axis_config={"include_ticks": True, "font_size": 22},
                    x_axis_config={"numbers_to_include": [0.4, 0.8, 1.2]},
                    y_axis_config={"numbers_to_include": [1, 2, 3, 4]}).move_to([-3.0, -0.9, 0])
-        sxl = MathTex(r"\tan^2\frac\theta2", font_size=28).next_to(axs.x_axis, DOWN, buff=0.4).align_to(axs.x_axis, RIGHT)
+        sxl = MathTex(r"\tan^2\frac\theta2", font_size=28).next_to(axs.x_axis, RIGHT, buff=0.15)
         syl = MathTex(r"\frac{\mathrm d\sigma/\mathrm d\Omega}{(\mathrm d\sigma/\mathrm d\Omega)_\text{Mott}}\ [10^{-2}]",
                       font_size=26).next_to(axs.y_axis, UP, buff=0.1).shift(RIGHT * 1.0)
         rng = np.random.default_rng(11)
@@ -1295,16 +1295,16 @@ class E5Ch06Nucleons(ChapterVideo):
         axg = Axes(x_range=[0, 2, 0.5], y_range=[0, 1.05, 0.5], x_length=5.8, y_length=3.8,
                    axis_config={"include_ticks": True, "font_size": 22},
                    x_axis_config={"numbers_to_include": [0.5, 1, 1.5, 2]},
-                   y_axis_config={"numbers_to_include": [0.5, 1]}).move_to([-3.6, -1.6, 0])
-        gxl = MathTex(r"Q^2\ [(\text{GeV}/c)^2]", font_size=26).next_to(axg.x_axis, DOWN, buff=0.4).align_to(axg.x_axis, RIGHT)
+                   y_axis_config={"numbers_to_include": [0.5, 1]}).move_to([-3.9, -1.4, 0])
+        gxl = MathTex(r"Q^2\ [(\text{GeV}/c)^2]", font_size=26).next_to(axg.x_axis, RIGHT, buff=0.15)
         gyl = MathTex(r"G_E^p=\frac{G_M^p}{2.79}=\frac{G_M^n}{-1.91}", font_size=28).next_to(axg.y_axis, UP, buff=0.1).shift(RIGHT * 1.2)
         gc = axg.plot(lambda q: (1 + q / 0.71) ** -2, x_range=[0, 2, 0.01], color=YELLOW, stroke_width=4)
         tang = axg.plot(lambda q: 1 - 2 * q / 0.71, x_range=[0, 0.355, 0.01], color=ORANGE, stroke_width=3)
-        tgl = MathTex(r"\text{slope }-\frac{\langle r^2\rangle}{6\hbar^2}", font_size=26, color=ORANGE).next_to(axg.c2p(0.3, 0.45), RIGHT, buff=0.1)
+        tgl = MathTex(r"\text{slope }-\frac{\langle r^2\rangle}{6\hbar^2}", font_size=26, color=ORANGE).next_to(axg.c2p(0.75, 0.75), RIGHT, buff=0.1)
         axe = Axes(x_range=[0, 1.5, 0.5], y_range=[0, 1.05, 0.5], x_length=3.6, y_length=2.2,
                    axis_config={"include_ticks": True, "font_size": 20},
-                   x_axis_config={"numbers_to_include": [0.5, 1, 1.5]}).move_to([3.9, -2.3, 0])
-        exl_ = MathTex(r"r\ (\text{fm})", font_size=24).next_to(axe.x_axis, DOWN, buff=0.35).align_to(axe.x_axis, RIGHT)
+                   x_axis_config={"numbers_to_include": [0.5, 1, 1.5]}).move_to([3.7, -2.3, 0])
+        exl_ = MathTex(r"r\ (\text{fm})", font_size=24).next_to(axe.x_axis, RIGHT, buff=0.15)
         eyl = MathTex(r"\varrho(r)\propto e^{-ar}", font_size=26, color=BLUE_C).next_to(axe.y_axis, UP, buff=0.1).shift(RIGHT * 0.8)
         aa = np.sqrt(0.71) / 0.197327
         ec = axe.plot(lambda r: np.exp(-aa * r), x_range=[0, 1.5, 0.01], color=BLUE_C, stroke_width=3.5)
