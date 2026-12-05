@@ -1,0 +1,70 @@
+[
+ {
+  "t": 0,
+  "title": "The Riemann integral and why it is not enough"
+ },
+ {
+  "t": 417,
+  "title": "Sigma-algebras and Borel sets"
+ },
+ {
+  "t": 687,
+  "title": "Measures and the Lebesgue measure"
+ },
+ {
+  "t": 996,
+  "title": "Measurable functions and the Lebesgue integral"
+ },
+ {
+  "t": 1309,
+  "title": "Monotone convergence, Fatou and dominated convergence"
+ },
+ {
+  "t": 1638,
+  "title": "Parameter integrals"
+ },
+ {
+  "t": 1945,
+  "title": "Product measures, Tonelli and Fubini"
+ },
+ {
+  "t": 2229,
+  "title": "Change of variables and densities"
+ },
+ {
+  "t": 2544,
+  "title": "Probability spaces and standard distributions"
+ },
+ {
+  "t": 2818,
+  "title": "L p spaces"
+ },
+ {
+  "t": 3115,
+  "title": "The Hilbert space L two"
+ },
+ {
+  "t": 3405,
+  "title": "Fourier series and the Fourier transform"
+ },
+ {
+  "t": 3799,
+  "title": "Curve integrals and closed forms"
+ },
+ {
+  "t": 4042,
+  "title": "Holomorphic functions and Cauchy's theorems"
+ },
+ {
+  "t": 4395,
+  "title": "Singularities, Laurent series and residues"
+ },
+ {
+  "t": 4698,
+  "title": "Real integrals by residues"
+ },
+ {
+  "t": 5166,
+  "title": "The exam in ten points"
+ }
+]
