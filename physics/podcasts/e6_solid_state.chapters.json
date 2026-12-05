@@ -1,0 +1,74 @@
+[
+ {
+  "t": 0,
+  "title": "Bonding: what holds a solid together"
+ },
+ {
+  "t": 355,
+  "title": "Ionic, covalent and metallic bonds"
+ },
+ {
+  "t": 631,
+  "title": "Lattice plus basis: cells and symmetry"
+ },
+ {
+  "t": 960,
+  "title": "Crystal structures in numbers"
+ },
+ {
+  "t": 1267,
+  "title": "The reciprocal lattice and Brillouin zones"
+ },
+ {
+  "t": 1614,
+  "title": "Diffraction: Laue, Ewald and Bragg"
+ },
+ {
+  "t": 1906,
+  "title": "Structure factor, form factor and methods"
+ },
+ {
+  "t": 2358,
+  "title": "Elasticity and the linear chain"
+ },
+ {
+  "t": 2693,
+  "title": "The diatomic chain and phonon branches"
+ },
+ {
+  "t": 2932,
+  "title": "Phonons, neutrons and light"
+ },
+ {
+  "t": 3332,
+  "title": "Heat capacity: Einstein and Debye"
+ },
+ {
+  "t": 3837,
+  "title": "Anharmonicity: expansion and heat conduction"
+ },
+ {
+  "t": 4087,
+  "title": "Free electrons and Bloch bands"
+ },
+ {
+  "t": 4517,
+  "title": "Electron dynamics, conductivity and the Hall effect"
+ },
+ {
+  "t": 5005,
+  "title": "Semiconductors and the p-n junction"
+ },
+ {
+  "t": 5510,
+  "title": "Superconductivity"
+ },
+ {
+  "t": 5842,
+  "title": "Magnetism and optical properties"
+ },
+ {
+  "t": 6222,
+  "title": "The exam in ten points"
+ }
+]
