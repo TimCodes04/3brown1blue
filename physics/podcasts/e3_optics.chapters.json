@@ -1,54 +1,110 @@
 [
  {
   "t": 0,
-  "title": "One idea for the whole course: waves that superpose"
+  "title": "Waves and superposition"
  },
  {
-  "t": 310,
-  "title": "Light as an electromagnetic wave: fields, intensity, pressure"
+  "t": 362,
+  "title": "Light as an electromagnetic wave"
  },
  {
-  "t": 593,
-  "title": "Superposition, Fourier analysis, group velocity and dispersion"
+  "t": 692,
+  "title": "Fourier analysis and pulses"
  },
  {
-  "t": 1048,
-  "title": "Coherence: when light can interfere"
+  "t": 915,
+  "title": "Group velocity and dispersion"
  },
  {
-  "t": 1306,
-  "title": "Light meets matter: Lorentz oscillator, absorption, metals"
+  "t": 1258,
+  "title": "Coherence"
  },
  {
-  "t": 1631,
-  "title": "Interfaces: Snell, Fresnel, Brewster, total internal reflection"
+  "t": 1589,
+  "title": "The Lorentz oscillator"
  },
  {
-  "t": 1933,
-  "title": "Waveguides, fibres and scattering"
+  "t": 1884,
+  "title": "Metals and plasmas"
  },
  {
-  "t": 2254,
-  "title": "Geometric optics, aberrations and instruments"
+  "t": 2079,
+  "title": "Refraction and total reflection"
  },
  {
-  "t": 2587,
-  "title": "Diffraction: the far field is a Fourier transform"
+  "t": 2242,
+  "title": "Fresnel equations"
  },
  {
-  "t": 2953,
-  "title": "Multi-beam interference: thin films, Fabry-P\u00e9rot, holography"
+  "t": 2707,
+  "title": "Waveguides and fibres"
  },
  {
-  "t": 3288,
-  "title": "Gaussian beams and polarisation"
+  "t": 3023,
+  "title": "Scattering"
  },
  {
-  "t": 3616,
-  "title": "Nonlinear optics, photons, thermal radiation and the laser"
+  "t": 3268,
+  "title": "Rays and imaging"
  },
  {
-  "t": 3988,
+  "t": 3509,
+  "title": "Matrix optics"
+ },
+ {
+  "t": 3669,
+  "title": "Aberrations"
+ },
+ {
+  "t": 3914,
+  "title": "The eye and instruments"
+ },
+ {
+  "t": 4079,
+  "title": "Diffraction"
+ },
+ {
+  "t": 4210,
+  "title": "Slits, apertures and gratings"
+ },
+ {
+  "t": 4561,
+  "title": "Thin films"
+ },
+ {
+  "t": 4729,
+  "title": "The Fabry-P\u00e9rot"
+ },
+ {
+  "t": 4849,
+  "title": "Holography"
+ },
+ {
+  "t": 5021,
+  "title": "Gaussian beams"
+ },
+ {
+  "t": 5252,
+  "title": "Polarisation and birefringence"
+ },
+ {
+  "t": 5553,
+  "title": "Nonlinear optics"
+ },
+ {
+  "t": 5762,
+  "title": "Photons and X-rays"
+ },
+ {
+  "t": 5955,
+  "title": "Thermal radiation"
+ },
+ {
+  "t": 6210,
+  "title": "The laser"
+ },
+ {
+  "t": 6427,
   "title": "The exam in ten points"
  }
 ]
